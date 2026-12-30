@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yono Pay Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f5f4;color:#222}
+header{background:#087b48;color:white;text-align:center;padding:20px}
+.container{max-width:600px;margin:auto;padding:15px}
+.page{display:none}
+.page.active{display:block}
+.balance{background:linear-gradient(135deg,#087b48,#12a76a);color:white;padding:22px;border-radius:15px}
+.balance h1{font-size:30px}
+.details,.item,.record{background:white;padding:16px;border-radius:12px;margin:12px 0}
+.details{text-align:center;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{text-align:center;cursor:pointer;font-weight:bold}
+.item span{display:block;font-size:26px;margin-bottom:8px}
+button{background:#087b48;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+.back{margin:10px 0}
+.tabs{display:flex;gap:10px;margin:15px 0}
+.tabs button{flex:1;background:#ddd;color:#222}
+.tabs button.selected{background:#087b48;color:white}
+.status{color:#087b48;font-weight:bold}
+footer{text-align:center;color:#777;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h2>YONO PAY</h2>
+<small>DEMO WEBSITE</small>
+</header>
+
+<div class="container">
+<section id="home" class="page active">
+<div class="balance">
+<p>My Total Balance (Demo)</p>
+<h1>₹10,000.00</h1>
+<div class="details" onclick="openPage('history')">
+Payment History / Details →
+</div>
+</div>
+<div class="grid">
+<div class="item" onclick="openPage('payment')"><span>💳</span>Task / Payment</div>
+<div class="item" onclick="openPage('team')"><span>👥</span>Team</div>
+<div class="item" onclick="openPage('history')"><span>📦</span>Order</div>
+<div class="item" onclick="openPage('messages')"><span>🔔</span>Message</div>
+<div class="item" onclick="openPage('asset')"><span>💰</span>My Asset</div>
+<div class="item" onclick="openPage('performance')"><span>📊</span>Performance</div>
+</div>
+</section>
+
+<section id="payment" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>Payment Demo</h2>
+<div class="record">
+<p>Select Demo Amount</p>
+<div class="grid">
+<button onclick="amount(500)">₹500</button>
+<button onclick="amount(1000)">₹1000</button>
+<button onclick="amount(1500)">₹1500</button>
+<button onclick="amount(2000)">₹2000</button>
+<button onclick="amount(2500)">₹2500</button>
+<button onclick="amount(5000)">₹5000</button>
+</div>
+<h3 id="selectedAmount">Selected: ₹0</h3>
+<p>Demo Cashback: 6%</p>
+<p id="bonus">Special Bonus: ₹0</p>
+<p>Demo only. No real payment.</p>
+</div>
+</section>
+
+<section id="history" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>Payment History</h2>
+<div class="tabs">
+<button id="receiveBtn" class="selected" onclick="showHistory('receive')">Receive</button>
+<button id="purchaseBtn" onclick="showHistory('purchase')">Purchase</button>
+</div>
+<div id="receive">
+<div class="record">
+<b>Demo Payment Received</b>
+<h2>₹500.00</h2>
+Order Code: DEMO001
+<p>Date: Demo Record</p>
+<span class="status">Succeed (Demo)</span>
+<button onclick="copyText('DEMO001')">Copy</button>
+</div>
+</div>
+<div id="purchase" style="display:none">
+<div class="record">
+<b>Demo Purchase</b>
+<h2>₹200.00</h2>
+Order Code: DEMO002
+<p>Date: Demo Record</p>
+<span class="status">Succeed (Demo)</span>
+<button onclick="copyText('DEMO002')">Copy</button>
+</div>
+</div>
+</section>
+
+<section id="messages" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>Messages</h2>
+<div class="record">Welcome to Yono Pay Demo.</div>
+<div class="record">Sample notification.</div>
+</section>
+
+<section id="team" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>My Team</h2>
+<div class="record">Team Members: 10 (Demo)</div>
+<div class="record">Total Commission: ₹500 (Demo)</div>
+</section>
+
+<section id="asset" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>My Asset</h2>
+<div class="record">Demo Balance: ₹10,000</div>
+<div class="record">Demo Commission: ₹500</div>
+</section>
+
+<section id="performance" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>Performance</h2>
+<div class="tabs">
+<button onclick="showPerformance('Day')">Day</button>
+<button onclick="showPerformance('Week')">Week</button>
+<button onclick="showPerformance('Month')">Month</button>
+</div>
+<div class="record" id="performanceText">Day Demo Performance</div>
+</section>
+</div>
+
+<footer>Yono Pay Demo | Sample data only</footer>
+
+<script>
+function openPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+function showHistory(type){
+document.getElementById('receive').style.display=type==='receive'?'block':'none';
+document.getElementById('purchase').style.display=type==='purchase'?'block':'none';
+document.getElementById('receiveBtn').classList.toggle('selected',type==='receive');
+document.getElementById('purchaseBtn').classList.toggle('selected',type==='purchase');
+}
+function amount(n){
+document.getElementById('selectedAmount').innerText='Selected: ₹'+n;
+let b=n===2000?300:n===2500?500:n===5000?1000:0;
+document.getElementById('bonus').innerText='Special Bonus: ₹'+b;
+}
+function showPerformance(t){
+document.getElementById('performanceText').innerText=t+' Demo Performance';
+}
+function copyText(t){
+if(navigator.clipboard){
+navigator.clipboard.writeText(t).then(()=>alert('Copied')).catch(()=>alert(t));
+}else{alert(t);}
+}
+</script>
+</body>
+</html>
