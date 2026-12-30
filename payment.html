@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -233,69 +234,62 @@ body{
  font-size:13px;
 }
 
-/* BOTTOM NAVIGATION */
+/* SMALL BOTTOM MENU */
+
 .bottom{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  height:82px;
-  background:#fff;
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  align-items:center;
-  z-index:10;
-  padding:4px 3px;
-  box-shadow:0 -2px 10px #00000008;
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:72px;
+ background:white;
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ align-items:center;
+ z-index:10;
+ padding:4px 3px;
+ box-shadow:0 -2px 10px #00000008;
 }
 
 .nav{
-  border:0;
-  background:none;
-  color:#999;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:3px;
-  font-size:11px;
+ border:0;
+ background:none;
+ color:#999;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:3px;
+ font-size:11px;
 }
 
 .nav svg{
-  width:24px;
-  height:24px;
-  stroke:currentColor;
-  fill:none;
-  stroke-width:2.5;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+ width:24px;
+ height:24px;
+ stroke:currentColor;
+ fill:none;
+ stroke-width:2.5;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
 
 .nav.active{
-  color:#ff7700;
+ color:#f47700;
 }
 
 .wallet{
-  width:48px;
-  height:48px;
-  margin-top:-12px;
-  border-radius:50%;
-  background:#ff7900;
-  color:#49301f;
-  border:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+ width:52px;
+ height:52px;
+ margin-top:-12px;
+ border-radius:50%;
+ background:#ff7900;
+ color:#49301f;
+ justify-self:center;
 }
 
 .wallet svg{
-  width:24px;
-  height:24px;
-  stroke:currentColor;
-  fill:none;
-  stroke-width:2.5;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+ width:29px;
+ height:29px;
 }
 
 #toast{
@@ -534,4 +528,3 @@ render("top");
 
 </body>
 </html>
-
