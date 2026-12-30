@@ -277,6 +277,7 @@
       message.classList.add('show');
     });
 
+
     document.getElementById('registerLink').addEventListener('click', (e) => {
       e.preventDefault();
       showDialog('Register', 'यहाँ registration page या signup API जोड़ी जा सकती है।');
@@ -289,6 +290,94 @@
       e.preventDefault();
       showDialog('User Privacy Agreement', 'अपनी वेबसाइट की वास्तविक privacy policy का टेक्स्ट यहाँ जोड़ें।');
     });
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f0">
+<title>ShaktiPay - Register</title>
+<style>
+:root{--orange:#f58200;--orange2:#ff9d00;--ink:#402817;--muted:#a58d79;--paper:#fff8f0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(to bottom,#fff8f0 0%,#fff8f0 51%,#f1f7ff 51%,#f1f7ff 100%);color:var(--ink)}
+.topbar{height:136px;display:flex;align-items:center;justify-content:center;position:relative;padding-top:25px}
+.back{position:absolute;left:22px;top:78px;border:0;background:none;padding:0;cursor:pointer;color:#302b27}
+.back svg{width:42px;height:42px}
+h1{font-size:36px;font-weight:600;margin:0}
+main{width:min(100% - 40px,490px);margin:24px auto 0}
+.field{height:84px;border-radius:25px;background:#fff;border:1px solid #f0e6dc;box-shadow:0 6px 18px #d9a36d12;display:flex;align-items:center;gap:20px;padding:0 30px;margin-bottom:23px}
+.field svg{width:46px;height:46px;flex:none;stroke:#303030;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.field input{min-width:0;width:100%;border:0;outline:0;background:transparent;font-size:27px;color:#333}
+.field input::placeholder{color:var(--muted);opacity:1}
+.phone-code{font-size:24px;font-weight:700;color:#e87500;white-space:nowrap;border-right:1px solid #ead8c7;padding-right:17px}
+.otp{gap:18px;padding-right:20px}
+.otp button{border:0;border-radius:13px;background:#ffb77f;color:white;font-size:24px;font-weight:600;padding:13px 24px;cursor:pointer;white-space:nowrap}
+.signup{height:86px;width:100%;border:0;border-radius:48px;background:linear-gradient(100deg,#ff8500,#f69a00);color:white;font-size:30px;font-weight:600;box-shadow:0 10px 22px #ed84002b;cursor:pointer;margin-top:12px}
+.status{display:none;margin:14px 5px 0;padding:12px 15px;background:#fff0dc;color:#884000;border-radius:12px;font-size:15px}
+.status.show{display:block}
+@media(max-width:430px){.topbar{height:136px}h1{font-size:34px}.field{height:82px;padding:0 25px;gap:17px;margin-bottom:23px}.field input{font-size:25px}.field svg{width:44px;height:44px}.phone-code{font-size:22px;padding-right:14px}.otp button{font-size:21px;padding:13px 20px}.signup{height:86px;font-size:28px}}
+@media(max-width:360px){main{width:calc(100% - 28px)}.field{padding:0 17px;gap:12px}.field input{font-size:22px}.otp button{padding:12px 14px}.phone-code{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<button class="back" id="backBtn" aria-label="Go back">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 9 10 24l15 15M11 24h29"/></svg>
+</button>
+<h1>Register</h1>
+</header>
+<main>
+<form id="registerForm">
+<label class="field">
+<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="18" r="7"/><path d="M10 40c2-8 7-12 14-12s12 4 14 12"/></svg>
+<input id="username" placeholder="User Name" autocomplete="name" required>
+</label>
+<label class="field">
+<svg viewBox="0 0 48 48"><rect x="7" y="21" width="34" height="25" rx="2"/><path d="M13 21V14a11 11 0 0 1 22 0v7M24 29v9"/></svg>
+<input id="password" type="password" placeholder="Password" autocomplete="new-password" minlength="6" required>
+</label>
+<label class="field">
+<svg viewBox="0 0 48 48"><path d="M14 5c-3-1-6 2-7 5-2 7 5 18 12 25s18 14 25 12c3-1 6-4 5-7l-3-8-10-4-6 6c-5-2-10-7-12-12l6-6-4-10z" transform="translate(-2 -1) scale(.88)"/></svg>
+<span class="phone-code">+91</span>
+<input id="phone" type="tel" inputmode="numeric" placeholder="Phone" autocomplete="tel-national" pattern="[0-9]{10}" maxlength="10" required>
+</label>
+<label class="field otp">
+<svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="31" rx="2"/><path d="m5 10 19 16L43 10"/></svg>
+<input id="otp" inputmode="numeric" maxlength="6" placeholder="OTP Code">
+<button type="button" id="sendOtp">Send</button>
+</label>
+<label class="field">
+<svg viewBox="0 0 48 48"><path d="M18 29 12 23a9 9 0 0 1 13-13l6 6M30 19l6 6a9 9 0 0 1-13 13l-6-6M17 31l14-14"/></svg>
+<input id="invite" placeholder="Invite Code">
+</label>
+<button class="signup" type="submit">Sign Up</button>
+<p class="status" id="status" role="status"></p>
+</form>
+</main>
+<script>
+const statusBox=document.getElementById('status');
+function showStatus(text){statusBox.textContent=text;statusBox.classList.add('show')}
+document.getElementById('backBtn').addEventListener('click',()=>{if(history.length>1)history.back();else showStatus('Login page का लिंक यहाँ जोड़ें।')});
+document.getElementById('sendOtp').addEventListener('click',()=>{
+ const phone=document.getElementById('phone').value.trim();
+ if(!/^[0-9]{10}$/.test(phone)){showStatus('कृपया पहले 10 अंकों का सही मोबाइल नंबर दर्ज करें।');return}
+ showStatus('यह UI डेमो है। असली OTP भेजने के लिए SMS/OTP API जोड़नी होगी।');
+});
+document.getElementById('registerForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const username=document.getElementById('username').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const password=document.getElementById('password').value;
+ if(!username){showStatus('कृपया User Name दर्ज करें।');return}
+ if(!/^[0-9]{10}$/.test(phone)){showStatus('कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।');return}
+ if(password.length<6){showStatus('Password कम से कम 6 अक्षर का होना चाहिए।');return}
+ if(!/^[0-9]{4,6}$/.test(document.getElementById('otp').value.trim())){showStatus('कृपया OTP Code दर्ज करें।');return}
+ showStatus('Registration UI तैयार है। अकाउंट बनाने के लिए backend, OTP verification और database जोड़ना होगा।');
+});
+</script>
+</body>
+</html>
   </script>
 </body>
 </html>
