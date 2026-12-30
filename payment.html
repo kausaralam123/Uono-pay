@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +14,7 @@
 }
 
 body{
- font-family:Arial,sans-serif;
+ font-family:Arial,Helvetica,sans-serif;
  background:#fff8ef;
  color:#503421;
 }
@@ -22,8 +23,6 @@ body{
  width:100%;
  min-height:100vh;
  padding:20px 3.5vw 110px;
- background:#fff8ef;
- overflow:hidden;
 }
 
 .heading{
@@ -32,8 +31,6 @@ body{
  margin-top:8vh;
  margin-bottom:7vh;
 }
-
-/* CASHBACK */
 
 .cashback{
  height:420px;
@@ -152,16 +149,12 @@ body{
  font-size:4.5vw;
 }
 
-/* NOTICE */
-
 .notice{
  font-size:3.5vw;
  line-height:1.55;
  color:#967e6e;
  margin:3vh 2vw;
 }
-
-/* FILTERS */
 
 .filters{
  display:flex;
@@ -191,8 +184,6 @@ body{
  color:white;
 }
 
-/* PAYMENT CARDS */
-
 .orders{
  display:flex;
  flex-direction:column;
@@ -201,7 +192,7 @@ body{
 }
 
 .order{
- min-height:145px;
+ min-height:125px;
  position:relative;
  background:white;
  border-radius:20px;
@@ -211,6 +202,7 @@ body{
 
 .order-title{
  font-size:17px;
+ padding-right:125px;
 }
 
 .receive{
@@ -225,19 +217,14 @@ body{
  font-size:16px;
 }
 
-.quantity{
- margin-top:17px;
- font-size:14px;
- color:#987f70;
-}
-
 .reward{
- margin-top:10px;
+ margin-top:22px;
  font-size:14px;
  color:#987f70;
 }
 
-.reward span,.final span{
+.reward span,
+.final span{
  color:#d65d24;
 }
 
@@ -245,8 +232,6 @@ body{
  margin-top:10px;
  font-size:14px;
 }
-
-/* BOTTOM NAV */
 
 .bottom{
  position:fixed;
@@ -299,8 +284,6 @@ body{
 .wallet svg{
  width:43px;
  height:43px;
- fill:#49301f;
- stroke:#49301f;
 }
 
 #toast{
@@ -332,7 +315,6 @@ body{
 <div class="circle2"></div>
 
 <div class="cash-label">Cashback</div>
-
 <div class="percent">6%</div>
 
 <div class="chart">
@@ -365,42 +347,21 @@ body{
 </section>
 
 <div class="notice">
-⚠ This is a payment interface preview. No real payments are processed.
+⚠ Payment preview only. No real payment is processed.
 </div>
-
-<!-- PAYMENT AMOUNT FILTERS -->
 
 <div class="filters">
 
-<button class="filter active" data-group="top">
-Top Picks
-</button>
-
-<button class="filter" data-group="small">
-100-999
-</button>
-
-<button class="filter" data-group="medium">
-1000-5000
-</button>
-
-<button class="filter" data-group="large">
-10000-20000
-</button>
-
-<button class="filter" data-group="all">
-All Amounts
-</button>
+<button class="filter active" data-group="top">Top Picks</button>
+<button class="filter" data-group="small">100-999</button>
+<button class="filter" data-group="medium">1000-5000</button>
+<button class="filter" data-group="large">6000-20000</button>
 
 </div>
-
-<!-- PAYMENT LIST -->
 
 <section class="orders" id="orders"></section>
 
 </div>
-
-<!-- NAVIGATION -->
 
 <nav class="bottom">
 
@@ -419,14 +380,14 @@ Home
 Payment
 </button>
 
-<button class="nav wallet" onclick="message('Wallet preview')">
+<button class="nav wallet" onclick="message('Wallet preview only')">
 <svg viewBox="0 0 40 40">
 <rect x="4" y="12" width="32" height="23" rx="4"/>
 <path d="M4 18 H36 M25 25 H31"/>
 </svg>
 </button>
 
-<button class="nav" onclick="message('Statistics preview')">
+<button class="nav" onclick="message('Statistics preview only')">
 <svg viewBox="0 0 40 40">
 <circle cx="13" cy="13" r="7"/>
 <circle cx="27" cy="13" r="7"/>
@@ -436,7 +397,7 @@ Payment
 Statistics
 </button>
 
-<button class="nav" onclick="message('My Profile preview')">
+<button class="nav" onclick="message('My Profile preview only')">
 <svg viewBox="0 0 40 40">
 <circle cx="20" cy="20" r="16"/>
 <path d="M5 24 Q20 15 35 24 V35 H5Z"/>
@@ -450,98 +411,97 @@ My
 
 <script>
 
-const amounts=[
-100,200,300,400,500,600,700,800,900,
-1000,1500,2000,2500,3000,4000,5000,
-10000,15000,20000
+const amounts = [
+100,200,300,400,500,
+600,700,800,900,1000,
+1500,2000,2500,3000,
+4000,5000,6000,7000,
+8000,9000,10000,
+15000,20000
 ];
 
-const cashbackRate=0.06;
+const cashbackRate = 0.06;
 
 function money(value){
-return value.toLocaleString("en-IN",{
-minimumFractionDigits:2,
-maximumFractionDigits:2
-});
+ return value.toLocaleString("en-IN",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
 }
 
 function getList(group){
 
-if(group==="top"){
-return amounts.slice(0,6);
-}
+ if(group==="small"){
+  return amounts.filter(x=>x<=999);
+ }
 
-if(group==="small"){
-return amounts.filter(x=>x>=100&&x<=999);
-}
+ if(group==="medium"){
+  return amounts.filter(x=>x>=1000&&x<=5000);
+ }
 
-if(group==="medium"){
-return amounts.filter(x=>x>=1000&&x<=5000);
-}
+ if(group==="large"){
+  return amounts.filter(x=>x>=6000);
+ }
 
-if(group==="large"){
-return amounts.filter(x=>x>=10000&&x<=20000);
-}
+ return amounts;
 
-return amounts;
 }
 
 function render(group="top"){
 
-const container=document.getElementById("orders");
-container.innerHTML="";
+ const container=document.getElementById("orders");
+ container.innerHTML="";
 
-getList(group).forEach(amount=>{
+ getList(group).forEach(amount=>{
 
-const reward=amount*cashbackRate;
-const final=amount+reward;
+  const reward=amount*cashbackRate;
+  const final=amount+reward;
 
-const card=document.createElement("div");
-card.className="order";
+  const card=document.createElement("div");
+  card.className="order";
 
-const title=document.createElement("div");
-title.className="order-title";
-title.textContent="Order amount: "+money(amount);
+  const title=document.createElement("div");
+  title.className="order-title";
+  title.textContent="Order amount: "+money(amount);
 
-const button=document.createElement("button");
-button.className="receive";
-button.textContent="Receive";
-button.onclick=()=>{
-message("Preview only. No payment has been made.");
-};
+  const button=document.createElement("button");
+  button.className="receive";
+  button.textContent="Receive";
 
-const quantity=document.createElement("div");
-quantity.className="quantity";
-quantity.textContent="Order quantity: 0";
+  button.onclick=()=>{
+   message("Payment preview only. No real payment processed.");
+  };
 
-const rewardLine=document.createElement("div");
-rewardLine.className="reward";
-rewardLine.innerHTML=
-'Reward (6%): <span>'+money(reward)+'</span>';
+  const rewardLine=document.createElement("div");
+  rewardLine.className="reward";
+  rewardLine.innerHTML=
+   'Reward (6%): <span>'+money(reward)+'</span>';
 
-const finalLine=document.createElement("div");
-finalLine.className="final";
-finalLine.innerHTML=
-'Final: <span>'+money(final)+' INR</span>';
+  const finalLine=document.createElement("div");
+  finalLine.className="final";
+  finalLine.innerHTML=
+   'Final: <span>'+money(final)+' INR</span>';
 
-card.append(title,button,quantity,rewardLine,finalLine);
-container.appendChild(card);
+  card.append(title,button,rewardLine,finalLine);
 
-});
+  container.appendChild(card);
+
+ });
 
 }
 
 document.querySelectorAll(".filter").forEach(button=>{
 
-button.addEventListener("click",()=>{
+ button.addEventListener("click",()=>{
 
-document.querySelectorAll(".filter")
-.forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".filter")
+   .forEach(x=>x.classList.remove("active"));
 
-button.classList.add("active");
-render(button.dataset.group);
+  button.classList.add("active");
 
-});
+  render(button.dataset.group);
+
+ });
 
 });
 
@@ -549,15 +509,16 @@ let timer;
 
 function message(text){
 
-const toast=document.getElementById("toast");
-toast.textContent=text;
-toast.style.display="block";
+ const toast=document.getElementById("toast");
 
-clearTimeout(timer);
+ toast.textContent=text;
+ toast.style.display="block";
 
-timer=setTimeout(()=>{
-toast.style.display="none";
-},2500);
+ clearTimeout(timer);
+
+ timer=setTimeout(()=>{
+  toast.style.display="none";
+ },2500);
 
 }
 
