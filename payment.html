@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +21,7 @@ body{
 .app{
  width:100%;
  min-height:100vh;
- padding:20px 3.5vw 110px;
+ padding:20px 3.5vw 90px;
 }
 
 .heading{
@@ -31,6 +30,8 @@ body{
  margin-top:8vh;
  margin-bottom:7vh;
 }
+
+/* CASHBACK */
 
 .cashback{
  height:420px;
@@ -150,15 +151,15 @@ body{
 }
 
 .notice{
- font-size:3.5vw;
+ font-size:13px;
  line-height:1.55;
  color:#967e6e;
- margin:3vh 2vw;
+ margin:22px 5px;
 }
 
 .filters{
  display:flex;
- gap:2vw;
+ gap:8px;
  overflow-x:auto;
  padding:3px 0 12px;
  scrollbar-width:none;
@@ -172,10 +173,10 @@ body{
  flex-shrink:0;
  border:0;
  border-radius:40px;
- padding:12px 17px;
+ padding:11px 16px;
  background:#eee;
  color:#555;
- font-size:14px;
+ font-size:13px;
  white-space:nowrap;
 }
 
@@ -187,7 +188,7 @@ body{
 .orders{
  display:flex;
  flex-direction:column;
- gap:18px;
+ gap:14px;
  margin-top:12px;
 }
 
@@ -195,55 +196,58 @@ body{
  min-height:125px;
  position:relative;
  background:white;
- border-radius:20px;
- padding:20px 17px;
+ border-radius:18px;
+ padding:18px 15px;
  box-shadow:0 4px 15px #e9d9c633;
 }
 
 .order-title{
- font-size:17px;
- padding-right:125px;
+ font-size:16px;
+ padding-right:115px;
 }
 
 .receive{
  position:absolute;
- top:19px;
- right:17px;
+ top:16px;
+ right:14px;
  border:0;
  border-radius:40px;
  background:#ff7900;
  color:white;
- padding:12px 24px;
- font-size:16px;
+ padding:10px 18px;
+ font-size:14px;
 }
 
 .reward{
- margin-top:22px;
- font-size:14px;
+ margin-top:20px;
+ font-size:13px;
  color:#987f70;
 }
 
-.reward span,
-.final span{
+.reward span,.final span{
  color:#d65d24;
 }
 
 .final{
- margin-top:10px;
- font-size:14px;
+ margin-top:9px;
+ font-size:13px;
 }
+
+/* SMALL BOTTOM MENU */
 
 .bottom{
  position:fixed;
  bottom:0;
  left:0;
  width:100%;
- height:100px;
+ height:72px;
  background:white;
  display:grid;
  grid-template-columns:repeat(5,1fr);
  align-items:center;
  z-index:10;
+ padding:4px 3px;
+ box-shadow:0 -2px 10px #00000008;
 }
 
 .nav{
@@ -254,13 +258,13 @@ body{
  flex-direction:column;
  align-items:center;
  justify-content:center;
- gap:5px;
- font-size:14px;
+ gap:3px;
+ font-size:11px;
 }
 
 .nav svg{
- width:35px;
- height:35px;
+ width:24px;
+ height:24px;
  stroke:currentColor;
  fill:none;
  stroke-width:2.5;
@@ -273,33 +277,34 @@ body{
 }
 
 .wallet{
- width:85px;
- height:85px;
- margin-top:-28px;
+ width:52px;
+ height:52px;
+ margin-top:-12px;
  border-radius:50%;
  background:#ff7900;
  color:#49301f;
+ justify-self:center;
 }
 
 .wallet svg{
- width:43px;
- height:43px;
+ width:29px;
+ height:29px;
 }
 
 #toast{
  position:fixed;
- bottom:110px;
+ bottom:85px;
  left:50%;
  transform:translateX(-50%);
  background:#49301f;
  color:white;
  padding:12px 18px;
  border-radius:30px;
- font-size:14px;
+ font-size:13px;
  display:none;
  z-index:20;
+ white-space:nowrap;
 }
-
 </style>
 </head>
 
@@ -347,16 +352,14 @@ body{
 </section>
 
 <div class="notice">
-⚠ Payment preview only. No real payment is processed.
+Payment page preview. No real payment or cashback is processed.
 </div>
 
 <div class="filters">
-
 <button class="filter active" data-group="top">Top Picks</button>
 <button class="filter" data-group="small">100-999</button>
 <button class="filter" data-group="medium">1000-5000</button>
 <button class="filter" data-group="large">6000-20000</button>
-
 </div>
 
 <section class="orders" id="orders"></section>
@@ -411,7 +414,7 @@ My
 
 <script>
 
-const amounts = [
+const amounts=[
 100,200,300,400,500,
 600,700,800,900,1000,
 1500,2000,2500,3000,
@@ -420,7 +423,7 @@ const amounts = [
 15000,20000
 ];
 
-const cashbackRate = 0.06;
+const cashbackRate=0.06;
 
 function money(value){
  return value.toLocaleString("en-IN",{
@@ -444,7 +447,6 @@ function getList(group){
  }
 
  return amounts;
-
 }
 
 function render(group="top"){
@@ -469,7 +471,7 @@ function render(group="top"){
   button.textContent="Receive";
 
   button.onclick=()=>{
-   message("Payment preview only. No real payment processed.");
+   message("Preview only. No real payment processed.");
   };
 
   const rewardLine=document.createElement("div");
@@ -483,7 +485,6 @@ function render(group="top"){
    'Final: <span>'+money(final)+' INR</span>';
 
   card.append(title,button,rewardLine,finalLine);
-
   container.appendChild(card);
 
  });
@@ -498,7 +499,6 @@ document.querySelectorAll(".filter").forEach(button=>{
    .forEach(x=>x.classList.remove("active"));
 
   button.classList.add("active");
-
   render(button.dataset.group);
 
  });
@@ -510,7 +510,6 @@ let timer;
 function message(text){
 
  const toast=document.getElementById("toast");
-
  toast.textContent=text;
  toast.style.display="block";
 
@@ -528,3 +527,4 @@ render("top");
 
 </body>
 </html>
+
