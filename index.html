@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,32 +11,12 @@ body{font-family:Arial,Helvetica,sans-serif;background:#fff8f0;color:#503421}
 .app{width:100%;min-height:100vh;padding:20px 3.5vw 100px}
 .header{display:flex;align-items:center;justify-content:space-between}
 .profile{display:flex;align-items:center;gap:12px}
-.avatar{width:58px;height:58px;border-radius:50%;background:#e5efff;display:flex;align-items:center;justify-content:center;color:#60a5e8;font-size:38px}
+.avatar{width:58px;height:58px;border-radius:50%;background:#e5efff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.avatar svg{width:42px;height:42px;fill:#60a5e8}
 .username{font-size:22px}
 .user-id{color:#927969;margin-top:8px;font-size:15px}
-
-/* NOTIFICATION BELL */
-.notify{
-width:48px;
-height:48px;
-border:0;
-border-radius:50%;
-background:white;
-display:flex;
-align-items:center;
-justify-content:center;
-cursor:pointer;
-}
-.notify svg{
-width:25px;
-height:25px;
-stroke:#333;
-fill:none;
-stroke-width:2;
-stroke-linecap:round;
-stroke-linejoin:round;
-}
-
+.notify{width:48px;height:48px;border:0;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center}
+.notify svg{width:25px;height:25px;stroke:#333;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .space{height:38vh;min-height:170px}
 .balance{background:linear-gradient(115deg,#ff7900,#ff9900);border-radius:22px;color:white;padding:28px 24px;min-height:245px;position:relative;overflow:hidden}
 .balance:before,.balance:after{content:"";position:absolute;border-radius:50%;background:#ffcf42;width:100px;height:100px;right:-30px;top:-25px}
@@ -61,11 +42,27 @@ stroke-linejoin:round;
 .nav-item svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav-item.active{color:#e87900}
 .wallet-slot{display:flex;justify-content:center;align-items:center;height:100%}
-.wallet-button{width:56px;height:56px;border-radius:50%;background:#ff7900;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.wallet-button svg{width:25px;height:25px;stroke:#503421;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:380px){
-.wallet-button{width:52px;height:52px}
-.nav-item svg{width:24px;height:24px}
+
+/* SMALL CENTER WALLET ICON */
+.wallet-button{
+width:48px;
+height:48px;
+border-radius:50%;
+background:#ff7900;
+border:0;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+}
+.wallet-button svg{
+width:22px;
+height:22px;
+stroke:#503421;
+fill:none;
+stroke-width:2;
+stroke-linecap:round;
+stroke-linejoin:round;
 }
 </style>
 </head>
@@ -73,13 +70,17 @@ stroke-linejoin:round;
 <div class="app">
 <header class="header">
 <div class="profile">
-<div class="avatar">●</div>
+<div class="avatar">
+<svg viewBox="0 0 48 48">
+<circle cx="24" cy="16" r="11"/>
+<path d="M5 43c0-11 8-17 19-17s19 6 19 17z"/>
+</svg>
+</div>
 <div>
 <div class="username">Kausar321</div>
 <div class="user-id">ID: 776761</div>
 </div>
 </div>
-
 <button class="notify" onclick="alert('Notification preview')">
 <svg viewBox="0 0 24 24">
 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
@@ -137,7 +138,10 @@ stroke-linejoin:round;
 </button>
 <div class="wallet-slot">
 <button class="wallet-button" onclick="location.href='tools.html'">
-<svg viewBox="0 0 40 40"><rect x="4" y="10" width="32" height="23" rx="4"/><path d="M4 15h32 M25 24h7"/></svg>
+<svg viewBox="0 0 40 40">
+<rect x="4" y="10" width="32" height="23" rx="4"/>
+<path d="M4 15h32 M25 24h7"/>
+</svg>
 </button>
 </div>
 <button class="nav-item" onclick="alert('Statistics preview')">
