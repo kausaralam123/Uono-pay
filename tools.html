@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Tool - Yono Pay</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff8ef;color:#63452f;min-height:100vh;padding-bottom:100px}
+.header{height:105px;position:relative;display:flex;align-items:center;justify-content:center}
+.header h2{font-size:25px;margin-top:13px}
+.back{position:absolute;left:17px;top:43px;color:#3e3025;font-size:37px;text-decoration:none}
+.top-left{position:absolute;top:13px;left:80px;font-size:10px;color:#e00019}
+.top-right{position:absolute;right:40px;top:16px;color:#555;font-size:12px;font-weight:bold}
+.content{padding:20px 30px 0}
+.heading{text-align:center;color:#e95e00;font-size:29px;font-weight:500;margin:4px 0 22px}
+.tabs{height:57px;border-radius:35px;background:#ffead8;padding:5px;display:flex;margin-bottom:28px}
+.tab{width:100%;border:0;border-radius:30px;background:#ff7900;color:white;font-size:17px}
+.tool-list{display:flex;flex-direction:column;gap:17px}
+.tool-card{min-height:86px;border-radius:17px;background:rgba(255,255,255,.84);display:flex;align-items:center;padding:12px 21px;border:1.5px solid transparent;box-shadow:0 5px 13px rgba(130,90,50,.055)}
+.tool-card.selected{border-color:#ffad75}
+.logo{width:56px;height:56px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-right:16px;color:white;font-weight:bold;font-size:23px}
+.logo.paytm{background:#fff;color:#0875b9;font-size:17px}
+.logo.mobikwik{background:#0875d1;font-size:36px}
+.logo.phonepe{background:#6739b7;font-size:32px}
+.logo.navi{background:#61006d;font-size:32px}
+.logo.money{background:#075d48;border-radius:50%;font-size:28px}
+.logo.super{background:#5141ee;font-size:30px}
+.info{flex:1;min-width:0}
+.info h3{font-size:19px;font-weight:400;margin-bottom:8px}
+.info p{font-size:14px;color:#e76c26;white-space:nowrap}
+.reward{display:table;font-size:11px;background:#ff9d24;color:white;padding:3px 7px;border-radius:5px;margin:-2px 0 7px}
+.link{border:0;background:transparent;color:#0a9a64;font-size:14px;font-weight:500;margin-left:7px;white-space:nowrap;padding:8px 0 8px 5px}
+.sure{width:calc(100% - 20px);height:60px;display:block;margin:20px auto 0;border:0;border-radius:14px;background:#ff7900;color:white;font-size:20px}
+.notice{display:none;margin:13px 0;background:#fff0dc;color:#a94d00;padding:12px;text-align:center;border-radius:10px;font-size:13px}
+
+/* Bottom Navigation */
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:90px;background:#fff;display:flex;justify-content:space-around;align-items:center;z-index:10;padding:5px 4px 8px}
+.nav{width:20%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-decoration:none;color:#c7c7c7;font-size:14px;font-weight:500}
+.nav svg{width:43px;height:43px;fill:currentColor;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.center-link{width:20%;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.center-circle{width:55px;height:55px;border-radius:50%;background:#ff7900;display:flex;align-items:center;justify-content:center;margin-top:-12px}
+.center-circle svg{width:34px;height:34px;display:block}
+
+@media(max-width:380px){
+ .content{padding-left:20px;padding-right:20px}
+ .heading{font-size:25px}
+ .tool-card{padding:10px 13px}
+ .logo{width:52px;height:52px;margin-right:12px}
+ .info h3{font-size:17px}
+ .info p{font-size:12px}
+ .link{font-size:12px}
+ .nav{font-size:12px}
+ .nav svg{width:34px;height:34px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+ <a href="index.html" class="back">←</a>
+ <h2>Add Tool</h2>
+</header>
+
+<main class="content">
+ <h1 class="heading">Choose your payment</h1>
+ <div class="tabs">
+  <button class="tab">Personal</button>
+ </div>
+
+ <div class="tool-list" id="toolList"></div>
+
+ <button class="sure" onclick="confirmTool()">Sure</button>
+ <div class="notice" id="notice"></div>
+</main>
+
+<div class="bottom-nav">
+
+<a class="nav" href="index.html">
+<svg viewBox="0 0 48 48">
+<path d="M4 22L24 5L44 22V43H29V29H19V43H4Z"/>
+</svg>
+<span>Home</span>
+</a>
+
+<a class="nav" href="payment.html">
+<svg viewBox="0 0 48 48">
+<rect x="5" y="8" width="38" height="32" rx="3"/>
+<path d="M5 17H43M12 29H27" fill="none" stroke="#fff" stroke-width="3"/>
+</svg>
+<span>Payment</span>
+</a>
+
+<a class="center-link" href="tools.html">
+<div class="center-circle">
+<svg viewBox="0 0 56 56" fill="none">
+<rect x="5" y="10" width="46" height="36" rx="5" stroke="#49351e" stroke-width="3.5"/>
+<path d="M6 20H50" stroke="#49351e" stroke-width="3.5"/>
+<path d="M35 35H44" stroke="#49351e" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+</div>
+</a>
+
+<a class="nav" href="statistics.html">
+<svg viewBox="0 0 48 48">
+<circle cx="24" cy="15" r="9"/>
+<circle cx="10" cy="19" r="7"/>
+<circle cx="38" cy="19" r="7"/>
+<path d="M9 42C9 29 15 25 24 25C33 25 39 29 39 42Z"/>
+<path d="M2 40C2 30 5 27 12 27M46 40C46 30 43 27 36 27"/>
+</svg>
+<span>Statistics</span>
+</a>
+
+<a class="nav" href="profile.html">
+<svg viewBox="0 0 48 48">
+<circle cx="24" cy="15" r="10"/>
+<path d="M7 42C7 29 14 25 24 25C34 25 41 29 41 42Z"/>
+</svg>
+<span>My</span>
+</a>
+
+</div>
+
+<script>
+const tools=[
+{name:"Paytm",logo:"paytm",symbol:"Paytm",range:"Payin 100.00 - 20000.00"},
+{name:"Mobikwik",logo:"mobikwik",symbol:"M",range:"Payin 100.00 - 20000.00"},
+{name:"Phonepe",logo:"phonepe",symbol:"पे",range:"Payin 100.00 - 20000.00",reward:true},
+{name:"Navi",logo:"navi",symbol:"n",range:"Payin 30.00 - 20000.00"},
+{name:"MoneyView",logo:"money",symbol:"M",range:"Payin 30.00 - 20000.00"},
+{name:"SuperMoney",logo:"super",symbol:"◆",range:"Payin 30.00 - 2000.00"}
+];
+
+let selected="Paytm";
+
+function render(){
+ const list=document.getElementById("toolList");
+ list.innerHTML="";
+ tools.forEach(tool=>{
+  const card=document.createElement("div");
+  card.className="tool-card"+(selected===tool.name?" selected":"");
+  card.onclick=()=>{selected=tool.name;render()};
+
+  const logo=document.createElement("div");
+  logo.className="logo "+tool.logo;
+  logo.textContent=tool.symbol;
+
+  const info=document.createElement("div");
+  info.className="info";
+
+  const name=document.createElement("h3");
+  name.textContent=tool.name;
+  info.appendChild(name);
+
+  if(tool.reward){
+   const reward=document.createElement("span");
+   reward.className="reward";
+   reward.textContent="Payout Reward";
+   info.appendChild(reward);
+  }
+
+  const range=document.createElement("p");
+  range.textContent=tool.range;
+  info.appendChild(range);
+
+  const link=document.createElement("button");
+  link.className="link";
+  link.textContent="+ Link";
+  link.onclick=(event)=>{
+   event.stopPropagation();
+   document.getElementById("notice").style.display="block";
+   document.getElementById("notice").textContent=
+    tool.name+" selected for demo preview. No real account is linked.";
+  };
+
+  card.append(logo,info,link);
+  list.appendChild(card);
+ });
+}
+
+function confirmTool(){
+ const notice=document.getElementById("notice");
+ notice.style.display="block";
+ notice.textContent=selected+" selected for demo preview. No real payout is processed.";
+}
+
+render();
+</script>
+</body>
+</html>
