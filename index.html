@@ -4,164 +4,615 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yono Pay Demo</title>
+<title>Yono Pay</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f5f4;color:#222}
-header{background:#087b48;color:white;text-align:center;padding:20px}
-.container{max-width:600px;margin:auto;padding:15px}
-.page{display:none}
-.page.active{display:block}
-.balance{background:linear-gradient(135deg,#087b48,#12a76a);color:white;padding:22px;border-radius:15px}
-.balance h1{font-size:30px}
-.details,.item,.record{background:white;padding:16px;border-radius:12px;margin:12px 0}
-.details{text-align:center;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{text-align:center;cursor:pointer;font-weight:bold}
-.item span{display:block;font-size:26px;margin-bottom:8px}
-button{background:#087b48;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
-.back{margin:10px 0}
-.tabs{display:flex;gap:10px;margin:15px 0}
-.tabs button{flex:1;background:#ddd;color:#222}
-.tabs button.selected{background:#087b48;color:white}
-.status{color:#087b48;font-weight:bold}
-footer{text-align:center;color:#777;padding:20px;font-size:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:Arial,sans-serif;
+ background:#fff8ef;
+ color:#503421;
+}
+
+.app{
+ max-width:480px;
+ min-height:100vh;
+ margin:auto;
+ padding:22px 25px 120px;
+ background:#fff8ef;
+}
+
+/* PROFILE */
+
+.header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.profile{
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+
+.avatar{
+ width:78px;
+ height:78px;
+ background:#e5efff;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ color:#75a7ee;
+}
+
+.avatar svg{width:58px;height:58px}
+
+.username{
+ font-size:36px;
+ font-weight:600;
+}
+
+.user-id{
+ font-size:27px;
+ color:#967c6d;
+ margin-top:7px;
+}
+
+.copy{
+ border:0;
+ background:none;
+ font-size:25px;
+ margin-left:8px;
+}
+
+.bell{
+ width:58px;
+ height:58px;
+ border:0;
+ background:#fff;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+}
+
+.bell svg{width:40px;height:40px}
+
+/* SPACE */
+
+.space{
+ height:clamp(220px,30vh,400px);
+}
+
+/* BALANCE */
+
+.balance{
+ height:288px;
+ border-radius:25px;
+ background:linear-gradient(115deg,#ff7900,#ff9c00);
+ position:relative;
+ overflow:hidden;
+ padding:40px;
+ color:white;
+}
+
+.circle{
+ position:absolute;
+ border-radius:50%;
+ pointer-events:none;
+}
+
+.c1{
+ width:190px;height:190px;
+ right:-95px;top:-95px;
+ background:#ffd01b;
+}
+
+.c2{
+ width:145px;height:145px;
+ right:-35px;top:35px;
+ background:#ffb568;
+}
+
+.c3{
+ width:140px;height:140px;
+ left:-80px;bottom:-65px;
+ background:#ffad58;
+}
+
+.balance-title{
+ font-size:25px;
+ position:relative;
+ z-index:1;
+}
+
+.amount{
+ font-size:76px;
+ font-weight:600;
+ margin-top:20px;
+ position:relative;
+ z-index:1;
+}
+
+.detail{
+ position:absolute;
+ right:40px;
+ bottom:47px;
+ background:#fff;
+ border:0;
+ border-radius:40px;
+ padding:16px 60px;
+ color:#dc5c00;
+ font-size:24px;
+ z-index:2;
+}
+
+/* DEPOSIT WITHDRAWAL */
+
+.money{
+ display:flex;
+ height:138px;
+ margin-top:22px;
+ border-radius:24px;
+ overflow:hidden;
+ background:linear-gradient(110deg,#ff7900,#ff9d00);
+ color:white;
+}
+
+.money-box{
+ width:50%;
+ text-align:center;
+ padding-top:25px;
+ font-size:25px;
+}
+
+.money-box:first-child{
+ border-right:2px solid #ffb04e;
+}
+
+.money-box strong{
+ display:block;
+ font-size:30px;
+ margin-top:17px;
+}
+
+.green{color:#00a36a}
+.red{color:#e73524}
+
+/* SHORTCUTS */
+
+.shortcuts{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+ margin-top:25px;
+ text-align:center;
+}
+
+.shortcut{
+ background:none;
+ border:0;
+ color:#573d2d;
+ font-size:22px;
+ cursor:pointer;
+}
+
+.shortcut-icon{
+ height:100px;
+ width:100%;
+ background:#fff;
+ border-radius:20px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin-bottom:13px;
+ box-shadow:0 3px 12px #eadbc755;
+}
+
+.shortcut-icon svg{
+ width:65px;
+ height:65px;
+ stroke:#333;
+ stroke-width:2;
+ fill:none;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.usdt-wrap{position:relative}
+
+.usdt-tag{
+ position:absolute;
+ top:-12px;
+ right:-5px;
+ background:#ef5744;
+ color:white;
+ font-size:14px;
+ font-weight:bold;
+ border-radius:20px;
+ padding:5px 10px;
+}
+
+/* TRANSACTIONS */
+
+.transactions{
+ background:white;
+ border-radius:25px;
+ margin-top:26px;
+ padding:28px 22px;
+ min-height:250px;
+}
+
+.trans-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:27px;
+}
+
+.see-all{
+ background:none;
+ border:0;
+ color:#d96820;
+ font-size:21px;
+}
+
+.empty{
+ text-align:center;
+ margin-top:42px;
+}
+
+.empty strong{font-size:21px}
+
+.empty p{
+ font-size:19px;
+ color:#a18a7b;
+ margin-top:14px;
+}
+
+.topup{
+ margin-top:20px;
+ background:#ff8500;
+ color:white;
+ border:0;
+ border-radius:35px;
+ padding:14px 28px;
+ font-size:21px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:50%;
+ transform:translateX(-50%);
+ width:100%;
+ max-width:480px;
+ height:112px;
+ background:white;
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ align-items:center;
+ box-shadow:0 -2px 10px #eadbc733;
+ z-index:5;
+}
+
+.nav-item{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ border:0;
+ background:none;
+ color:#999;
+ font-size:17px;
+ cursor:pointer;
+}
+
+.nav-item svg{
+ width:38px;
+ height:38px;
+ stroke:currentColor;
+ fill:none;
+ stroke-width:2.5;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.nav-item.active{color:#f47700}
+
+.wallet{
+ width:100px;
+ height:100px;
+ border-radius:50%;
+ background:#ff7900;
+ color:#443023;
+ margin-top:-30px;
+}
+
+.wallet svg{
+ width:45px;
+ height:45px;
+}
+
+#message{
+ position:fixed;
+ bottom:125px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#4b3021;
+ color:white;
+ padding:13px 20px;
+ border-radius:30px;
+ font-size:15px;
+ display:none;
+ z-index:10;
+ text-align:center;
+}
+
+@media(max-width:380px){
+ .app{padding-left:18px;padding-right:18px}
+ .username{font-size:28px}
+ .user-id{font-size:21px}
+ .balance{padding:30px;height:260px}
+ .amount{font-size:65px}
+ .detail{right:22px;padding:13px 40px}
+ .shortcut{font-size:18px}
+ .shortcut-icon{height:75px}
+ .trans-heading{font-size:22px}
+ .nav-item{font-size:14px}
+}
 </style>
 </head>
+
 <body>
-<header>
-<h2>YONO PAY</h2>
-<small>DEMO WEBSITE</small>
+
+<div class="app">
+
+<header class="header">
+
+<div class="profile">
+
+<div class="avatar">
+<svg viewBox="0 0 60 60" fill="#77a9ed">
+<circle cx="30" cy="20" r="12"/>
+<path d="M5 56 Q7 35 30 35 Q53 35 55 56Z"/>
+</svg>
+</div>
+
+<div>
+<div class="username">Kausar321</div>
+<div class="user-id">
+ID: <span id="userId">776761</span>
+<button class="copy" onclick="copyID()">▢</button>
+</div>
+</div>
+
+</div>
+
+<button class="bell" onclick="showMessage('No new notifications')">
+<svg viewBox="0 0 40 40" fill="none"
+stroke="#333" stroke-width="2.8">
+<path d="M10 29 Q7 26 10 21 L11 13 Q13 5 20 5 Q28 5 29 14 L30 22 Q33 26 30 29Z"/>
+<path d="M15 32 Q20 38 25 32"/>
+</svg>
+</button>
+
 </header>
 
-<div class="container">
-<section id="home" class="page active">
-<div class="balance">
-<p>My Total Balance (Demo)</p>
-<h1>₹10,000.00</h1>
-<div class="details" onclick="openPage('history')">
-Payment History / Details →
-</div>
-</div>
-<div class="grid">
-<div class="item" onclick="openPage('payment')"><span>💳</span>Task / Payment</div>
-<div class="item" onclick="openPage('team')"><span>👥</span>Team</div>
-<div class="item" onclick="openPage('history')"><span>📦</span>Order</div>
-<div class="item" onclick="openPage('messages')"><span>🔔</span>Message</div>
-<div class="item" onclick="openPage('asset')"><span>💰</span>My Asset</div>
-<div class="item" onclick="openPage('performance')"><span>📊</span>Performance</div>
-</div>
+<div class="space"></div>
+
+<section class="balance">
+
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
+
+<div class="balance-title">Available Balance</div>
+
+<div class="amount">₹18</div>
+
+<button class="detail"
+onclick="showMessage('Demo Balance: ₹18')">
+Detail
+</button>
+
 </section>
 
-<section id="payment" class="page">
-<button class="back" onclick="openPage('home')">← Back</button>
-<h2>Payment Demo</h2>
-<div class="record">
-<p>Select Demo Amount</p>
-<div class="grid">
-<button onclick="amount(500)">₹500</button>
-<button onclick="amount(1000)">₹1000</button>
-<button onclick="amount(1500)">₹1500</button>
-<button onclick="amount(2000)">₹2000</button>
-<button onclick="amount(2500)">₹2500</button>
-<button onclick="amount(5000)">₹5000</button>
-</div>
-<h3 id="selectedAmount">Selected: ₹0</h3>
-<p>Demo Cashback: 6%</p>
-<p id="bonus">Special Bonus: ₹0</p>
-<p>Demo only. No real payment.</p>
-</div>
-</section>
+<section class="money">
 
-<section id="history" class="page">
-<button class="back" onclick="openPage('home')">← Back</button>
-<h2>Payment History</h2>
-<div class="tabs">
-<button id="receiveBtn" class="selected" onclick="showHistory('receive')">Receive</button>
-<button id="purchaseBtn" onclick="showHistory('purchase')">Purchase</button>
-</div>
-<div id="receive">
-<div class="record">
-<b>Demo Payment Received</b>
-<h2>₹500.00</h2>
-Order Code: DEMO001
-<p>Date: Demo Record</p>
-<span class="status">Succeed (Demo)</span>
-<button onclick="copyText('DEMO001')">Copy</button>
-</div>
-</div>
-<div id="purchase" style="display:none">
-<div class="record">
-<b>Demo Purchase</b>
-<h2>₹200.00</h2>
-Order Code: DEMO002
-<p>Date: Demo Record</p>
-<span class="status">Succeed (Demo)</span>
-<button onclick="copyText('DEMO002')">Copy</button>
-</div>
-</div>
-</section>
-
-<section id="messages" class="page">
-<button class="back" onclick="openPage('home')">← Back</button>
-<h2>Messages</h2>
-<div class="record">Welcome to Yono Pay Demo.</div>
-<div class="record">Sample notification.</div>
-</section>
-
-<section id="team" class="page">
-<button class="back" onclick="openPage('home')">← Back</button>
-<h2>My Team</h2>
-<div class="record">Team Members: 10 (Demo)</div>
-<div class="record">Total Commission: ₹500 (Demo)</div>
-</section>
-
-<section id="asset" class="page">
-<button class="back" onclick="openPage('home')">← Back</button>
-<h2>My Asset</h2>
-<div class="record">Demo Balance: ₹10,000</div>
-<div class="record">Demo Commission: ₹500</div>
-</section>
-
-<section id="performance" class="page">
-<button class="back" onclick="openPage('home')">← Back</button>
-<h2>Performance</h2>
-<div class="tabs">
-<button onclick="showPerformance('Day')">Day</button>
-<button onclick="showPerformance('Week')">Week</button>
-<button onclick="showPerformance('Month')">Month</button>
-</div>
-<div class="record" id="performanceText">Day Demo Performance</div>
-</section>
+<div class="money-box">
+<span class="green">↑</span>
+&nbsp;Deposit
+<strong>₹0</strong>
 </div>
 
-<footer>Yono Pay Demo | Sample data only</footer>
+<div class="money-box">
+<span class="red">↓</span>
+&nbsp;Withdrawal
+<strong>₹0</strong>
+</div>
+
+</section>
+
+<section class="shortcuts">
+
+<button class="shortcut"
+onclick="showMessage('USDT Demo Page')">
+
+<div class="shortcut-icon usdt-wrap">
+<span class="usdt-tag">109INR</span>
+<svg viewBox="0 0 64 64">
+<path d="M5 8 H59 V20 H5 Z"/>
+<path d="M12 20 V57 H52 V20"/>
+<path d="M20 29 H44"/>
+<path d="M32 29 V49"/>
+<path d="M23 35 L32 43 L41 35"/>
+</svg>
+</div>
+USDT
+</button>
+
+<button class="shortcut"
+onclick="showMessage('Task Demo Page')">
+
+<div class="shortcut-icon">
+<svg viewBox="0 0 64 64">
+<circle cx="13" cy="13" r="6"/>
+<circle cx="13" cy="32" r="6"/>
+<circle cx="13" cy="51" r="6"/>
+<path d="M27 13 H56 M27 32 H56 M27 51 H56"/>
+</svg>
+</div>
+Task
+</button>
+
+<button class="shortcut"
+onclick="showMessage('Team Demo Page')">
+
+<div class="shortcut-icon">
+<svg viewBox="0 0 64 64">
+<circle cx="32" cy="16" r="12"/>
+<path d="M8 57 Q9 36 32 36 Q55 36 56 57"/>
+<path d="M32 44 V59 M24 51 H40"/>
+</svg>
+</div>
+Team
+</button>
+
+<button class="shortcut"
+onclick="showMessage('Order Demo Page')">
+
+<div class="shortcut-icon">
+<svg viewBox="0 0 64 64">
+<rect x="12" y="9" width="40" height="48" rx="3"/>
+<path d="M23 9 V5 H41 V9"/>
+<path d="M35 17 L25 34 H34 L28 48"/>
+</svg>
+</div>
+Order
+</button>
+
+</section>
+
+<section class="transactions">
+
+<div class="trans-heading">
+<span>Transactions</span>
+
+<button class="see-all"
+onclick="showMessage('No transactions yet')">
+See All
+</button>
+</div>
+
+<div class="empty">
+
+<strong>No top-up orders yet</strong>
+
+<p>Top up now and start the game!</p>
+
+<button class="topup"
+onclick="showMessage('Demo only: No real payment')">
+Top up now
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- BOTTOM MENU -->
+
+<nav class="bottom-nav">
+
+<button class="nav-item active"
+onclick="showMessage('Home')">
+
+<svg viewBox="0 0 40 40">
+<path d="M4 18 L20 5 L36 18"/>
+<path d="M9 17 V35 H31 V17"/>
+<path d="M17 35 V24 H24 V35"/>
+</svg>
+Home
+</button>
+
+<button class="nav-item"
+onclick="showMessage('Payment Demo')">
+
+<svg viewBox="0 0 40 40">
+<rect x="4" y="9" width="32" height="23" rx="3"/>
+<path d="M4 16 H36 M10 25 H19"/>
+</svg>
+Payment
+</button>
+
+<button class="nav-item wallet"
+onclick="showMessage('Wallet Demo')">
+
+<svg viewBox="0 0 40 40">
+<rect x="4" y="11" width="32" height="23" rx="4"/>
+<path d="M4 17 H36 M25 24 H30"/>
+</svg>
+
+</button>
+
+<button class="nav-item"
+onclick="showMessage('Statistics Demo')">
+
+<svg viewBox="0 0 40 40">
+<circle cx="13" cy="13" r="7"/>
+<circle cx="27" cy="13" r="7"/>
+<path d="M3 34 Q3 22 13 22 Q20 22 21 30"/>
+<path d="M19 34 Q19 22 28 22 Q37 22 37 34"/>
+</svg>
+Statistics
+</button>
+
+<button class="nav-item"
+onclick="showMessage('My Profile Demo')">
+
+<svg viewBox="0 0 40 40">
+<circle cx="20" cy="20" r="16"/>
+<path d="M8 27 Q20 34 32 27"/>
+</svg>
+My
+</button>
+
+</nav>
+
+<div id="message"></div>
 
 <script>
-function openPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
+
+let timer;
+
+function showMessage(text){
+ const box=document.getElementById("message");
+ box.textContent=text;
+ box.style.display="block";
+
+ clearTimeout(timer);
+
+ timer=setTimeout(()=>{
+  box.style.display="none";
+ },2500);
 }
-function showHistory(type){
-document.getElementById('receive').style.display=type==='receive'?'block':'none';
-document.getElementById('purchase').style.display=type==='purchase'?'block':'none';
-document.getElementById('receiveBtn').classList.toggle('selected',type==='receive');
-document.getElementById('purchaseBtn').classList.toggle('selected',type==='purchase');
+
+function copyID(){
+ if(navigator.clipboard){
+  navigator.clipboard.writeText("776761")
+  .then(()=>showMessage("ID Copied"));
+ }else{
+  showMessage("ID: 776761");
+ }
 }
-function amount(n){
-document.getElementById('selectedAmount').innerText='Selected: ₹'+n;
-let b=n===2000?300:n===2500?500:n===5000?1000:0;
-document.getElementById('bonus').innerText='Special Bonus: ₹'+b;
-}
-function showPerformance(t){
-document.getElementById('performanceText').innerText=t+' Demo Performance';
-}
-function copyText(t){
-if(navigator.clipboard){
-navigator.clipboard.writeText(t).then(()=>alert('Copied')).catch(()=>alert(t));
-}else{alert(t);}
-}
+
 </script>
+
 </body>
 </html>
