@@ -5,311 +5,478 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yono Pay Payment</title>
+
 <style>
 *{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
 }
+
 body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:#fff8ef;
-  color:#503421;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#fff8ef;
+ color:#503421;
 }
+
 .app{
-  width:100%;
-  min-height:100vh;
-  padding:1px 3.5vw 100px;
+ width:100%;
+ min-height:100vh;
+ padding:1px 3.5vw 100px;
 }
+
 .heading{
-  text-align:center;
-  font-size:34px;
-  margin-top:7vh;
-  margin-bottom:5vh;
+ text-align:center;
+ font-size:34px;
+ margin-top:7vh;
+ margin-bottom:5vh;
 }
+
+/* CASHBACK BOX */
+
 .cashback{
-  height:420px;
-  max-height:61vw;
-  min-height:280px;
-  position:relative;
-  overflow:hidden;
-  border-radius:24px;
-  padding:7vw 8vw;
-  color:white;
-  background:linear-gradient(115deg,#ff7500,#ff9900);
+ width:100%;
+ height:420px;
+ max-height:61vw;
+ min-height:280px;
+ position:relative;
+ overflow:hidden;
+ border-radius:24px;
+ padding:7vw 8vw;
+ color:white;
+ background:linear-gradient(115deg,#ff7500,#ff9900);
 }
+
 .circle1,.circle2{
-  position:absolute;
-  border-radius:50%;
+ position:absolute;
+ border-radius:50%;
 }
+
 .circle1{
-  width:38vw;
-  height:38vw;
-  right:-17vw;
-  top:-15vw;
-  background:#ffdc42;
+ width:38vw;
+ height:38vw;
+ right:-17vw;
+ top:-15vw;
+ background:#ffdc42;
 }
+
 .circle2{
-  width:45vw;
-  height:45vw;
-  right:-20vw;
-  bottom:-25vw;
-  background:#ffbd45;
-  opacity:.5;
+ width:45vw;
+ height:45vw;
+ right:-20vw;
+ bottom:-25vw;
+ background:#ffbd45;
+ opacity:.5;
 }
+
 .cash-title{
-  position:relative;
-  font-size:35px;
-  z-index:2;
+ position:relative;
+ font-size:35px;
+ z-index:2;
 }
+
 .cash-percent{
-  position:relative;
-  font-size:75px;
-  margin-top:10px;
-  z-index:2;
+ position:relative;
+ font-size:75px;
+ margin-top:10px;
+ z-index:2;
 }
+
+/* GRAPH */
+
 .graph{
-  position:absolute;
-  right:9%;
-  top:12%;
-  height:120px;
-  display:flex;
-  align-items:end;
-  gap:12px;
+ position:absolute;
+ right:9%;
+ top:12%;
+ height:120px;
+ display:flex;
+ align-items:end;
+ gap:12px;
+ z-index:2;
 }
+
 .graph span{
-  width:35px;
-  background:#ffffff70;
+ width:35px;
+ background:#ffffff70;
 }
+
 .graph span:nth-child(1){height:25px}
 .graph span:nth-child(2){height:65px}
 .graph span:nth-child(3){height:110px}
 .graph span:nth-child(4){height:45px}
 .graph span:nth-child(5){height:75px}
+
+/* BALANCE REWARD PENDING */
+
 .stats{
-  position:absolute;
-  left:6.8%;
-  right:6.8%;
-  top:46%;
-  bottom:10.5%;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  grid-template-rows:1fr 1fr;
-  gap:12px;
+ position:absolute;
+ left:6.8%;
+ right:6.8%;
+ top:46%;
+ bottom:10.5%;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ grid-template-rows:1fr 1fr;
+ gap:12px;
 }
+
 .stat{
-  background:rgba(255,255,255,.22);
-  border:1px solid rgba(255,255,255,.30);
-  border-radius:12px;
-  padding:8px 10px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
+ background:rgba(255,255,255,.22);
+ border:1px solid rgba(255,255,255,.30);
+ border-radius:12px;
+ padding:8px 10px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
 }
+
 .stat.balance{
-  grid-column:1;
-  grid-row:1/3;
+ grid-column:1;
+ grid-row:1/3;
+ position:relative;
 }
+
+/* ₹18 EXACT CENTER */
+
+.stat.balance strong{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ width:100%;
+ text-align:center;
+ font-size:28px;
+ font-weight:500;
+ margin:0;
+}
+
 .stat small{
-  font-size:16px;
+ font-size:16px;
 }
+
+/* PENDING LITTLE UP */
+
+.stats .stat:last-child small{
+ transform:translateY(-5px);
+}
+
 .stat strong{
-  text-align:center;
-  font-size:28px;
-  font-weight:500;
-  margin-bottom:10px;
+ text-align:center;
+ font-size:28px;
+ font-weight:500;
+ margin-bottom:10px;
 }
+
+/* NOTICE */
+
 .notice{
-  color:#927d70;
-  font-size:17px;
-  line-height:1.5;
-  margin:20px 12px 26px;
+ color:#927d70;
+ font-size:17px;
+ line-height:1.5;
+ margin:20px 12px 26px;
 }
+
+/* CATEGORY BUTTONS */
+
 .categories{
-  display:flex;
-  gap:12px;
-  overflow-x:auto;
-  scrollbar-width:none;
-  margin-bottom:25px;
+ display:flex;
+ gap:12px;
+ overflow-x:auto;
+ scrollbar-width:none;
+ margin-bottom:25px;
 }
+
 .categories::-webkit-scrollbar{
-  display:none;
+ display:none;
 }
+
 .category{
-  border:none;
-  border-radius:35px;
-  padding:14px 22px;
-  background:#eee;
-  color:#555;
-  white-space:nowrap;
-  font-size:18px;
+ border:none;
+ border-radius:35px;
+ padding:14px 22px;
+ background:#eee;
+ color:#555;
+ white-space:nowrap;
+ font-size:18px;
+ flex-shrink:0;
 }
+
 .category.active{
-  background:#ff7500;
-  color:white;
+ background:#ff7500;
+ color:white;
 }
+
+/* ORDER CARDS */
+
 .orders{
-  display:flex;
-  flex-direction:column;
-  gap:20px;
+ display:flex;
+ flex-direction:column;
+ gap:20px;
 }
+
 .order{
-  background:#fff;
-  border-radius:18px;
-  padding:22px 25px;
-  box-shadow:0 5px 20px #d9bda31c;
+ background:#fff;
+ border-radius:18px;
+ padding:22px 25px;
+ box-shadow:0 5px 20px #d9bda31c;
+ display:grid;
+ grid-template-columns:1fr auto;
+ align-items:center;
+ gap:12px;
 }
+
+.order-info{
+ display:flex;
+ flex-direction:column;
+ gap:13px;
+ min-width:0;
+}
+
 .order-top{
-  font-size:21px;
-  margin-bottom:20px;
+ font-size:21px;
 }
+
+.reward-row{
+ font-size:18px;
+}
+
 .reward{
-  color:#ef6500;
+ color:#ef6500;
 }
-.receive{
-  float:right;
-  border:none;
-  border-radius:30px;
-  background:#ff7500;
-  color:white;
-  padding:12px 25px;
-  font-size:18px;
-}
+
 .final{
-  float:right;
-  font-size:17px;
-  margin-top:8px;
+ font-size:17px;
 }
-.order::after{
-  content:"";
-  display:block;
-  clear:both;
+
+.receive{
+ border:none;
+ border-radius:30px;
+ background:#ff7500;
+ color:white;
+ padding:12px 25px;
+ font-size:18px;
+ white-space:nowrap;
+ align-self:center;
 }
+
+/* BOTTOM NAVIGATION */
+
 .bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  height:82px;
-  background:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:space-around;
-  z-index:999;
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:82px;
+ background:#fff;
+ display:flex;
+ align-items:center;
+ justify-content:space-around;
+ z-index:999;
 }
+
 .nav-item{
-  flex:1;
-  height:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  gap:4px;
-  text-decoration:none;
-  color:#999;
-  font-size:12px;
-  font-weight:400;
+ flex:1;
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ gap:4px;
+ text-decoration:none;
+ color:#999;
+ font-size:12px;
+ font-weight:400;
 }
+
 .nav-item > svg{
-  width:24px;
-  height:24px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.6;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+ width:24px;
+ height:24px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:1.6;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
+
 .nav-item.active{
-  color:#df850d;
+ color:#df850d;
 }
+
 .wallet-circle{
-  width:54px;
-  height:54px;
-  border-radius:50%;
-  background:#ff7500;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin-top:-8px;
-  flex-shrink:0;
+ width:54px;
+ height:54px;
+ border-radius:50%;
+ background:#ff7500;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin-top:-8px;
+ flex-shrink:0;
 }
+
 .wallet-circle svg{
-  width:23px;
-  height:23px;
-  fill:none;
-  stroke:#713b13;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+ width:23px;
+ height:23px;
+ fill:none;
+ stroke:#713b13;
+ stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
+
+/* MOBILE */
+
 @media(max-width:400px){
-  .cash-title{font-size:28px;}
-  .cash-percent{font-size:60px;}
-  .nav-item{font-size:12px;}
-  .nav-item > svg{
-    width:22px;
-    height:22px;
-  }
-  .wallet-circle{
-    width:52px;
-    height:52px;
-  }
-  .wallet-circle svg{
-    width:22px;
-    height:22px;
-  }
-  .order{padding:18px;}
+
+ .cash-title{
+  font-size:28px;
+ }
+
+ .cash-percent{
+  font-size:60px;
+ }
+
+ .nav-item{
+  font-size:12px;
+ }
+
+ .nav-item > svg{
+  width:22px;
+  height:22px;
+ }
+
+ .wallet-circle{
+  width:52px;
+  height:52px;
+ }
+
+ .wallet-circle svg{
+  width:22px;
+  height:22px;
+ }
+
+ .order{
+  padding:18px;
+ }
+
+ .order-top{
+  font-size:18px;
+ }
+
+ .reward-row{
+  font-size:16px;
+ }
+
+ .final{
+  font-size:15px;
+ }
+
+ .receive{
+  padding:12px 18px;
+  font-size:16px;
+ }
 }
+
 </style>
 </head>
+
 <body>
+
 <div class="app">
+
 <h1 class="heading">Payment</h1>
+
+<!-- CASHBACK -->
+
 <section class="cashback">
+
 <div class="circle1"></div>
 <div class="circle2"></div>
+
 <div class="cash-title">Cashback</div>
 <div class="cash-percent">6%</div>
+
 <div class="graph">
-<span></span><span></span><span></span>
-<span></span><span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
 </div>
+
 <div class="stats">
+
 <div class="stat balance">
 <small>Balance</small>
 <strong>₹ 18</strong>
 </div>
+
 <div class="stat">
 <small>Reward</small>
 <strong>₹ 0</strong>
 </div>
+
 <div class="stat">
 <small>Pending</small>
 <strong>₹ 0</strong>
 </div>
+
 </div>
 </section>
+
+<!-- NOTICE -->
+
 <p class="notice">
 ⚠ Please use Freecharge or Phonepe or Mobikwik or Paytm or amazon or MoneyView wallet for payment!
 </p>
+
+<!-- CATEGORIES -->
+
 <div class="categories">
-<button class="category active" data-filter="all">Top Picks ⏷</button>
-<button class="category" data-filter="100-299">100-299</button>
-<button class="category" data-filter="300-499">300-499</button>
-<button class="category" data-filter="500-1000">500-1000</button>
-<button class="category" data-filter="1001-5000">1001-5000</button>
-<button class="category" data-filter="5001-20000">5001-20000</button>
-</div>
-<div class="orders" id="orders"></div>
+
+<button class="category active" data-filter="all">
+Top Picks ⏷
+</button>
+
+<button class="category" data-filter="100-299">
+100-299
+</button>
+
+<button class="category" data-filter="300-499">
+300-499
+</button>
+
+<button class="category" data-filter="500-1000">
+500-1000
+</button>
+
+<button class="category" data-filter="1001-5000">
+1001-5000
+</button>
+
+<button class="category" data-filter="5001-20000">
+5001-20000
+</button>
+
 </div>
 
+<!-- ORDERS -->
+
+<div class="orders" id="orders"></div>
+
+</div>
+
+<!-- FIVE BOTTOM ICONS -->
+
 <nav class="bottom-nav">
+
 <a href="./index.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>
 </svg>
 <span>Home</span>
 </a>
+
 <a href="payment.html" class="nav-item active">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
@@ -317,6 +484,7 @@ body{
 </svg>
 <span>Payment</span>
 </a>
+
 <a href="wallet.html" class="nav-item">
 <div class="wallet-circle">
 <svg viewBox="0 0 40 40">
@@ -326,6 +494,7 @@ body{
 </svg>
 </div>
 </a>
+
 <a href="statistics.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <circle cx="14" cy="12" r="7"/>
@@ -335,6 +504,7 @@ body{
 </svg>
 <span>Statistics</span>
 </a>
+
 <a href="my.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <circle cx="20" cy="13" r="8"/>
@@ -342,10 +512,13 @@ body{
 </svg>
 <span>My</span>
 </a>
+
 </nav>
 
 <script>
+
 /* ALL 23 AMOUNTS */
+
 const amounts=[
 100,200,300,400,500,
 600,700,800,900,1000,
@@ -355,13 +528,18 @@ const amounts=[
 ];
 
 /* PAYMENT LIST */
+
 const orders=document.getElementById("orders");
 
 function showOrders(filter="all"){
+
 orders.innerHTML="";
+
 amounts.forEach(amount=>{
+
 const reward=amount*0.06;
 const finalAmount=amount+reward;
+
 let show=true;
 
 if(filter==="100-299")
@@ -382,24 +560,33 @@ show=amount>=5001 && amount<=20000;
 if(!show)return;
 
 const card=document.createElement("div");
+
 card.className="order";
+
 card.innerHTML=`
+<div class="order-info">
+
 <div class="order-top">
 Order amount: ${amount.toFixed(2)}
 </div>
-<button class="receive" type="button">
-Receive
-</button>
-<div>
+
+<div class="reward-row">
 Reward:
 <span class="reward">${reward.toFixed(2)}</span>
 </div>
+
 <div class="final">
 Final:
 <span class="reward">
 ${finalAmount.toFixed(2)} INR
 </span>
 </div>
+
+</div>
+
+<button class="receive" type="button">
+Receive
+</button>
 `;
 
 card.querySelector(".receive").onclick=()=>{
@@ -407,21 +594,32 @@ alert("Demo only. Real payment is not connected.");
 };
 
 orders.appendChild(card);
+
 });
+
 }
 
 showOrders();
 
 /* FILTER BUTTONS */
+
 document.querySelectorAll(".category").forEach(button=>{
+
 button.addEventListener("click",()=>{
+
 document.querySelectorAll(".category").forEach(btn=>{
 btn.classList.remove("active");
 });
+
 button.classList.add("active");
+
 showOrders(button.dataset.filter);
+
 });
+
 });
+
 </script>
+
 </body>
 </html>
