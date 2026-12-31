@@ -304,7 +304,6 @@ body{
  fill:none;
  stroke-width:2;
 }
-
 </style>
 </head>
 
@@ -331,12 +330,10 @@ body{
 </div>
 
 <button class="notify" onclick="alert('Notification preview')">
-
 <svg viewBox="0 0 24 24">
 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
 <path d="M10 21h4"/>
 </svg>
-
 </button>
 
 </header>
@@ -381,77 +378,57 @@ Detail
 
 <section class="quick">
 
-<!-- USDT OPENS PAYMENT -->
-
 <button class="quick-item"
 onclick="location.href='payment.html'">
 
 <div class="quick-icon">
-
 <svg viewBox="0 0 48 48">
 <path d="M5 8h38v8H5z M9 16v26h30V16 M16 23h16 M16 29h16 M24 23v15"/>
 </svg>
-
 </div>
 
 <span>USDT</span>
-
 </button>
-
-<!-- TASK OPENS PAYMENT -->
 
 <button class="quick-item"
 onclick="location.href='payment.html'">
 
 <div class="quick-icon">
-
 <svg viewBox="0 0 48 48">
 <circle cx="9" cy="12" r="3"/>
 <circle cx="9" cy="24" r="3"/>
 <circle cx="9" cy="36" r="3"/>
 <path d="M18 12h24 M18 24h24 M18 36h24"/>
 </svg>
-
 </div>
 
 <span>Task</span>
-
 </button>
-
-<!-- TEAM -->
 
 <button class="quick-item"
 onclick="alert('Team preview')">
 
 <div class="quick-icon">
-
 <svg viewBox="0 0 48 48">
 <circle cx="24" cy="13" r="8"/>
 <path d="M7 40c0-9 7-14 17-14s17 5 17 14 M24 31v13 M18 37h12"/>
 </svg>
-
 </div>
 
 <span>Team</span>
-
 </button>
-
-<!-- ORDER -->
 
 <button class="quick-item"
 onclick="alert('Order preview')">
 
 <div class="quick-icon">
-
 <svg viewBox="0 0 48 48">
 <rect x="9" y="9" width="30" height="34" rx="3"/>
 <path d="M18 9V5h12v4 M27 15l-7 13h8l-7 9"/>
 </svg>
-
 </div>
 
 <span>Order</span>
-
 </button>
 
 </section>
@@ -461,17 +438,12 @@ onclick="alert('Order preview')">
 <section class="transactions">
 
 <div class="transaction-title">
-
 <span>Transactions</span>
-
 <span class="see-all">See All</span>
-
 </div>
 
 <div style="text-align:center;margin-top:55px;color:#927969">
-
 No top-up orders yet
-
 </div>
 
 </section>
@@ -492,7 +464,6 @@ onclick="location.href='index.html'">
 </svg>
 
 <span>Home</span>
-
 </button>
 
 <!-- PAYMENT -->
@@ -506,10 +477,9 @@ onclick="location.href='payment.html'">
 </svg>
 
 <span>Payment</span>
-
 </button>
 
-<!-- WALLET -->
+<!-- WALLET / TOOLS -->
 
 <div class="wallet-slot">
 
@@ -525,10 +495,10 @@ onclick="location.href='tools.html'">
 
 </div>
 
-<!-- STATISTICS -->
+<!-- STATISTICS: OPEN PAYMENT PAGE STATISTICS -->
 
 <button class="nav-item"
-onclick="alert('Statistics preview')">
+onclick="location.href='payment.html#statistics'">
 
 <svg viewBox="0 0 40 40">
 <circle cx="14" cy="13" r="7"/>
@@ -537,13 +507,12 @@ onclick="alert('Statistics preview')">
 </svg>
 
 <span>Statistics</span>
-
 </button>
 
 <!-- MY -->
 
 <button class="nav-item"
-onclick="alert('My Profile preview')">
+onclick="location.href='my.html'">
 
 <svg viewBox="0 0 40 40">
 <circle cx="20" cy="14" r="10"/>
@@ -551,7 +520,6 @@ onclick="alert('My Profile preview')">
 </svg>
 
 <span>My</span>
-
 </button>
 
 </nav>
