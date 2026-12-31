@@ -12,7 +12,6 @@
  padding:0;
  box-sizing:border-box;
 }
-
 html,body{
  width:100%;
  min-height:100%;
@@ -20,7 +19,6 @@ html,body{
  background:#ffffff;
  color:#503b2b;
 }
-
 .page{
  width:100%;
  max-width:772px;
@@ -31,9 +29,7 @@ html,body{
  overflow:hidden;
  background:#fff;
 }
-
 /* LOGO */
-
 .logo{
  position:absolute;
  top:6.45%;
@@ -45,12 +41,10 @@ html,body{
  flex-direction:column;
  align-items:center;
 }
-
 .logo svg{
  width:100%;
  height:78%;
 }
-
 .logo-name{
  font-size:clamp(30px,7.5vw,70px);
  line-height:1;
@@ -58,12 +52,10 @@ html,body{
  letter-spacing:-2px;
  margin-top:-1%;
 }
-
 .logo-name .yono{color:#4b087e}
 .logo-name .pay{color:#f36a00}
 
 /* INPUT BOX */
-
 .field{
  position:absolute;
  left:13.1%;
@@ -78,7 +70,6 @@ html,body{
  gap:4%;
  box-shadow:0 2px 5px rgba(0,0,0,.035);
 }
-
 .field svg{
  width:10%;
  height:65%;
@@ -89,7 +80,6 @@ html,body{
  stroke-linecap:round;
  stroke-linejoin:round;
 }
-
 .field input{
  width:100%;
  min-width:0;
@@ -99,22 +89,14 @@ html,body{
  font-size:clamp(18px,4.5vw,34px);
  color:#503b2b;
 }
-
 .field input::placeholder{
  color:#aa9079;
  opacity:1;
 }
-
-.phone{
- top:33.55%;
-}
-
-.password{
- top:40.8%;
-}
+.phone{top:33.55%;}
+.password{top:40.8%;}
 
 /* REGISTER AND REMEMBER */
-
 .options{
  position:absolute;
  top:48.25%;
@@ -125,12 +107,10 @@ html,body{
  align-items:center;
  font-size:clamp(14px,3.3vw,25px);
 }
-
 .options a{
  color:#d96816;
  text-decoration:underline;
 }
-
 .remember{
  display:flex;
  align-items:center;
@@ -138,7 +118,6 @@ html,body{
  color:#d96816;
  white-space:nowrap;
 }
-
 .remember input{
  appearance:none;
  width:clamp(15px,3.5vw,26px);
@@ -147,14 +126,12 @@ html,body{
  border-radius:50%;
  background:white;
 }
-
 .remember input:checked{
  background:#55c653;
  border-color:#55c653;
 }
 
 /* PRIVACY */
-
 .agree{
  position:absolute;
  top:54.45%;
@@ -167,7 +144,6 @@ html,body{
  color:#8d7663;
  font-size:clamp(13px,3.1vw,24px);
 }
-
 .agree input{
  appearance:none;
  width:clamp(15px,3.6vw,27px);
@@ -176,7 +152,6 @@ html,body{
  background:#55c653;
  position:relative;
 }
-
 .agree input:checked:after{
  content:"✓";
  position:absolute;
@@ -186,14 +161,12 @@ html,body{
  left:25%;
  top:0;
 }
-
 .agree a{
  color:#b85b20;
  text-decoration:underline;
 }
 
 /* SIGN IN BUTTON */
-
 .signin{
  position:absolute;
  top:57.9%;
@@ -210,7 +183,6 @@ html,body{
 }
 
 /* FORGET PASSWORD */
-
 .forgot{
  position:absolute;
  top:69.7%;
@@ -223,7 +195,6 @@ html,body{
 }
 
 /* VERSION */
-
 .version{
  position:absolute;
  right:5.5%;
@@ -231,7 +202,6 @@ html,body{
  color:#888;
  font-size:clamp(13px,3vw,23px);
 }
-
 .notice{
  position:absolute;
  top:65%;
@@ -244,13 +214,10 @@ html,body{
 </head>
 
 <body>
-
 <main class="page">
 
 <!-- YONO PAY LOGO -->
-
 <div class="logo">
-
 <svg viewBox="0 0 400 310" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
@@ -263,91 +230,64 @@ html,body{
   <stop offset="1" stop-color="#ff8500"/>
  </linearGradient>
 </defs>
-
-<path d="M200 12
-A145 145 0 1 0 345 157"
+<path d="M200 12 A145 145 0 1 0 345 157"
 fill="none" stroke="url(#ring)" stroke-width="13"
 stroke-linecap="round"/>
-
-<path d="M80 75
-L135 75
-L185 145
-L235 75
-L292 75
-L208 185
-L208 245
-L160 245
-L160 185Z"
+<path d="M80 75 L135 75 L185 145 L235 75
+L292 75 L208 185 L208 245 L160 245 L160 185Z"
 fill="url(#letter)"/>
-
-<path d="M105 215
-C140 270 250 255 300 170
+<path d="M105 215 C140 270 250 255 300 170
 C275 265 160 295 105 250
 C90 240 92 225 105 215Z"
 fill="url(#ring)"/>
-
 </svg>
 
 <div class="logo-name">
 <span class="yono">Yono</span><span class="pay">Pay</span>
 </div>
-
 </div>
 
 <!-- PHONE -->
-
 <label class="field phone">
-
 <svg viewBox="0 0 48 48">
 <circle cx="24" cy="24" r="20"/>
 <circle cx="24" cy="18" r="7"/>
 <path d="M10 39c2-8 8-12 14-12s12 4 14 12"/>
 </svg>
-
-<input id="phone" type="tel" placeholder="Phone"
-inputmode="numeric" required>
-
+<input id="phone" type="tel"
+placeholder="Phone" inputmode="numeric"
+maxlength="10" required>
 </label>
 
 <!-- PASSWORD -->
-
 <label class="field password">
-
 <svg viewBox="0 0 48 48">
 <rect x="7" y="21" width="34" height="24" rx="3"/>
 <path d="M14 21v-8a10 10 0 0 1 20 0v8M24 30v7"/>
 </svg>
-
 <input id="password" type="password"
 placeholder="Password" required>
-
 </label>
 
 <!-- OPTIONS -->
-
 <div class="options">
-
 <a href="register.html">Register</a>
 
 <label class="remember">
 <input type="checkbox" id="remember">
 <span>Remember Me</span>
 </label>
-
 </div>
 
 <!-- PRIVACY -->
-
 <label class="agree">
-
 <input type="checkbox" checked required>
-
-<span>Agree<a href="#" id="privacyLink">"User Privacy Agreement"</a></span>
-
+<span>Agree
+<a href="#" id="privacyLink">"User Privacy Agreement"</a>
+</span>
 </label>
 
 <!-- SIGN IN -->
-
 <button class="signin" id="signin" type="button">
 Sign In
 </button>
@@ -355,48 +295,91 @@ Sign In
 <div class="notice" id="notice"></div>
 
 <!-- FORGET PASSWORD -->
-
 <a href="#" class="forgot" id="forgot">
 Forget Password
 </a>
 
 <!-- VERSION -->
-
 <div class="version">v1.5.6</div>
 
 </main>
 
 <script>
-document.getElementById("signin").addEventListener("click",function(){
+const phoneInput = document.getElementById("phone");
+const passwordInput = document.getElementById("password");
+const notice = document.getElementById("notice");
 
- const phone=document.getElementById("phone").value.trim();
- const password=document.getElementById("password").value;
- const privacy=document.querySelector(".agree input").checked;
- const saved=JSON.parse(localStorage.getItem("yonoPayUser")||"null");
- const notice=document.getElementById("notice");
+/* LOGIN */
+document.getElementById("signin")
+.addEventListener("click",function(){
+
+ const phone = phoneInput.value.trim();
+ const password = passwordInput.value;
+ const privacy = document.querySelector(".agree input").checked;
+
+ let saved;
+
+ try{
+  saved = JSON.parse(
+   localStorage.getItem("yonoPayUser") || "null"
+  );
+ }catch(error){
+  saved = null;
+ }
+
+ notice.textContent = "";
 
  if(!phone || !password){
-  notice.textContent="Enter Phone and Password";
+  notice.textContent = "Enter Phone and Password";
+  return;
+ }
+
+ if(!/^[0-9]{10}$/.test(phone)){
+  notice.textContent = "Enter valid 10 digit Phone Number";
   return;
  }
 
  if(!privacy){
-  notice.textContent="Please agree to User Privacy Agreement";
+  notice.textContent =
+  "Please agree to User Privacy Agreement";
   return;
  }
 
- if(saved && saved.phone===phone && saved.password===password){
-  location.href="index.html";
+ if(
+  saved &&
+  saved.phone === phone &&
+  saved.password === password
+ ){
+
+  localStorage.setItem("yonoPayLoggedIn","true");
+
+  localStorage.setItem(
+   "yonoPayCurrentUser",
+   JSON.stringify({
+    username:saved.username,
+    phone:saved.phone,
+    userCode:saved.userCode || ""
+   })
+  );
+
+  location.href = "home.html";
+
  }else{
-  notice.textContent="Phone number or password is incorrect";
+
+  notice.textContent =
+  "Phone number or password is incorrect";
+
  }
+
 });
 
+/* FORGET PASSWORD */
 document.getElementById("forgot").onclick=function(e){
  e.preventDefault();
  alert("Please contact the site administrator.");
 };
 
+/* PRIVACY */
 document.getElementById("privacyLink").onclick=function(e){
  e.preventDefault();
  alert("User Privacy Agreement");
