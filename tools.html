@@ -207,7 +207,7 @@ body{
  font-size:13px;
 }
 
-/* BOTTOM NAVIGATION - ORIGINAL PAYMENT CSS */
+/* BOTTOM NAVIGATION - ORIGINAL PAYMENT DESIGN */
 
 .bottom-nav{
  position:fixed;
@@ -250,6 +250,8 @@ body{
  color:#df850d;
 }
 
+/* WALLET ORANGE CIRCLE */
+
 .wallet-circle{
  width:54px;
  height:54px;
@@ -272,7 +274,7 @@ body{
  stroke-linejoin:round;
 }
 
-/* ORIGINAL MOBILE NAVIGATION CSS */
+/* ORIGINAL MOBILE NAVIGATION */
 
 @media(max-width:400px){
 
@@ -331,6 +333,7 @@ body{
   font-size:12px;
  }
 }
+
 </style>
 </head>
 
@@ -351,15 +354,19 @@ body{
 
  <div class="tool-list" id="toolList"></div>
 
- <button class="sure" onclick="confirmTool()">Sure</button>
+ <button class="sure" onclick="confirmTool()">
+  Sure
+ </button>
 
  <div class="notice" id="notice"></div>
 
 </main>
 
-<!-- FIVE ORIGINAL BOTTOM ICONS -->
+<!-- FIVE BOTTOM ICONS -->
 
 <nav class="bottom-nav">
+
+<!-- HOME -->
 
 <a href="./index.html" class="nav-item">
 <svg viewBox="0 0 40 40">
@@ -368,7 +375,9 @@ body{
 <span>Home</span>
 </a>
 
-<a href="payment.html" class="nav-item active">
+<!-- PAYMENT: ACTIVE REMOVED -->
+
+<a href="payment.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
 <path d="M6 16 H34 M10 25 H17"/>
@@ -376,7 +385,9 @@ body{
 <span>Payment</span>
 </a>
 
-<a href="wallet.html" class="nav-item">
+<!-- WALLET: ACTIVE MOVED HERE -->
+
+<a href="wallet.html" class="nav-item active">
 <div class="wallet-circle">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
@@ -385,6 +396,8 @@ body{
 </svg>
 </div>
 </a>
+
+<!-- STATISTICS -->
 
 <a href="statistics.html" class="nav-item">
 <svg viewBox="0 0 40 40">
@@ -395,6 +408,8 @@ body{
 </svg>
 <span>Statistics</span>
 </a>
+
+<!-- MY -->
 
 <a href="my.html" class="nav-item">
 <svg viewBox="0 0 40 40">
@@ -475,6 +490,7 @@ function render(){
   const logo=document.createElement("div");
 
   logo.className="logo "+tool.logo;
+
   logo.textContent=tool.symbol;
 
   const info=document.createElement("div");
@@ -492,6 +508,7 @@ function render(){
    const reward=document.createElement("span");
 
    reward.className="reward";
+
    reward.textContent="Payout Reward";
 
    info.appendChild(reward);
@@ -507,6 +524,7 @@ function render(){
   const link=document.createElement("button");
 
   link.className="link";
+
   link.textContent="+ Link";
 
   link.onclick=(event)=>{
@@ -518,7 +536,8 @@ function render(){
    notice.style.display="block";
 
    notice.textContent=
-   tool.name+" selected for demo preview. No real account is linked.";
+   tool.name+
+   " selected for demo preview. No real account is linked.";
 
   };
 
@@ -530,7 +549,7 @@ function render(){
 
 }
 
-/* CONFIRM */
+/* CONFIRM TOOL */
 
 function confirmTool(){
 
@@ -539,7 +558,8 @@ function confirmTool(){
  notice.style.display="block";
 
  notice.textContent=
- selected+" selected for demo preview. No real payout is processed.";
+ selected+
+ " selected for demo preview. No real payout is processed.";
 
 }
 
