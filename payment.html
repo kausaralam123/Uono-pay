@@ -265,7 +265,6 @@ body{
 <body>
 <div class="app">
 <h1 class="heading">Payment</h1>
-
 <section class="cashback">
 <div class="circle1"></div>
 <div class="circle2"></div>
@@ -290,11 +289,9 @@ body{
 </div>
 </div>
 </section>
-
 <p class="notice">
 ⚠ Please use Freecharge or Phonepe or Mobikwik or Paytm or amazon or MoneyView wallet for payment!
 </p>
-
 <div class="categories">
 <button class="category active" data-filter="all">Top Picks ⏷</button>
 <button class="category" data-filter="100-299">100-299</button>
@@ -303,18 +300,16 @@ body{
 <button class="category" data-filter="1001-5000">1001-5000</button>
 <button class="category" data-filter="5001-20000">5001-20000</button>
 </div>
-
 <div class="orders" id="orders"></div>
 </div>
 
 <nav class="bottom-nav">
-<a href="home.html" class="nav-item">
+<a href="./index.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>
 </svg>
 <span>Home</span>
 </a>
-
 <a href="payment.html" class="nav-item active">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
@@ -322,7 +317,6 @@ body{
 </svg>
 <span>Payment</span>
 </a>
-
 <a href="wallet.html" class="nav-item">
 <div class="wallet-circle">
 <svg viewBox="0 0 40 40">
@@ -332,7 +326,6 @@ body{
 </svg>
 </div>
 </a>
-
 <a href="statistics.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <circle cx="14" cy="12" r="7"/>
@@ -342,7 +335,6 @@ body{
 </svg>
 <span>Statistics</span>
 </a>
-
 <a href="my.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <circle cx="20" cy="13" r="8"/>
@@ -367,7 +359,6 @@ const orders=document.getElementById("orders");
 
 function showOrders(filter="all"){
 orders.innerHTML="";
-
 amounts.forEach(amount=>{
 const reward=amount*0.06;
 const finalAmount=amount+reward;
@@ -392,7 +383,6 @@ if(!show)return;
 
 const card=document.createElement("div");
 card.className="order";
-
 card.innerHTML=`
 <div class="order-top">
 Order amount: ${amount.toFixed(2)}
