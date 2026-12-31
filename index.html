@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yono Pay</title>
+<title>Yono Pay - Login</title>
 
 <style>
 *{
@@ -11,531 +11,379 @@
  padding:0;
  box-sizing:border-box;
 }
-
-body{
- font-family:Arial,Helvetica,sans-serif;
- background:#fff8f0;
- color:#503421;
-}
-
-.app{
+html,body{
  width:100%;
+ min-height:100%;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#ffffff;
+ color:#503b2b;
+}
+.page{
+ width:100%;
+ max-width:772px;
+ aspect-ratio:772 / 1536;
  min-height:100vh;
- padding:20px 3.5vw 100px;
-}
-
-.header{
- display:flex;
- align-items:center;
- justify-content:space-between;
-}
-
-.profile{
- display:flex;
- align-items:center;
- gap:12px;
-}
-
-.avatar{
- width:58px;
- height:58px;
- border-radius:50%;
- background:#e5efff;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-shrink:0;
-}
-
-.avatar svg{
- width:42px;
- height:42px;
- fill:#60a5e8;
-}
-
-.username{
- font-size:22px;
-}
-
-.user-id{
- color:#927969;
- margin-top:8px;
- font-size:15px;
-}
-
-.notify{
- width:48px;
- height:48px;
- border:0;
- border-radius:50%;
- background:white;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-
-.notify svg{
- width:25px;
- height:25px;
- stroke:#333;
- fill:none;
- stroke-width:2;
- stroke-linecap:round;
- stroke-linejoin:round;
-}
-
-.space{
- height:0;
- min-height:0;
-}
-
-/* BALANCE BOX */
-
-.balance{
- background:linear-gradient(115deg,#ff7900,#ff9900);
- border-radius:22px;
- color:white;
- padding:20px 24px;
- height:165px;
- min-height:165px;
+ margin:auto;
  position:relative;
  overflow:hidden;
+ background:#fff;
 }
-
-.balance:before,
-.balance:after{
- content:"";
+/* LOGO */
+.logo{
  position:absolute;
- border-radius:50%;
- background:#ffcf42;
- width:100px;
- height:100px;
- right:-30px;
- top:-25px;
-}
-
-.balance:after{
- background:#ffb34e;
- top:25px;
- right:-45px;
-}
-
-.balance-label,
-.balance-amount,
-.detail{
- position:relative;
- z-index:2;
-}
-
-.balance-label{
- font-size:16px;
-}
-
-.balance-amount{
- font-size:42px;
- margin-top:10px;
-}
-
-.detail{
- float:right;
- margin-top:5px;
- background:white;
- color:#d66b00;
- border:0;
- border-radius:30px;
- padding:12px 42px;
- font-size:15px;
-}
-
-/* DEPOSIT WITHDRAWAL */
-
-.actions{
- margin-top:14px;
- background:linear-gradient(115deg,#ff7900,#ff9900);
- border-radius:18px;
- color:white;
- display:grid;
- grid-template-columns:1fr 1fr;
- padding:18px 8px;
- text-align:center;
-}
-
-.action{
- font-size:16px;
- padding:4px;
-}
-
-.action:first-child{
- border-right:1px solid #ffbd55;
-}
-
-.action strong{
- display:block;
- margin-top:12px;
- font-size:18px;
-}
-
-/* QUICK ICONS */
-
-.quick{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:8px;
- margin-top:24px;
-}
-
-.quick-item{
- text-align:center;
- border:0;
- background:transparent;
- color:#503421;
-}
-
-.quick-icon{
- height:76px;
- border-radius:15px;
- background:white;
+ top:6.45%;
+ left:50%;
+ transform:translateX(-50%);
+ width:52%;
+ height:22%;
  display:flex;
+ flex-direction:column;
  align-items:center;
- justify-content:center;
- margin-bottom:12px;
 }
-
-.quick-icon svg{
- width:42px;
- height:42px;
- stroke:#333;
- fill:none;
- stroke-width:1.6;
-}
-
-.quick-item span{
- font-size:15px;
-}
-
-/* TRANSACTIONS */
-
-.transactions{
- background:white;
- border-radius:18px;
- margin-top:28px;
- min-height:180px;
- padding:20px;
-}
-
-.transaction-title{
- display:flex;
- justify-content:space-between;
- font-size:17px;
-}
-
-.see-all{
- color:#d66b00;
-}
-
-/* BOTTOM FIVE ICONS - PAYMENT DESIGN */
-
-.bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
+.logo svg{
  width:100%;
- height:82px;
+ height:78%;
+}
+.logo-name{
+ font-size:clamp(30px,7.5vw,70px);
+ line-height:1;
+ font-weight:700;
+ letter-spacing:-2px;
+ margin-top:-1%;
+}
+.logo-name .yono{color:#4b087e}
+.logo-name .pay{color:#f36a00}
+
+/* INPUT BOX */
+.field{
+ position:absolute;
+ left:13.1%;
+ width:67%;
+ height:5.55%;
+ border:1px solid #e9e9e9;
+ border-radius:50px;
  background:#fff;
  display:flex;
  align-items:center;
- justify-content:space-around;
- z-index:999;
+ padding:0 4.8%;
+ gap:4%;
+ box-shadow:0 2px 5px rgba(0,0,0,.035);
 }
-
-.nav-item{
- flex:1;
- height:100%;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- gap:4px;
- text-decoration:none;
- color:#999;
- font-size:12px;
- font-weight:400;
+.field svg{
+ width:10%;
+ height:65%;
+ flex-shrink:0;
+ stroke:#292929;
+ fill:none;
+ stroke-width:2.1;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+.field input{
+ width:100%;
+ min-width:0;
  border:0;
  outline:0;
  background:transparent;
- padding:0;
+ font-size:clamp(18px,4.5vw,34px);
+ color:#503b2b;
 }
-
-.nav-item > svg{
- width:24px;
- height:24px;
- fill:none;
- stroke:currentColor;
- stroke-width:1.6;
- stroke-linecap:round;
- stroke-linejoin:round;
+.field input::placeholder{
+ color:#aa9079;
+ opacity:1;
 }
+.phone{top:33.55%;}
+.password{top:40.8%;}
 
-.nav-item.active{
- color:#df850d;
+/* REGISTER AND REMEMBER */
+.options{
+ position:absolute;
+ top:48.25%;
+ left:14%;
+ width:65%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:clamp(14px,3.3vw,25px);
 }
-
-/* CENTER TOOLS ICON */
-
-.wallet-circle{
- width:54px;
- height:54px;
- border-radius:50%;
- background:#ff7500;
+.options a{
+ color:#d96816;
+ text-decoration:underline;
+}
+.remember{
  display:flex;
  align-items:center;
- justify-content:center;
- margin-top:-8px;
- flex-shrink:0;
+ gap:10px;
+ color:#d96816;
+ white-space:nowrap;
+}
+.remember input{
+ appearance:none;
+ width:clamp(15px,3.5vw,26px);
+ height:clamp(15px,3.5vw,26px);
+ border:1.5px solid #c9cfd0;
+ border-radius:50%;
+ background:white;
+}
+.remember input:checked{
+ background:#55c653;
+ border-color:#55c653;
 }
 
-.wallet-circle svg{
- width:23px;
- height:23px;
- fill:none;
- stroke:#713b13;
- stroke-width:1.8;
- stroke-linecap:round;
- stroke-linejoin:round;
+/* PRIVACY */
+.agree{
+ position:absolute;
+ top:54.45%;
+ left:50%;
+ transform:translateX(-50%);
+ display:flex;
+ align-items:center;
+ gap:8px;
+ white-space:nowrap;
+ color:#8d7663;
+ font-size:clamp(13px,3.1vw,24px);
+}
+.agree input{
+ appearance:none;
+ width:clamp(15px,3.6vw,27px);
+ height:clamp(15px,3.6vw,27px);
+ border-radius:50%;
+ background:#55c653;
+ position:relative;
+}
+.agree input:checked:after{
+ content:"✓";
+ position:absolute;
+ color:white;
+ font-size:clamp(12px,2.8vw,21px);
+ font-weight:bold;
+ left:25%;
+ top:0;
+}
+.agree a{
+ color:#b85b20;
+ text-decoration:underline;
 }
 
-/* MOBILE */
+/* SIGN IN BUTTON */
+.signin{
+ position:absolute;
+ top:57.9%;
+ left:13.5%;
+ width:66%;
+ height:5.7%;
+ border:0;
+ border-radius:50px;
+ background:linear-gradient(100deg,#ff6900,#ff9900);
+ color:white;
+ font-size:clamp(20px,4.7vw,36px);
+ font-weight:600;
+ cursor:pointer;
+}
 
-@media(max-width:400px){
+/* FORGET PASSWORD */
+.forgot{
+ position:absolute;
+ top:69.7%;
+ left:50%;
+ transform:translateX(-50%);
+ white-space:nowrap;
+ color:#c45d20;
+ font-size:clamp(15px,3.5vw,26px);
+ text-decoration:underline;
+}
 
- .nav-item{
-  font-size:12px;
- }
-
- .nav-item > svg{
-  width:22px;
-  height:22px;
- }
-
- .wallet-circle{
-  width:52px;
-  height:52px;
- }
-
- .wallet-circle svg{
-  width:22px;
-  height:22px;
- }
-
+/* VERSION */
+.version{
+ position:absolute;
+ right:5.5%;
+ bottom:1.2%;
+ color:#888;
+ font-size:clamp(13px,3vw,23px);
+}
+.notice{
+ position:absolute;
+ top:65%;
+ width:100%;
+ text-align:center;
+ color:#c45d20;
+ font-size:14px;
 }
 </style>
 </head>
 
 <body>
+<main class="page">
 
-<div class="app">
+<!-- YONO PAY LOGO -->
+<div class="logo">
+<svg viewBox="0 0 400 310" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#6500a6"/>
+  <stop offset="1" stop-color="#ff7900"/>
+ </linearGradient>
+ <linearGradient id="letter" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#5900a0"/>
+  <stop offset=".5" stop-color="#a0009d"/>
+  <stop offset="1" stop-color="#ff8500"/>
+ </linearGradient>
+</defs>
+<path d="M200 12 A145 145 0 1 0 345 157"
+fill="none" stroke="url(#ring)" stroke-width="13"
+stroke-linecap="round"/>
+<path d="M80 75 L135 75 L185 145 L235 75
+L292 75 L208 185 L208 245 L160 245 L160 185Z"
+fill="url(#letter)"/>
+<path d="M105 215 C140 270 250 255 300 170
+C275 265 160 295 105 250
+C90 240 92 225 105 215Z"
+fill="url(#ring)"/>
+</svg>
 
-<header class="header">
+<div class="logo-name">
+<span class="yono">Yono</span><span class="pay">Pay</span>
+</div>
+</div>
 
-<div class="profile">
-
-<div class="avatar">
+<!-- PHONE -->
+<label class="field phone">
 <svg viewBox="0 0 48 48">
-<circle cx="24" cy="16" r="11"/>
-<path d="M5 43c0-11 8-17 19-17s19 6 19 17z"/>
+<circle cx="24" cy="24" r="20"/>
+<circle cx="24" cy="18" r="7"/>
+<path d="M10 39c2-8 8-12 14-12s12 4 14 12"/>
 </svg>
-</div>
+<input id="phone" type="tel"
+placeholder="Phone" inputmode="numeric"
+maxlength="10" required>
+</label>
 
-<div>
-<div class="username">Kausar321</div>
-<div class="user-id">ID: 776761</div>
-</div>
-
-</div>
-
-<button class="notify" onclick="window.location.href='notification.html'">
-<svg viewBox="0 0 24 24">
-<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-<path d="M10 21h4"/>
-</svg>
-</button>
-
-</header>
-
-<div class="space"></div>
-
-<!-- BALANCE -->
-
-<section class="balance">
-
-<div class="balance-label">
-Available Balance
-</div>
-
-<div class="balance-amount">
-₹0
-</div>
-
-<button class="detail"
-onclick="window.location.href='payment-history.html'">
-Detail
-</button>
-
-</section>
-
-<!-- DEPOSIT WITHDRAWAL -->
-
-<section class="actions">
-
-<div class="action">
-<span>↑ Deposit</span>
-<strong>₹0</strong>
-</div>
-
-<div class="action">
-<span>↓ Withdrawal</span>
-<strong>₹0</strong>
-</div>
-
-</section>
-
-<!-- FOUR QUICK ICONS -->
-
-<section class="quick">
-
-<button class="quick-item"
-onclick="location.href='payment.html'">
-
-<div class="quick-icon">
+<!-- PASSWORD -->
+<label class="field password">
 <svg viewBox="0 0 48 48">
-<path d="M5 8h38v8H5z M9 16v26h30V16 M16 23h16 M16 29h16 M24 23v15"/>
+<rect x="7" y="21" width="34" height="24" rx="3"/>
+<path d="M14 21v-8a10 10 0 0 1 20 0v8M24 30v7"/>
 </svg>
+<input id="password" type="password"
+placeholder="Password" required>
+</label>
+
+<!-- OPTIONS -->
+<div class="options">
+<a href="register.html">Register</a>
+
+<label class="remember">
+<input type="checkbox" id="remember">
+<span>Remember Me</span>
+</label>
 </div>
 
-<span>USDT</span>
+<!-- PRIVACY -->
+<label class="agree">
+<input type="checkbox" checked required>
+<span>Agree
+<a href="#" id="privacyLink">"User Privacy Agreement"</a>
+</span>
+</label>
+
+<!-- SIGN IN -->
+<button class="signin" id="signin" type="button">
+Sign In
 </button>
 
-<button class="quick-item"
-onclick="location.href='payment.html'">
+<div class="notice" id="notice"></div>
 
-<div class="quick-icon">
-<svg viewBox="0 0 48 48">
-<circle cx="9" cy="12" r="3"/>
-<circle cx="9" cy="24" r="3"/>
-<circle cx="9" cy="36" r="3"/>
-<path d="M18 12h24 M18 24h24 M18 36h24"/>
-</svg>
-</div>
-
-<span>Task</span>
-</button>
-
-<button class="quick-item"
-onclick="location.href='team.html'">
-
-<div class="quick-icon">
-<svg viewBox="0 0 48 48">
-<circle cx="24" cy="13" r="8"/>
-<path d="M7 40c0-9 7-14 17-14s17 5 17 14 M24 31v13 M18 37h12"/>
-</svg>
-</div>
-
-<span>Team</span>
-</button>
-
-<button class="quick-item"
-onclick="location.href='payment-history.html'">
-
-<div class="quick-icon">
-<svg viewBox="0 0 48 48">
-<rect x="9" y="9" width="30" height="34" rx="3"/>
-<path d="M18 9V5h12v4 M27 15l-7 13h8l-7 9"/>
-</svg>
-</div>
-
-<span>Order</span>
-</button>
-
-</section>
-
-<!-- TRANSACTIONS -->
-
-<section class="transactions">
-
-<div class="transaction-title">
-<span>Transactions</span>
-<a href="payment-history.html" class="see-all"
-style="text-decoration:none;cursor:pointer;">
-See All
-</a>
-</div>
-
-<div style="text-align:center;margin-top:55px;color:#927969">
-No top-up orders yet
-</div>
-
-</section>
-
-</div>
-
-<!-- BOTTOM NAVIGATION -->
-
-<nav class="bottom-nav">
-
-<!-- HOME -->
-
-<a href="./index.html" class="nav-item active">
-<svg viewBox="0 0 40 40">
-<path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>
-</svg>
-<span>Home</span>
+<!-- FORGET PASSWORD -->
+<a href="#" class="forgot" id="forgot">
+Forget Password
 </a>
 
-<!-- PAYMENT -->
+<!-- VERSION -->
+<div class="version">v1.5.6</div>
 
-<a href="payment.html" class="nav-item">
-<svg viewBox="0 0 40 40">
-<rect x="5" y="9" width="30" height="22" rx="3"/>
-<path d="M6 16 H34 M10 25 H17"/>
-</svg>
-<span>Payment</span>
-</a>
+</main>
 
-<!-- TOOLS -->
+<script>
+const phoneInput = document.getElementById("phone");
+const passwordInput = document.getElementById("password");
+const notice = document.getElementById("notice");
 
-<a href="https://kausaralam123.github.io/Uono-pay/tools.html" class="nav-item">
-<div class="wallet-circle">
-<svg viewBox="0 0 40 40">
-<rect x="5" y="9" width="30" height="22" rx="3"/>
-<path d="M5 15 H35"/>
-<path d="M24 24 H29"/>
-</svg>
-</div>
-</a>
+/* LOGIN */
+document.getElementById("signin")
+.addEventListener("click",function(){
 
-<!-- STATISTICS -->
+ const phone = phoneInput.value.trim();
+ const password = passwordInput.value;
+ const privacy = document.querySelector(".agree input").checked;
 
-<a href="statistics.html" class="nav-item">
-<svg viewBox="0 0 40 40">
-<circle cx="14" cy="12" r="7"/>
-<circle cx="27" cy="12" r="6"/>
-<path d="M2 34 C2 25 8 20 14 20 C21 20 27 25 27 34"/>
-<path d="M23 21 C31 19 38 25 38 34"/>
-</svg>
-<span>Statistics</span>
-</a>
+ let saved;
 
-<!-- MY -->
+ try{
+  saved = JSON.parse(
+   localStorage.getItem("yonoPayUser") || "null"
+  );
+ }catch(error){
+  saved = null;
+ }
 
-<a href="my.html" class="nav-item">
-<svg viewBox="0 0 40 40">
-<circle cx="20" cy="13" r="8"/>
-<path d="M5 34 C5 26 11 22 20 22 C29 22 35 26 35 34"/>
-</svg>
-<span>My</span>
-</a>
+ notice.textContent = "";
 
-</nav>
+ if(!phone || !password){
+  notice.textContent = "Enter Phone and Password";
+  return;
+ }
+
+ if(!/^[0-9]{10}$/.test(phone)){
+  notice.textContent = "Enter valid 10 digit Phone Number";
+  return;
+ }
+
+ if(!privacy){
+  notice.textContent =
+  "Please agree to User Privacy Agreement";
+  return;
+ }
+
+ if(
+  saved &&
+  saved.phone === phone &&
+  saved.password === password
+ ){
+
+  localStorage.setItem("yonoPayLoggedIn","true");
+
+  localStorage.setItem(
+   "yonoPayCurrentUser",
+   JSON.stringify({
+    username:saved.username,
+    phone:saved.phone,
+    userCode:saved.userCode || ""
+   })
+  );
+
+  location.href = "home.html";
+
+ }else{
+
+  notice.textContent =
+  "Phone number or password is incorrect";
+
+ }
+
+});
+
+/* FORGET PASSWORD */
+document.getElementById("forgot").onclick=function(e){
+ e.preventDefault();
+ alert("Please contact the site administrator.");
+};
+
+/* PRIVACY */
+document.getElementById("privacyLink").onclick=function(e){
+ e.preventDefault();
+ alert("User Privacy Agreement");
+};
+</script>
 
 </body>
 </html>
