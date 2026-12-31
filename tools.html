@@ -11,7 +11,6 @@
  padding:0;
  box-sizing:border-box;
 }
-
 body{
  font-family:Arial,sans-serif;
  background:#fff8ef;
@@ -19,7 +18,6 @@ body{
  min-height:100vh;
  padding-bottom:100px;
 }
-
 .header{
  height:105px;
  position:relative;
@@ -27,12 +25,10 @@ body{
  align-items:center;
  justify-content:center;
 }
-
 .header h2{
  font-size:25px;
  margin-top:13px;
 }
-
 .back{
  position:absolute;
  left:17px;
@@ -41,11 +37,9 @@ body{
  font-size:37px;
  text-decoration:none;
 }
-
 .content{
  padding:20px 30px 0;
 }
-
 .heading{
  text-align:center;
  color:#e95e00;
@@ -53,7 +47,6 @@ body{
  font-weight:500;
  margin:4px 0 22px;
 }
-
 .tabs{
  height:57px;
  border-radius:35px;
@@ -62,7 +55,6 @@ body{
  display:flex;
  margin-bottom:28px;
 }
-
 .tab{
  width:100%;
  border:0;
@@ -71,13 +63,11 @@ body{
  color:white;
  font-size:17px;
 }
-
 .tool-list{
  display:flex;
  flex-direction:column;
  gap:17px;
 }
-
 .tool-card{
  min-height:86px;
  border-radius:17px;
@@ -88,11 +78,9 @@ body{
  border:1.5px solid transparent;
  box-shadow:0 5px 13px rgba(130,90,50,.055);
 }
-
 .tool-card.selected{
  border-color:#ffad75;
 }
-
 .logo{
  width:56px;
  height:56px;
@@ -106,56 +94,46 @@ body{
  font-weight:bold;
  font-size:23px;
 }
-
 .logo.paytm{
  background:#fff;
  color:#0875b9;
  font-size:17px;
 }
-
 .logo.mobikwik{
  background:#0875d1;
  font-size:36px;
 }
-
 .logo.phonepe{
  background:#6739b7;
  font-size:32px;
 }
-
 .logo.navi{
  background:#61006d;
  font-size:32px;
 }
-
 .logo.money{
  background:#075d48;
  border-radius:50%;
  font-size:28px;
 }
-
 .logo.super{
  background:#5141ee;
  font-size:30px;
 }
-
 .info{
  flex:1;
  min-width:0;
 }
-
 .info h3{
  font-size:19px;
  font-weight:400;
  margin-bottom:8px;
 }
-
 .info p{
  font-size:14px;
  color:#e76c26;
  white-space:nowrap;
 }
-
 .reward{
  display:table;
  font-size:11px;
@@ -165,7 +143,6 @@ body{
  border-radius:5px;
  margin:-2px 0 7px;
 }
-
 .link{
  border:0;
  background:transparent;
@@ -176,7 +153,6 @@ body{
  white-space:nowrap;
  padding:8px 0 8px 5px;
 }
-
 .sure{
  width:calc(100% - 20px);
  height:60px;
@@ -188,7 +164,6 @@ body{
  color:white;
  font-size:20px;
 }
-
 .notice{
  display:none;
  margin:13px 0;
@@ -214,7 +189,6 @@ body{
  justify-content:space-around;
  z-index:999;
 }
-
 .nav-item{
  flex:1;
  height:100%;
@@ -228,7 +202,6 @@ body{
  font-size:12px;
  font-weight:400;
 }
-
 .nav-item > svg{
  width:24px;
  height:24px;
@@ -238,11 +211,9 @@ body{
  stroke-linecap:round;
  stroke-linejoin:round;
 }
-
 .nav-item.active{
  color:#df850d;
 }
-
 .wallet-circle{
  width:54px;
  height:54px;
@@ -254,7 +225,6 @@ body{
  margin-top:-8px;
  flex-shrink:0;
 }
-
 .wallet-circle svg{
  width:23px;
  height:23px;
@@ -266,68 +236,55 @@ body{
 }
 
 @media(max-width:400px){
-
  .nav-item{
   font-size:12px;
  }
-
  .nav-item > svg{
   width:22px;
   height:22px;
  }
-
  .wallet-circle{
   width:52px;
   height:52px;
  }
-
  .wallet-circle svg{
   width:22px;
   height:22px;
  }
 }
-
 @media(max-width:380px){
-
  .content{
   padding-left:20px;
   padding-right:20px;
  }
-
  .heading{
   font-size:25px;
  }
-
  .tool-card{
   padding:10px 13px;
  }
-
  .logo{
   width:52px;
   height:52px;
   margin-right:12px;
  }
-
  .info h3{
   font-size:17px;
  }
-
  .info p{
   font-size:12px;
  }
-
  .link{
   font-size:12px;
  }
 }
-
 </style>
 </head>
 
 <body>
 
 <header class="header">
- <a href="index.html" class="back">←</a>
+ <a href="home.html" class="back">←</a>
  <h2>Add Tool</h2>
 </header>
 
@@ -354,7 +311,7 @@ body{
 <nav class="bottom-nav">
 
 <!-- HOME -->
-<a href="./index.html" class="nav-item">
+<a href="home.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>
 </svg>
@@ -381,7 +338,7 @@ body{
 </div>
 </a>
 
-<!-- STATISTICS: CORRECTED -->
+<!-- STATISTICS -->
 <a href="./statistics.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <circle cx="14" cy="12" r="7"/>
@@ -452,7 +409,6 @@ let selected="Paytm";
 function render(){
 
  const list=document.getElementById("toolList");
-
  list.innerHTML="";
 
  tools.forEach(tool=>{
@@ -468,43 +424,31 @@ function render(){
   };
 
   const logo=document.createElement("div");
-
   logo.className="logo "+tool.logo;
-
   logo.textContent=tool.symbol;
 
   const info=document.createElement("div");
-
   info.className="info";
 
   const name=document.createElement("h3");
-
   name.textContent=tool.name;
-
   info.appendChild(name);
 
   if(tool.reward){
 
    const reward=document.createElement("span");
-
    reward.className="reward";
-
    reward.textContent="Payout Reward";
-
    info.appendChild(reward);
 
   }
 
   const range=document.createElement("p");
-
   range.textContent=tool.range;
-
   info.appendChild(range);
 
   const link=document.createElement("button");
-
   link.className="link";
-
   link.textContent="+ Link";
 
   link.onclick=(event)=>{
@@ -522,7 +466,6 @@ function render(){
   };
 
   card.append(logo,info,link);
-
   list.appendChild(card);
 
  });
