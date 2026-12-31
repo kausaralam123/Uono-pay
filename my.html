@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yono Pay - My Asset</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#fff8ef;
+    color:#503421;
+    padding-bottom:100px;
+    min-height:100vh;
+}
+
+/* TITLE */
+
+.page-title{
+    text-align:center;
+    font-size:5.87vw;
+    font-weight:700;
+    padding-top:9.5vw;
+    padding-bottom:6.1vw;
+}
+
+/* ASSET BOX */
+
+.asset-container{
+    width:98%;
+    margin:auto;
+    padding:3.2vw 3.3vw 2.4vw;
+    background:rgba(255,255,255,.68);
+    border-radius:3.5vw;
+    box-shadow:0 5px 20px rgba(180,130,90,.04);
+}
+
+.asset-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2.65vw;
+}
+
+.asset-card{
+    height:16.4vw;
+    border-radius:2.4vw;
+    background:#fff2e9;
+    display:flex;
+    align-items:center;
+    padding:2.1vw 2.4vw;
+    gap:2.1vw;
+}
+
+.asset-icon{
+    width:8.4vw;
+    height:8.4vw;
+    min-width:8.4vw;
+    border-radius:2vw;
+    background:#ffe8d7;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.asset-icon svg{
+    width:4vw;
+    height:4vw;
+}
+
+.asset-name{
+    font-size:3.22vw;
+    color:#927d70;
+    margin-bottom:1.5vw;
+}
+
+.asset-amount{
+    font-size:3.36vw;
+    font-weight:bold;
+    color:#302015;
+}
+
+/* SIX MENU ITEMS */
+
+.menu-section{
+    margin-top:6.3vw;
+    padding:3.4vw 1.4vw 0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    row-gap:4.5vw;
+    column-gap:1vw;
+}
+
+.menu-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-decoration:none;
+    color:#40352d;
+    gap:2.5vw;
+}
+
+.menu-icon{
+    width:12.6vw;
+    height:12.6vw;
+    border-radius:2.5vw;
+    background:#fff0e5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.menu-icon svg{
+    width:7vw;
+    height:7vw;
+    fill:none;
+    stroke:#423b35;
+    stroke-width:1.7;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.menu-name{
+    font-size:3.22vw;
+    letter-spacing:.14vw;
+}
+
+.version{
+    text-align:right;
+    color:#a69b91;
+    font-size:2.4vw;
+    padding:2.5vw .9vw 0;
+}
+
+/* LOGOUT */
+
+.logout-area{
+    display:flex;
+    justify-content:center;
+    padding-top:3.7vw;
+}
+
+.logout-btn{
+    width:70%;
+    height:7.5vw;
+    border:none;
+    border-radius:6vw;
+    background:#ff7900;
+    color:white;
+    font-size:3.22vw;
+    cursor:pointer;
+    box-shadow:0 5px 12px rgba(255,121,0,.18);
+}
+
+/* BOTTOM NAV - SAME AS PAYMENT */
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:82px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    z-index:100;
+}
+
+.nav-item{
+    width:20%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    text-decoration:none;
+    color:#999;
+}
+
+.nav-item svg{
+    width:24px;
+    height:24px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.6;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.nav-item span{
+    font-size:12px;
+    letter-spacing:.5px;
+    color:inherit;
+}
+
+.nav-item.active{
+    color:#df850d;
+}
+
+/* CENTER TOOLS ICON */
+
+.nav-center{
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    background:#ff7500;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:-8px;
+}
+
+.nav-center svg{
+    width:23px;
+    height:23px;
+    stroke:#713b13;
+    stroke-width:1.8;
+}
+
+/* MOBILE ICON SIZE */
+
+@media(max-width:400px){
+
+    .nav-item svg{
+        width:22px;
+        height:22px;
+    }
+
+    .nav-center{
+        width:52px;
+        height:52px;
+    }
+
+    .nav-center svg{
+        width:22px;
+        height:22px;
+    }
+}
+
+a{
+    -webkit-tap-highlight-color:transparent;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TITLE -->
+
+<div class="page-title">
+    My Asset
+</div>
+
+<!-- ASSET -->
+
+<div class="asset-container">
+
+<div class="asset-grid">
+
+<!-- DEPOSIT -->
+
+<div class="asset-card">
+
+<div class="asset-icon">
+<svg viewBox="0 0 40 40">
+<rect x="4" y="7" width="32" height="26"
+rx="2" fill="none" stroke="#3976d5"
+stroke-width="3"/>
+<path d="M5 15H35M5 25H35"
+stroke="#3976d5" stroke-width="3"/>
+</svg>
+</div>
+
+<div>
+<div class="asset-name">Deposit</div>
+<div class="asset-amount">₹ 0</div>
+</div>
+
+</div>
+
+<!-- WITHDRAW -->
+
+<div class="asset-card">
+
+<div class="asset-icon">
+<svg viewBox="0 0 40 40">
+<rect x="5" y="7" width="30" height="26"
+rx="2" stroke="#8a4bd5" stroke-width="3"
+fill="none"/>
+<path d="M20 12V28M24 15H18
+C14 15 14 20 19 20H21
+C26 20 26 25 22 25H16"
+stroke="#8a4bd5" stroke-width="2.5"
+fill="none"/>
+</svg>
+</div>
+
+<div>
+<div class="asset-name">Withdraw</div>
+<div class="asset-amount">₹ 0</div>
+</div>
+
+</div>
+
+<!-- COMMISSION -->
+
+<div class="asset-card">
+
+<div class="asset-icon">
+<svg viewBox="0 0 40 40">
+<path d="M32 13V5L27 10
+A15 15 0 0 0 7 12"
+stroke="#e7a500" stroke-width="3"
+fill="none"/>
+<path d="M8 27V35L13 30
+A15 15 0 0 0 33 28"
+stroke="#e7a500" stroke-width="3"
+fill="none"/>
+<path d="M24 15C24 12 17 12 17 16
+C17 19 25 19 25 23
+C25 27 16 27 15 23
+M20 10V30"
+stroke="#e7a500" stroke-width="2.5"
+fill="none"/>
+</svg>
+</div>
+
+<div>
+<div class="asset-name">Commission</div>
+<div class="asset-amount">₹ 0</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- MENU -->
+
+<div class="menu-section">
+
+<!-- WALLET -->
+
+<a href="wallet.html" class="menu-item">
+<div class="menu-icon">
+<svg viewBox="0 0 64 64">
+<path d="M10 12H52M14 7H48"/>
+<rect x="9" y="15" width="46" height="40" rx="3"/>
+<path d="M32 23V44M24 30H40M25 38H39"/>
+</svg>
+</div>
+<span class="menu-name">Wallet</span>
+</a>
+
+<!-- INTEGRAL -->
+
+<a href="integral.html" class="menu-item">
+<div class="menu-icon">
+<svg viewBox="0 0 64 64">
+<ellipse cx="22" cy="15" rx="12" ry="6"/>
+<path d="M10 15V43C10 47 34 47 34 43V15"/>
+<path d="M10 23C10 31 34 31 34 23"/>
+<path d="M10 31C10 39 34 39 34 31"/>
+<path d="M10 39C10 47 34 47 34 39"/>
+<ellipse cx="42" cy="34" rx="12" ry="6"/>
+<path d="M30 34V48C30 56 54 56 54 48V34"/>
+<path d="M30 41C30 49 54 49 54 41"/>
+</svg>
+</div>
+<span class="menu-name">Integral</span>
+</a>
+
+<!-- SERVICE -->
+
+<a href="service.html" class="menu-item">
+<div class="menu-icon">
+<svg viewBox="0 0 64 64">
+<path d="M13 37V28C13 17 21 8 32 8
+C43 8 51 17 51 28V37"/>
+<path d="M13 27H9C5 27 4 31 4 35
+C4 40 7 43 13 43Z"/>
+<path d="M51 27H55C59 27 60 31
+60 35C60 40 57 43 51 43Z"/>
+<path d="M51 42C51 51 42 55 33 55"/>
+<path d="M33 52H27"/>
+</svg>
+</div>
+<span class="menu-name">Service</span>
+</a>
+
+<!-- MESSAGE -->
+
+<a href="message.html" class="menu-item">
+<div class="menu-icon">
+<svg viewBox="0 0 64 64">
+<path d="M12 48V20C12 12 19 7 30 7
+H39C51 7 57 16 57 29
+C57 43 48 52 36 52H23L12 58Z"/>
+<path d="M22 24H46M22 32H42M22 40H35"/>
+</svg>
+</div>
+<span class="menu-name">Message</span>
+</a>
+
+<!-- PIN -->
+
+<a href="pin.html" class="menu-item">
+<div class="menu-icon">
+<svg viewBox="0 0 64 64">
+<path d="M32 7L54 15V30
+C54 44 45 54 32 59
+C19 54 10 44 10 30V15Z"/>
+<path d="M21 32L28 39L43 24"/>
+</svg>
+</div>
+<span class="menu-name">Pin</span>
+</a>
+
+<!-- TUTORIAL -->
+
+<a href="tutorial.html" class="menu-item">
+<div class="menu-icon">
+<svg viewBox="0 0 64 64">
+<path d="M32 16C24 9 13 9 5 13
+V51C15 47 24 49 32 56Z"/>
+<path d="M32 16C40 9 51 9 59 13
+V51C49 47 40 49 32 56Z"/>
+<path d="M32 16V56"/>
+</svg>
+</div>
+<span class="menu-name">Tutorial</span>
+</a>
+
+</div>
+
+<div class="version">v1.5.6</div>
+
+</div>
+
+<!-- LOGOUT -->
+
+<div class="logout-area">
+<button class="logout-btn" onclick="logoutUser()">
+Logout
+</button>
+</div>
+
+<!-- SAME FIVE PAYMENT NAV ICONS -->
+
+<div class="bottom-nav">
+
+<!-- HOME -->
+
+<a href="./index.html" class="nav-item">
+<svg viewBox="0 0 40 40">
+<path d="M5 18L20 6L35 18V34H24V23H16V34H5Z"/>
+</svg>
+<span>Home</span>
+</a>
+
+<!-- PAYMENT -->
+
+<a href="payment.html" class="nav-item">
+<svg viewBox="0 0 40 40">
+<rect x="5" y="9" width="30" height="22" rx="3"/>
+<path d="M6 16H34M10 25H17"/>
+</svg>
+<span>Payment</span>
+</a>
+
+<!-- TOOLS / CENTER -->
+
+<a href="https://kausaralam123.github.io/Uono-pay/tools.html"
+class="nav-item">
+<div class="nav-center">
+<svg viewBox="0 0 40 40">
+<rect x="5" y="9" width="30" height="22" rx="3"/>
+<path d="M5 15H35M24 24H29"/>
+</svg>
+</div>
+</a>
+
+<!-- STATISTICS -->
+
+<a href="statistics.html" class="nav-item">
+<svg viewBox="0 0 40 40">
+<circle cx="15" cy="13" r="6"/>
+<circle cx="27" cy="13" r="6"/>
+<path d="M3 33C3 23 8 20 15 20
+C22 20 25 25 25 33Z"/>
+<path d="M20 33C20 25 23 20 30 20
+C36 20 38 25 38 33Z"/>
+</svg>
+<span>Statistics</span>
+</a>
+
+<!-- MY ACTIVE -->
+
+<a href="my.html" class="nav-item active">
+<svg viewBox="0 0 40 40">
+<circle cx="20" cy="20" r="15"/>
+<circle cx="20" cy="15" r="5"/>
+<path d="M10 32C11 24 29 24 30 32"/>
+</svg>
+<span>My</span>
+</a>
+
+</div>
+
+<script>
+function logoutUser(){
+    if(confirm("Are you sure you want to logout?")){
+        window.location.href="login.html";
+    }
+}
+</script>
+
+</body>
+</html>
