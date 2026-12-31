@@ -158,7 +158,7 @@ body{
     box-shadow:0 5px 12px rgba(255,121,0,.18);
 }
 
-/* BOTTOM NAV - SAME AS PAYMENT */
+/* BOTTOM NAVIGATION - PAYMENT SAME */
 
 .bottom-nav{
     position:fixed;
@@ -170,22 +170,24 @@ body{
     display:flex;
     align-items:center;
     justify-content:space-around;
-    z-index:100;
+    z-index:999;
 }
 
 .nav-item{
-    width:20%;
+    flex:1;
     height:100%;
     display:flex;
-    flex-direction:column;
     align-items:center;
     justify-content:center;
-    gap:5px;
+    flex-direction:column;
+    gap:4px;
     text-decoration:none;
     color:#999;
+    font-size:12px;
+    font-weight:400;
 }
 
-.nav-item svg{
+.nav-item > svg{
     width:24px;
     height:24px;
     fill:none;
@@ -195,19 +197,13 @@ body{
     stroke-linejoin:round;
 }
 
-.nav-item span{
-    font-size:12px;
-    letter-spacing:.5px;
-    color:inherit;
-}
-
 .nav-item.active{
     color:#df850d;
 }
 
-/* CENTER TOOLS ICON */
+/* CENTER WALLET */
 
-.nav-center{
+.wallet-circle{
     width:54px;
     height:54px;
     border-radius:50%;
@@ -216,30 +212,38 @@ body{
     align-items:center;
     justify-content:center;
     margin-top:-8px;
+    flex-shrink:0;
 }
 
-.nav-center svg{
+.wallet-circle svg{
     width:23px;
     height:23px;
+    fill:none;
     stroke:#713b13;
     stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
 }
 
-/* MOBILE ICON SIZE */
+/* MOBILE */
 
 @media(max-width:400px){
 
-    .nav-item svg{
+    .nav-item{
+        font-size:12px;
+    }
+
+    .nav-item > svg{
         width:22px;
         height:22px;
     }
 
-    .nav-center{
+    .wallet-circle{
         width:52px;
         height:52px;
     }
 
-    .nav-center svg{
+    .wallet-circle svg{
         width:22px;
         height:22px;
     }
@@ -259,7 +263,7 @@ a{
     My Asset
 </div>
 
-<!-- ASSET -->
+<!-- ASSET BOX -->
 
 <div class="asset-container">
 
@@ -452,15 +456,15 @@ Logout
 </button>
 </div>
 
-<!-- SAME FIVE PAYMENT NAV ICONS -->
+<!-- EXACT FIVE PAYMENT NAV ICONS -->
 
-<div class="bottom-nav">
+<nav class="bottom-nav">
 
 <!-- HOME -->
 
 <a href="./index.html" class="nav-item">
 <svg viewBox="0 0 40 40">
-<path d="M5 18L20 6L35 18V34H24V23H16V34H5Z"/>
+<path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>
 </svg>
 <span>Home</span>
 </a>
@@ -470,19 +474,20 @@ Logout
 <a href="payment.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
-<path d="M6 16H34M10 25H17"/>
+<path d="M6 16 H34 M10 25 H17"/>
 </svg>
 <span>Payment</span>
 </a>
 
-<!-- TOOLS / CENTER -->
+<!-- WALLET -->
 
 <a href="https://kausaralam123.github.io/Uono-pay/tools.html"
 class="nav-item">
-<div class="nav-center">
+<div class="wallet-circle">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
-<path d="M5 15H35M24 24H29"/>
+<path d="M5 15 H35"/>
+<path d="M24 24 H29"/>
 </svg>
 </div>
 </a>
@@ -491,28 +496,25 @@ class="nav-item">
 
 <a href="statistics.html" class="nav-item">
 <svg viewBox="0 0 40 40">
-<circle cx="15" cy="13" r="6"/>
-<circle cx="27" cy="13" r="6"/>
-<path d="M3 33C3 23 8 20 15 20
-C22 20 25 25 25 33Z"/>
-<path d="M20 33C20 25 23 20 30 20
-C36 20 38 25 38 33Z"/>
+<circle cx="14" cy="12" r="7"/>
+<circle cx="27" cy="12" r="6"/>
+<path d="M2 34 C2 25 8 20 14 20 C21 20 27 25 27 34"/>
+<path d="M23 21 C31 19 38 25 38 34"/>
 </svg>
 <span>Statistics</span>
 </a>
 
-<!-- MY ACTIVE -->
+<!-- MY - EXACT PAYMENT SVG -->
 
 <a href="my.html" class="nav-item active">
 <svg viewBox="0 0 40 40">
-<circle cx="20" cy="20" r="15"/>
-<circle cx="20" cy="15" r="5"/>
-<path d="M10 32C11 24 29 24 30 32"/>
+<circle cx="20" cy="13" r="8"/>
+<path d="M5 34 C5 26 11 22 20 22 C29 22 35 26 35 34"/>
 </svg>
 <span>My</span>
 </a>
 
-</div>
+</nav>
 
 <script>
 function logoutUser(){
