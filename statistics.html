@@ -193,7 +193,7 @@ body{
  box-shadow:0 5px 12px rgba(220,160,0,.12);
 }
 
-/* BOTTOM NAVIGATION */
+/* BOTTOM NAVIGATION - SAME AS PAYMENT */
 
 .bottom-nav{
  position:fixed;
@@ -202,68 +202,71 @@ body{
  width:100%;
  height:82px;
  background:#fff;
- display:grid;
- grid-template-columns:repeat(5,1fr);
+ display:flex;
  align-items:center;
- padding:4px 3px;
- z-index:100;
+ justify-content:space-around;
+ z-index:999;
 }
 
 .nav-item{
- border:0;
- background:transparent;
- color:#999;
+ flex:1;
+ height:100%;
  display:flex;
- flex-direction:column;
  align-items:center;
  justify-content:center;
- gap:3px;
- font-size:11px;
+ flex-direction:column;
+ gap:4px;
  text-decoration:none;
+ color:#999;
+ font-size:12px;
+ font-weight:400;
+ border:0;
+ outline:0;
+ background:transparent;
+ padding:0;
 }
 
-.nav-item svg{
- width:22px;
- height:22px;
- stroke:currentColor;
+.nav-item > svg{
+ width:24px;
+ height:24px;
  fill:none;
+ stroke:currentColor;
  stroke-width:1.6;
  stroke-linecap:round;
  stroke-linejoin:round;
 }
 
 .nav-item.active{
- color:#e87900;
+ color:#df850d;
 }
 
-.wallet-slot{
- display:flex;
- align-items:center;
- justify-content:center;
-}
+/* CENTER TOOLS ICON */
 
-.wallet-button{
- width:50px;
- height:50px;
- border:0;
+.wallet-circle{
+ width:54px;
+ height:54px;
  border-radius:50%;
- background:#ff7900;
+ background:#ff7500;
  display:flex;
  align-items:center;
  justify-content:center;
+ margin-top:-8px;
+ flex-shrink:0;
 }
 
-.wallet-button svg{
+.wallet-circle svg{
  width:23px;
  height:23px;
- stroke:#503421;
  fill:none;
+ stroke:#713b13;
  stroke-width:1.8;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
 
-/* SMALL PHONE */
+/* MOBILE */
 
-@media(max-width:360px){
+@media(max-width:400px){
 
  .page-title{
   font-size:25px;
@@ -290,23 +293,24 @@ body{
  }
 
  .nav-item{
-  font-size:11px;
+  font-size:12px;
  }
 
- .nav-item svg{
-  width:21px;
-  height:21px;
- }
-
- .wallet-button{
-  width:48px;
-  height:48px;
- }
-
- .wallet-button svg{
+ .nav-item > svg{
   width:22px;
   height:22px;
  }
+
+ .wallet-circle{
+  width:52px;
+  height:52px;
+ }
+
+ .wallet-circle svg{
+  width:22px;
+  height:22px;
+ }
+
 }
 </style>
 </head>
@@ -406,53 +410,59 @@ body{
  Closed Selling
 </button>
 
-<!-- BOTTOM FIVE ICONS -->
+<!-- FIVE BOTTOM ICONS - SAME AS PAYMENT -->
 
 <nav class="bottom-nav">
 
 <!-- HOME -->
-<a href="index.html" class="nav-item">
+
+<a href="./index.html" class="nav-item">
 <svg viewBox="0 0 40 40">
-<path d="M4 18L20 5l16 13v17H25V23H15v12H4z"/>
+<path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>
 </svg>
 <span>Home</span>
 </a>
 
 <!-- PAYMENT -->
+
 <a href="payment.html" class="nav-item">
 <svg viewBox="0 0 40 40">
-<rect x="4" y="9" width="32" height="23" rx="3"/>
-<path d="M4 17h32 M10 25h9"/>
+<rect x="5" y="9" width="30" height="22" rx="3"/>
+<path d="M6 16 H34 M10 25 H17"/>
 </svg>
 <span>Payment</span>
 </a>
 
 <!-- TOOLS -->
-<div class="wallet-slot">
-<button class="wallet-button"
-onclick="location.href='tools.html'">
-<svg viewBox="0 0 40 40">
-<rect x="4" y="10" width="32" height="23" rx="4"/>
-<path d="M4 15h32 M25 24h7"/>
-</svg>
-</button>
-</div>
 
-<!-- STATISTICS -->
+<a href="tools.html" class="nav-item">
+<div class="wallet-circle">
+<svg viewBox="0 0 40 40">
+<rect x="5" y="9" width="30" height="22" rx="3"/>
+<path d="M5 15 H35"/>
+<path d="M24 24 H29"/>
+</svg>
+</div>
+</a>
+
+<!-- STATISTICS ACTIVE -->
+
 <a href="statistics.html" class="nav-item active">
 <svg viewBox="0 0 40 40">
-<circle cx="14" cy="13" r="7"/>
-<circle cx="27" cy="14" r="6"/>
-<path d="M2 34c0-8 5-13 12-13s12 5 12 13 M24 23c8-2 14 3 14 11"/>
+<circle cx="14" cy="12" r="7"/>
+<circle cx="27" cy="12" r="6"/>
+<path d="M2 34 C2 25 8 20 14 20 C21 20 27 25 27 34"/>
+<path d="M23 21 C31 19 38 25 38 34"/>
 </svg>
 <span>Statistics</span>
 </a>
 
 <!-- MY -->
+
 <a href="my.html" class="nav-item">
 <svg viewBox="0 0 40 40">
-<circle cx="20" cy="14" r="10"/>
-<path d="M5 35c0-9 6-14 15-14s15 5 15 14"/>
+<circle cx="20" cy="13" r="8"/>
+<path d="M5 34 C5 26 11 22 20 22 C29 22 35 26 35 34"/>
 </svg>
 <span>My</span>
 </a>
