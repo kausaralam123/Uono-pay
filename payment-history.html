@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yono Pay - Payment History</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#fff8ef;
+    color:#503421;
+    min-height:100vh;
+}
+
+/* HEADER */
+
+.header{
+    height:136px;
+    width:100%;
+    background:#fffaf5;
+    border-bottom:15px solid #f4f5fa;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.back-btn{
+    position:absolute;
+    left:23px;
+    top:78px;
+    width:43px;
+    height:38px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+}
+
+.back-btn svg{
+    width:43px;
+    height:38px;
+    fill:none;
+    stroke:#382d25;
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.header-title{
+    font-size:37px;
+    font-weight:700;
+    color:#503421;
+    margin-top:55px;
+}
+
+/* PAYMENT TABS */
+
+.tabs-container{
+    width:90%;
+    height:70px;
+    margin:17px auto 0;
+    border-radius:40px;
+    background:#ffeadb;
+    border:1px solid #f4d6c0;
+    padding:8px;
+    display:flex;
+    align-items:center;
+    position:relative;
+}
+
+.tab{
+    width:50%;
+    height:100%;
+    border:none;
+    background:transparent;
+    border-radius:35px;
+    color:#d85e16;
+    font-size:27px;
+    font-weight:500;
+    cursor:pointer;
+}
+
+.tab.active{
+    color:#fff;
+    background:linear-gradient(110deg,#ff7500,#ff9900);
+    box-shadow:0 2px 5px rgba(255,120,0,.12);
+}
+
+/* EMPTY MESSAGE */
+
+.empty-message{
+    text-align:center;
+    color:#77716c;
+    font-size:23px;
+    margin-top:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:400px){
+
+    .header{
+        height:136px;
+    }
+
+    .back-btn{
+        left:20px;
+        width:40px;
+    }
+
+    .back-btn svg{
+        width:40px;
+        height:35px;
+    }
+
+    .header-title{
+        font-size:5.35vw;
+    }
+
+    .tabs-container{
+        width:90%;
+        height:10.1vw;
+        margin-top:17px;
+        padding:1.2vw;
+    }
+
+    .tab{
+        font-size:3.9vw;
+    }
+
+    .empty-message{
+        font-size:3.3vw;
+        margin-top:12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <a href="javascript:history.back()" class="back-btn">
+        <svg viewBox="0 0 48 40">
+            <path d="M42 20H7"/>
+            <path d="M7 20L21 6"/>
+            <path d="M7 20L21 34"/>
+        </svg>
+    </a>
+
+    <h1 class="header-title">
+        Payment History
+    </h1>
+
+</header>
+
+<!-- RECEIVE / PURCHASE -->
+
+<div class="tabs-container">
+
+    <button class="tab active" data-tab="receive">
+        Receive
+    </button>
+
+    <button class="tab" data-tab="purchase">
+        Purchase
+    </button>
+
+</div>
+
+<!-- EMPTY MESSAGE -->
+
+<div class="empty-message" id="emptyMessage">
+    No more data
+</div>
+
+<script>
+
+/* TAB SWITCH */
+
+const tabs=document.querySelectorAll(".tab");
+
+tabs.forEach(tab=>{
+
+    tab.addEventListener("click",()=>{
+
+        tabs.forEach(item=>{
+            item.classList.remove("active");
+        });
+
+        tab.classList.add("active");
+
+        document.getElementById("emptyMessage").textContent=
+        "No more data";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
