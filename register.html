@@ -6,7 +6,11 @@
 <title>Register - Yono Pay</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
 
 html,body{
  width:100%;
@@ -28,6 +32,7 @@ body{background:#fff8f0;}
  background:#fff8f0;
 }
 
+/* HEADER */
 .header{
  width:772px;
  height:83px;
@@ -57,6 +62,7 @@ body{background:#fff8f0;}
  text-align:center;
 }
 
+/* FORM */
 .form-area{
  width:772px;
  height:1453px;
@@ -119,6 +125,7 @@ body{background:#fff8f0;}
  opacity:1;
 }
 
+/* PHONE */
 .phone-code{
  font-size:29px;
  font-weight:600;
@@ -134,6 +141,7 @@ body{background:#fff8f0;}
  margin-right:27px;
 }
 
+/* SIGN UP */
 .signup{
  position:absolute;
  top:495px;
@@ -163,11 +171,13 @@ body{background:#fff8f0;}
 <div class="screen">
 
 <header class="header">
-<a href="login.html" class="back">
+<a href="index.html" class="back">
 <svg viewBox="0 0 48 40" width="42" height="40">
 <path d="M23 5 L9 20 L23 35 M10 20 H44"
-fill="none" stroke="#302e2b"
-stroke-width="4" stroke-linecap="round"
+fill="none"
+stroke="#302e2b"
+stroke-width="4"
+stroke-linecap="round"
 stroke-linejoin="round"/>
 </svg>
 </a>
@@ -178,6 +188,7 @@ stroke-linejoin="round"/>
 
 <form id="registerForm">
 
+<!-- USER NAME -->
 <div class="field one">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -190,6 +201,7 @@ stroke-linejoin="round"/>
 placeholder="User Name" required>
 </div>
 
+<!-- PASSWORD -->
 <div class="field two">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -202,6 +214,7 @@ placeholder="User Name" required>
 placeholder="Password" required>
 </div>
 
+<!-- PHONE -->
 <div class="field three">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -217,6 +230,7 @@ inputmode="numeric"
 pattern="[0-9]{10}" required>
 </div>
 
+<!-- REFER CODE -->
 <div class="field four">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -247,6 +261,7 @@ function resizePage(){
 window.addEventListener("resize",resizePage);
 resizePage();
 
+/* REGISTER */
 document.getElementById("registerForm")
 .addEventListener("submit",function(e){
 
@@ -254,16 +269,16 @@ document.getElementById("registerForm")
 
  const username=document.getElementById("username").value.trim();
  const password=document.getElementById("password").value;
- const phone=document.getElementById("phone").value.trim();
+ const phone=document.getElementById("phone").value.replace(/\D/g,"").trim();
  const invite=document.getElementById("invite").value.trim();
-
- if(!/^[0-9]{10}$/.test(phone)){
-  alert("Please enter a valid 10 digit phone number");
-  return;
- }
 
  if(!username || !password){
   alert("Please enter User Name and Password");
+  return;
+ }
+
+ if(!/^[0-9]{10}$/.test(phone)){
+  alert("Please enter a valid 10 digit phone number");
   return;
  }
 
@@ -275,18 +290,21 @@ document.getElementById("registerForm")
  };
 
  try{
+
+  // Save registration data
   localStorage.setItem("yonoPayUser",JSON.stringify(user));
 
-  // Registration ke baad login status reset
+  // Clear previous login session
   localStorage.removeItem("yonoPayLoggedIn");
   localStorage.removeItem("yonoPayCurrentUser");
 
   alert("Registration successful. Please Login.");
 
-  window.location.href="login.html";
+  // Open main login page
+  window.location.href="index.html";
 
  }catch(error){
-  alert("Unable to save registration data. Please try again.");
+  alert("Registration data could not be saved. Please try again.");
  }
 
 });
