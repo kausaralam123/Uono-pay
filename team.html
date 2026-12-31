@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yono Pay - Team</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#fff8ef;
+    color:#503421;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* HEADER */
+
+.header{
+    width:100%;
+    height:110px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.back{
+    position:absolute;
+    left:23px;
+    top:35px;
+    width:45px;
+    height:40px;
+    text-decoration:none;
+    color:#333;
+}
+
+.back svg{
+    width:45px;
+    height:40px;
+    fill:none;
+    stroke:#333;
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.header-title{
+    font-size:38px;
+    font-weight:700;
+    color:#503421;
+}
+
+/* TOTAL COMMISSION */
+
+.total-card{
+    margin:22px 3.1%;
+    width:93.8%;
+    height:415px;
+    border-radius:30px;
+    background:linear-gradient(115deg,#ff7900,#ff9700);
+    padding:40px 25px 25px;
+    color:white;
+    box-shadow:0 8px 20px rgba(255,125,0,.08);
+}
+
+.total-title{
+    text-align:center;
+    font-size:26px;
+    color:#fff1df;
+}
+
+.total-amount{
+    text-align:center;
+    font-size:58px;
+    font-weight:500;
+    margin-top:12px;
+    margin-bottom:8px;
+}
+
+.total-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:106px 106px;
+    gap:12px;
+}
+
+.total-box{
+    background:#fffaf4;
+    border-radius:18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:17px;
+    color:#927d70;
+}
+
+.total-box span{
+    font-size:19px;
+}
+
+.total-box strong{
+    font-size:27px;
+    color:#d34e12;
+}
+
+/* INVITATION */
+
+.invitation{
+    margin:25px 3.1% 0;
+    width:93.8%;
+    height:425px;
+    position:relative;
+    background:linear-gradient(115deg,#ff7900,#ff9400);
+    border-radius:28px;
+    padding-top:0;
+    box-shadow:0 5px 18px rgba(220,140,70,.10);
+}
+
+.section-tab{
+    position:absolute;
+    top:0;
+    left:0;
+    height:58px;
+    min-width:210px;
+    padding:13px 30px;
+    background:#ff7900;
+    color:white;
+    font-size:29px;
+    border-radius:25px 35px 0 0;
+    z-index:1;
+}
+
+.section-tab:after{
+    content:"";
+    position:absolute;
+    right:-35px;
+    top:0;
+    width:55px;
+    height:58px;
+    background:#ff7900;
+    transform:skewX(38deg);
+    border-radius:0 15px 0 0;
+    z-index:-1;
+}
+
+.invite-link{
+    position:absolute;
+    top:34px;
+    left:28px;
+    right:0;
+    height:100px;
+    border-radius:35px 25px 0 0;
+    background:linear-gradient(110deg,#f96a00,#ff8500);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+    color:white;
+}
+
+.link-title{
+    font-size:40px;
+    font-weight:500;
+}
+
+.link-copy{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:29px;
+    color:#fff0df;
+    cursor:pointer;
+    border:none;
+    background:transparent;
+}
+
+.link-copy svg{
+    width:30px;
+    height:30px;
+    stroke:white;
+    fill:none;
+    stroke-width:2;
+}
+
+/* TEAM MEMBERS WHITE CARD */
+
+.team-members{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:268px;
+    background:#fffdf9;
+    border-radius:24px;
+    border:1px solid #f5dfc9;
+    box-shadow:0 4px 12px rgba(150,100,50,.06);
+    padding-top:25px;
+}
+
+.members-title{
+    text-align:center;
+    font-size:25px;
+    color:#503d31;
+}
+
+.level-box{
+    width:43%;
+    height:132px;
+    margin:43px 0 0 35px;
+    border:1px solid #f3e2d2;
+    background:#fff6eb;
+    border-radius:18px;
+    padding:12px 23px;
+    position:relative;
+}
+
+.level-title{
+    position:absolute;
+    top:-21px;
+    left:75px;
+    font-size:37px;
+    font-weight:500;
+    color:#d85b13;
+    white-space:nowrap;
+}
+
+.level-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:25px;
+    font-size:18px;
+    color:#927d70;
+}
+
+.level-row strong{
+    color:#cf6b32;
+    font-size:17px;
+}
+
+/* COMMISSION DEPOSIT */
+
+.deposit-section{
+    position:relative;
+    width:93.8%;
+    margin:25px 3.1% 0;
+    height:195px;
+    background:linear-gradient(115deg,#ff7900,#ff9700);
+    border-radius:27px;
+}
+
+.deposit-tab{
+    position:absolute;
+    top:0;
+    left:0;
+    height:68px;
+    padding:13px 30px;
+    min-width:345px;
+    border-radius:25px 35px 0 0;
+    background:#ff7900;
+    color:white;
+    font-size:29px;
+    white-space:nowrap;
+}
+
+.deposit-tab:after{
+    content:"";
+    position:absolute;
+    top:0;
+    right:-35px;
+    width:55px;
+    height:68px;
+    background:#ff7900;
+    transform:skewX(38deg);
+    border-radius:0 15px 0 0;
+    z-index:-1;
+}
+
+.deposit-content{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    height:125px;
+    background:#fffdf9;
+    border:1px solid #f1ddc6;
+    border-radius:22px;
+    padding:27px 48px 15px;
+    box-shadow:0 4px 12px rgba(150,100,50,.06);
+}
+
+.deposit-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.deposit-level{
+    font-size:27px;
+    color:#d85b13;
+    font-weight:500;
+}
+
+.deposit-value{
+    font-size:25px;
+    color:#927d70;
+}
+
+.view-details{
+    display:inline-block;
+    margin-top:20px;
+    color:#b56a3e;
+    font-size:22px;
+    text-decoration:underline;
+    cursor:pointer;
+}
+
+/* PERFORMANCE */
+
+.performance{
+    width:93.8%;
+    margin:28px 3.1% 30px;
+    min-height:400px;
+    background:#fff;
+    border-radius:24px;
+    padding:22px 22px;
+    box-shadow:0 5px 18px rgba(150,100,50,.04);
+}
+
+.performance-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.performance-title{
+    font-size:25px;
+    font-weight:600;
+    color:#503421;
+}
+
+.period{
+    display:flex;
+    align-items:center;
+    background:#fff5eb;
+    padding:5px;
+    border-radius:30px;
+    gap:2px;
+}
+
+.period button{
+    border:none;
+    background:transparent;
+    padding:12px 15px;
+    border-radius:25px;
+    font-size:18px;
+    color:#927d70;
+    cursor:pointer;
+}
+
+.period button.active{
+    background:#fff;
+    color:#d86c19;
+    font-weight:600;
+    box-shadow:0 2px 8px #e9d9c9;
+}
+
+/* GRAPH */
+
+.graph-area{
+    margin-top:35px;
+    width:100%;
+    height:300px;
+    display:flex;
+    position:relative;
+}
+
+.graph-numbers{
+    width:65px;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    color:#999;
+    font-size:18px;
+    padding-bottom:10px;
+}
+
+.graph-lines{
+    flex:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding-bottom:10px;
+}
+
+.graph-line{
+    width:100%;
+    height:1px;
+    background:#e8e5e1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:400px){
+
+    .header-title{
+        font-size:30px;
+    }
+
+    .header{
+        height:85px;
+    }
+
+    .total-card{
+        height:58vw;
+        padding:5vw 3vw;
+        border-radius:5vw;
+    }
+
+    .total-title{
+        font-size:3.6vw;
+    }
+
+    .total-amount{
+        font-size:8vw;
+        margin-top:1vw;
+    }
+
+    .total-grid{
+        grid-template-rows:14.8vw 14.8vw;
+        gap:1.7vw;
+    }
+
+    .total-box{
+        border-radius:2.5vw;
+        gap:2vw;
+    }
+
+    .total-box span{
+        font-size:2.7vw;
+    }
+
+    .total-box strong{
+        font-size:3.8vw;
+    }
+
+    .invitation{
+        height:59.5vw;
+        border-radius:4vw;
+        margin-top:3.5vw;
+    }
+
+    .section-tab{
+        height:8.1vw;
+        font-size:4vw;
+        padding:1.8vw 4vw;
+    }
+
+    .invite-link{
+        top:4.7vw;
+        left:4vw;
+        height:14vw;
+        padding:0 4vw;
+    }
+
+    .link-title{
+        font-size:5.6vw;
+    }
+
+    .link-copy{
+        font-size:4vw;
+        gap:1vw;
+    }
+
+    .link-copy svg{
+        width:4vw;
+        height:4vw;
+    }
+
+    .team-members{
+        height:37.5vw;
+        padding-top:3.5vw;
+    }
+
+    .members-title{
+        font-size:3.5vw;
+    }
+
+    .level-box{
+        width:43%;
+        height:18.5vw;
+        margin:6vw 0 0 5vw;
+        padding:1.5vw 3vw;
+    }
+
+    .level-title{
+        top:-3vw;
+        left:11vw;
+        font-size:5.2vw;
+    }
+
+    .level-row{
+        margin-top:3.5vw;
+        font-size:2.5vw;
+    }
+
+    .level-row strong{
+        font-size:2.5vw;
+    }
+
+    .deposit-section{
+        height:27.3vw;
+        margin-top:3.5vw;
+    }
+
+    .deposit-tab{
+        height:9.5vw;
+        font-size:4vw;
+        padding:2vw 4vw;
+        min-width:48vw;
+    }
+
+    .deposit-content{
+        height:17.5vw;
+        padding:3.8vw 7vw 2vw;
+    }
+
+    .deposit-level{
+        font-size:3.8vw;
+    }
+
+    .deposit-value{
+        font-size:3.5vw;
+    }
+
+    .view-details{
+        margin-top:2vw;
+        font-size:3vw;
+    }
+
+    .performance{
+        margin-top:4vw;
+        padding:3vw;
+    }
+
+    .performance-title{
+        font-size:3.5vw;
+    }
+
+    .period button{
+        font-size:2.5vw;
+        padding:2vw 2.5vw;
+    }
+
+    .graph-area{
+        height:45vw;
+        margin-top:5vw;
+    }
+
+    .graph-numbers{
+        width:12vw;
+        font-size:2.5vw;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+<a href="javascript:history.back()" class="back">
+<svg viewBox="0 0 48 40">
+<path d="M42 20H7M7 20L21 6M7 20L21 34"/>
+</svg>
+</a>
+
+<div class="header-title">Team</div>
+
+</header>
+
+<!-- TOTAL COMMISSION -->
+
+<section class="total-card">
+
+<div class="total-title">
+My Total Commissions:
+</div>
+
+<div class="total-amount">+0.00</div>
+
+<div class="total-grid">
+
+<div class="total-box">
+<span>Commissions Yesterday</span>
+<strong>+0.00</strong>
+</div>
+
+<div class="total-box">
+<span>Total Team Members</span>
+<strong>+0</strong>
+</div>
+
+<div class="total-box">
+<span>Commissions Today</span>
+<strong>+0.00</strong>
+</div>
+
+<div class="total-box">
+<span>Total Team Deposit</span>
+<strong>+0.00</strong>
+</div>
+
+</div>
+</section>
+
+<!-- INVITATION -->
+
+<section class="invitation">
+
+<div class="section-tab">Invitation</div>
+
+<div class="invite-link">
+
+<div class="link-title">Link</div>
+
+<button class="link-copy" onclick="copyInvite()">
+iallFD
+<svg viewBox="0 0 32 32">
+<rect x="10" y="4" width="18" height="20" rx="2"/>
+<path d="M6 9V28H24"/>
+</svg>
+</button>
+
+</div>
+
+<div class="team-members">
+
+<div class="members-title">
+New Team Members:
+</div>
+
+<div class="level-box">
+
+<div class="level-title">Level.B</div>
+
+<div class="level-row">
+<span>Today:</span>
+<strong>0</strong>
+</div>
+
+<div class="level-row">
+<span>Yesterday:</span>
+<strong>0</strong>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- COMMISSIONS / DEPOSIT -->
+
+<section class="deposit-section">
+
+<div class="deposit-tab">
+Commissions / Deposit
+</div>
+
+<div class="deposit-content">
+
+<div class="deposit-row">
+<div class="deposit-level">Level.B</div>
+<div class="deposit-value">0.00/0.00</div>
+</div>
+
+<a href="javascript:void(0)"
+class="view-details"
+onclick="viewDetails()">
+View details&gt;
+</a>
+
+</div>
+
+</section>
+
+<!-- PERFORMANCE -->
+
+<section class="performance">
+
+<div class="performance-head">
+
+<div class="performance-title">
+Performance
+</div>
+
+<div class="period">
+
+<button onclick="changePeriod(this)">Day</button>
+<button onclick="changePeriod(this)">Week</button>
+<button class="active" onclick="changePeriod(this)">Month</button>
+
+</div>
+
+</div>
+
+<div class="graph-area">
+
+<div class="graph-numbers">
+<span>4</span>
+<span>3</span>
+<span>2</span>
+<span>1</span>
+<span>0</span>
+</div>
+
+<div class="graph-lines">
+<div class="graph-line"></div>
+<div class="graph-line"></div>
+<div class="graph-line"></div>
+<div class="graph-line"></div>
+<div class="graph-line"></div>
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+/* COPY INVITATION */
+
+function copyInvite(){
+
+    const inviteLink = "iallFD";
+
+    if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(inviteLink)
+        .then(()=>{
+            alert("Invitation link copied");
+        });
+    }else{
+        const input=document.createElement("textarea");
+        input.value=inviteLink;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+        alert("Invitation link copied");
+    }
+}
+
+/* PERFORMANCE PERIOD */
+
+function changePeriod(button){
+
+    document.querySelectorAll(".period button")
+    .forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+}
+
+/* VIEW DETAILS */
+
+function viewDetails(){
+    alert("Team commission details");
+}
+
+</script>
+
+</body>
+</html>
+
