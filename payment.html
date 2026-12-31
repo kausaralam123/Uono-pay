@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yono Pay Payment</title>
+<title>Yono Pay</title>
+
 <style>
 *{
  margin:0;
@@ -27,7 +28,15 @@ body{
  margin-top:7vh;
  margin-bottom:5vh;
 }
-/* CASHBACK BOX */
+.page{
+ display:none;
+}
+.page.active{
+ display:block;
+}
+
+/* PAYMENT PAGE */
+
 .cashback{
  width:100%;
  height:420px;
@@ -70,7 +79,6 @@ body{
  margin-top:10px;
  z-index:2;
 }
-/* GRAPH */
 .graph{
  position:absolute;
  right:9%;
@@ -90,7 +98,7 @@ body{
 .graph span:nth-child(3){height:110px}
 .graph span:nth-child(4){height:45px}
 .graph span:nth-child(5){height:75px}
-/* BALANCE REWARD PENDING */
+
 .stats{
  position:absolute;
  left:6.8%;
@@ -116,7 +124,6 @@ body{
  grid-row:1/3;
  position:relative;
 }
-/* ₹18 EXACT CENTER */
 .stat.balance strong{
  position:absolute;
  left:50%;
@@ -131,7 +138,6 @@ body{
 .stat small{
  font-size:16px;
 }
-/* PENDING LITTLE UP */
 .stats .stat:last-child small{
  transform:translateY(-5px);
 }
@@ -141,14 +147,12 @@ body{
  font-weight:500;
  margin-bottom:10px;
 }
-/* NOTICE */
 .notice{
  color:#927d70;
  font-size:17px;
  line-height:1.5;
  margin:20px 12px 26px;
 }
-/* CATEGORY BUTTONS */
 .categories{
  display:flex;
  gap:12px;
@@ -173,7 +177,6 @@ body{
  background:#ff7500;
  color:white;
 }
-/* ORDER CARDS */
 .orders{
  display:flex;
  flex-direction:column;
@@ -224,7 +227,150 @@ body{
  white-space:nowrap;
  align-self:center;
 }
+
+/* STATISTICS PAGE */
+
+.statistics-page{
+ padding-bottom:20px;
+}
+.statistics-heading{
+ text-align:center;
+ font-size:34px;
+ margin-top:7vh;
+ margin-bottom:8vh;
+}
+.statistics-card{
+ background:#fff;
+ border-radius:25px;
+ padding:25px 20px 26px;
+ box-shadow:0 5px 25px #e9d6c522;
+}
+.section-title{
+ font-size:26px;
+ font-weight:600;
+ margin-bottom:20px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.orange-line{
+ width:9px;
+ height:26px;
+ border-radius:8px;
+ background:#ff8500;
+ display:inline-block;
+}
+.statistics-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+ margin-bottom:23px;
+}
+.statistics-box{
+ background:#fff;
+ min-height:130px;
+ border-radius:18px;
+ padding:16px;
+ box-shadow:0 3px 15px #e8d8c51c;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+.statistics-label{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ color:#927d70;
+ font-size:19px;
+}
+.statistics-icon{
+ width:49px;
+ height:49px;
+ border-radius:13px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:white;
+ font-size:23px;
+ flex-shrink:0;
+}
+.blue{background:#5085df}
+.yellow{background:#f4b900}
+.green{background:#05b697}
+.pink{background:#f34b73}
+
+.statistics-box strong{
+ text-align:center;
+ font-size:25px;
+ color:#503421;
+}
+.payment-section{
+ background:#fff7ed;
+ border:1px solid #f6e7d5;
+ border-radius:20px;
+ padding:18px;
+}
+.exchange{
+ background:#ffead7;
+ color:#d96a19;
+ border-radius:14px;
+ padding:15px;
+ font-size:19px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-bottom:15px;
+}
+.exchange strong{
+ font-size:23px;
+}
+.payment-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.payment-box{
+ background:#fff;
+ border-radius:16px;
+ min-height:100px;
+ padding:13px 10px;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ gap:12px;
+}
+.payment-label{
+ color:#927d70;
+ font-size:17px;
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
+.payment-label span{
+ color:#e8c75c;
+ font-size:22px;
+}
+.payment-box strong{
+ font-size:24px;
+ text-align:center;
+}
+.closed-selling{
+ display:block;
+ width:80%;
+ margin:35px auto 0;
+ border:0;
+ border-radius:50px;
+ padding:21px 10px;
+ background:#f9bd00;
+ color:#fff;
+ font-size:27px;
+ font-weight:600;
+ box-shadow:0 5px 15px #edc44b35;
+}
+
 /* BOTTOM NAVIGATION */
+
 .bottom-nav{
  position:fixed;
  bottom:0;
@@ -249,6 +395,7 @@ body{
  color:#999;
  font-size:12px;
  font-weight:400;
+ cursor:pointer;
 }
 .nav-item > svg{
  width:24px;
@@ -282,17 +429,11 @@ body{
  stroke-linecap:round;
  stroke-linejoin:round;
 }
-/* MOBILE */
+
 @media(max-width:400px){
- .cash-title{
-  font-size:28px;
- }
- .cash-percent{
-  font-size:60px;
- }
- .nav-item{
-  font-size:12px;
- }
+ .cash-title{font-size:28px}
+ .cash-percent{font-size:60px}
+ .nav-item{font-size:12px}
  .nav-item > svg{
   width:22px;
   height:22px;
@@ -305,31 +446,39 @@ body{
   width:22px;
   height:22px;
  }
- .order{
-  padding:18px;
- }
- .order-top{
-  font-size:18px;
- }
- .reward-row{
-  font-size:16px;
- }
- .final{
-  font-size:15px;
- }
+ .order{padding:18px}
+ .order-top{font-size:18px}
+ .reward-row{font-size:16px}
+ .final{font-size:15px}
  .receive{
   padding:12px 18px;
   font-size:16px;
  }
+ .statistics-heading{font-size:30px}
+ .statistics-card{padding:18px 12px}
+ .statistics-box{padding:12px;min-height:115px}
+ .statistics-label{font-size:16px}
+ .statistics-icon{
+  width:42px;
+  height:42px;
+ }
+ .statistics-box strong{font-size:22px}
+ .payment-section{padding:12px}
+ .payment-label{font-size:14px}
+ .payment-box strong{font-size:21px}
+ .exchange{font-size:15px}
+ .closed-selling{font-size:23px}
 }
 </style>
 </head>
+
 <body>
 
-<div class="app">
+<!-- PAYMENT PAGE -->
+<div class="app page active" id="paymentPage">
+
 <h1 class="heading">Payment</h1>
 
-<!-- CASHBACK -->
 <section class="cashback">
 <div class="circle1"></div>
 <div class="circle2"></div>
@@ -337,11 +486,8 @@ body{
 <div class="cash-percent">6%</div>
 
 <div class="graph">
-<span></span>
-<span></span>
-<span></span>
-<span></span>
-<span></span>
+<span></span><span></span><span></span>
+<span></span><span></span>
 </div>
 
 <div class="stats">
@@ -360,41 +506,125 @@ body{
 </div>
 </section>
 
-<!-- NOTICE -->
 <p class="notice">
 ⚠ Please use Freecharge or Phonepe or Mobikwik or Paytm or amazon or MoneyView wallet for payment!
 </p>
 
-<!-- CATEGORIES -->
 <div class="categories">
-<button class="category active" data-filter="all">
-Top Picks
-</button>
-<button class="category" data-filter="100-299">
-100-299
-</button>
-<button class="category" data-filter="300-499">
-300-499
-</button>
-<button class="category" data-filter="500-1000">
-500-1000
-</button>
-<button class="category" data-filter="1001-5000">
-1001-5000
-</button>
-<button class="category" data-filter="5001-20000">
-5001-20000
-</button>
+<button class="category active" data-filter="all">Top Picks</button>
+<button class="category" data-filter="100-299">100-299</button>
+<button class="category" data-filter="300-499">300-499</button>
+<button class="category" data-filter="500-1000">500-1000</button>
+<button class="category" data-filter="1001-5000">1001-5000</button>
+<button class="category" data-filter="5001-20000">5001-20000</button>
 </div>
 
-<!-- ORDERS -->
 <div class="orders" id="orders"></div>
+</div>
+
+<!-- STATISTICS PAGE -->
+<div class="app page statistics-page" id="statisticsPage">
+
+<h1 class="statistics-heading">Statistics</h1>
+
+<div class="statistics-card">
+
+<div class="section-title">
+<span class="orange-line"></span>
+Statistics <span style="font-size:17px;color:#a89787;font-weight:400">(31/12/2026)</span>
+</div>
+
+<div class="statistics-grid">
+
+<div class="statistics-box">
+<div class="statistics-label">
+<div class="statistics-icon blue">▣</div>
+Balance
+</div>
+<strong>₹ 18.00</strong>
+</div>
+
+<div class="statistics-box">
+<div class="statistics-label">
+<div class="statistics-icon yellow">⇩</div>
+Sell
+</div>
+<strong>₹ 0.00</strong>
+</div>
+
+<div class="statistics-box">
+<div class="statistics-label">
+<div class="statistics-icon green">＄</div>
+Deposit
+</div>
+<strong>₹ 0.00</strong>
+</div>
+
+<div class="statistics-box">
+<div class="statistics-label">
+<div class="statistics-icon pink">＄</div>
+Commission
+</div>
+<strong>₹ 0.00</strong>
+</div>
+
+</div>
+
+<div class="section-title">
+<span class="orange-line"></span>
+Payment
+</div>
+
+<div class="payment-section">
+
+<div class="exchange">
+<span>Real Time Exchange Rates(INR/USDT)</span>
+<strong>109</strong>
+</div>
+
+<div class="payment-grid">
+
+<div class="payment-box">
+<div class="payment-label">
+<span>◉</span> In Process Amount
+</div>
+<strong>₹ 0.00</strong>
+</div>
+
+<div class="payment-box">
+<div class="payment-label">
+<span>◉</span> In Process Orders
+</div>
+<strong>0</strong>
+</div>
+
+<div class="payment-box">
+<div class="payment-label">
+<span>◉</span> Commission Rate
+</div>
+<strong>6.00%</strong>
+</div>
+
+<div class="payment-box">
+<div class="payment-label">
+<span>◉</span> Estimated Income
+</div>
+<strong>₹ 0.00</strong>
+</div>
+
+</div>
+</div>
+</div>
+
+<button class="closed-selling" type="button">
+Closed Selling
+</button>
+
 </div>
 
 <!-- FIVE BOTTOM ICONS -->
 <nav class="bottom-nav">
 
-<!-- HOME -->
 <a href="./index.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>
@@ -402,8 +632,7 @@ Top Picks
 <span>Home</span>
 </a>
 
-<!-- PAYMENT ACTIVE -->
-<a href="payment.html" class="nav-item active">
+<a href="payment.html" class="nav-item active" id="paymentNav">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
 <path d="M6 16 H34 M10 25 H17"/>
@@ -411,7 +640,6 @@ Top Picks
 <span>Payment</span>
 </a>
 
-<!-- WALLET OPENS ADD TOOL -->
 <a href="https://kausaralam123.github.io/Uono-pay/tools.html" class="nav-item">
 <div class="wallet-circle">
 <svg viewBox="0 0 40 40">
@@ -422,8 +650,7 @@ Top Picks
 </div>
 </a>
 
-<!-- STATISTICS -->
-<a href="statistics.html" class="nav-item">
+<a href="#" class="nav-item" id="statisticsNav">
 <svg viewBox="0 0 40 40">
 <circle cx="14" cy="12" r="7"/>
 <circle cx="27" cy="12" r="6"/>
@@ -433,7 +660,6 @@ Top Picks
 <span>Statistics</span>
 </a>
 
-<!-- MY -->
 <a href="my.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <circle cx="20" cy="13" r="8"/>
@@ -445,7 +671,9 @@ Top Picks
 </nav>
 
 <script>
-/* ALL 23 AMOUNTS */
+
+/* PAYMENT AMOUNTS */
+
 const amounts=[
 100,200,300,400,500,
 600,700,800,900,1000,
@@ -454,7 +682,6 @@ const amounts=[
 8000,9000,10000,15000,20000
 ];
 
-/* BONUS AMOUNTS */
 const bonuses={
 2000:300,
 2500:400,
@@ -462,13 +689,13 @@ const bonuses={
 5000:1000
 };
 
-/* PAYMENT LIST */
 const orders=document.getElementById("orders");
 
 function showOrders(filter="all"){
 orders.innerHTML="";
 
 amounts.forEach(amount=>{
+
 const reward=amount*0.06;
 const bonus=bonuses[amount] || 0;
 const finalAmount=amount+reward+bonus;
@@ -512,9 +739,7 @@ ${finalAmount.toFixed(2)} INR
 </span>
 </div>
 </div>
-<button class="receive" type="button">
-Receive
-</button>
+<button class="receive" type="button">Receive</button>
 `;
 
 card.querySelector(".receive").onclick=()=>{
@@ -528,15 +753,57 @@ orders.appendChild(card);
 showOrders();
 
 /* FILTER BUTTONS */
+
 document.querySelectorAll(".category").forEach(button=>{
 button.addEventListener("click",()=>{
+
 document.querySelectorAll(".category").forEach(btn=>{
 btn.classList.remove("active");
 });
+
 button.classList.add("active");
 showOrders(button.dataset.filter);
+
 });
 });
+
+/* PAYMENT AND STATISTICS PAGE SWITCH */
+
+const paymentPage=document.getElementById("paymentPage");
+const statisticsPage=document.getElementById("statisticsPage");
+
+const paymentNav=document.getElementById("paymentNav");
+const statisticsNav=document.getElementById("statisticsNav");
+
+function openPage(page){
+
+paymentPage.classList.remove("active");
+statisticsPage.classList.remove("active");
+
+paymentNav.classList.remove("active");
+statisticsNav.classList.remove("active");
+
+if(page==="statistics"){
+statisticsPage.classList.add("active");
+statisticsNav.classList.add("active");
+}else{
+paymentPage.classList.add("active");
+paymentNav.classList.add("active");
+}
+
+window.scrollTo(0,0);
+}
+
+statisticsNav.addEventListener("click",function(e){
+e.preventDefault();
+openPage("statistics");
+});
+
+paymentNav.addEventListener("click",function(e){
+e.preventDefault();
+openPage("payment");
+});
+
 </script>
 
 </body>
