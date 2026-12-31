@@ -4,39 +4,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yono Pay</title>
+<title>Yono Pay Payment</title>
 
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
+
 body{
  font-family:Arial,Helvetica,sans-serif;
  background:#fff8ef;
  color:#503421;
 }
+
 .app{
  width:100%;
  min-height:100vh;
  padding:1px 3.5vw 100px;
 }
+
+.page{display:none}
+.page.active{display:block}
+
 .heading{
  text-align:center;
  font-size:34px;
  margin-top:7vh;
  margin-bottom:5vh;
 }
-.page{
- display:none;
-}
-.page.active{
- display:block;
-}
 
-/* PAYMENT PAGE */
-
+/* PAYMENT */
 .cashback{
  width:100%;
  height:420px;
@@ -49,25 +44,23 @@ body{
  color:white;
  background:linear-gradient(115deg,#ff7500,#ff9900);
 }
+
 .circle1,.circle2{
  position:absolute;
  border-radius:50%;
 }
 .circle1{
- width:38vw;
- height:38vw;
- right:-17vw;
- top:-15vw;
+ width:38vw;height:38vw;
+ right:-17vw;top:-15vw;
  background:#ffdc42;
 }
 .circle2{
- width:45vw;
- height:45vw;
- right:-20vw;
- bottom:-25vw;
+ width:45vw;height:45vw;
+ right:-20vw;bottom:-25vw;
  background:#ffbd45;
  opacity:.5;
 }
+
 .cash-title{
  position:relative;
  font-size:35px;
@@ -79,10 +72,10 @@ body{
  margin-top:10px;
  z-index:2;
 }
+
 .graph{
  position:absolute;
- right:9%;
- top:12%;
+ right:9%;top:12%;
  height:120px;
  display:flex;
  align-items:end;
@@ -101,10 +94,8 @@ body{
 
 .stats{
  position:absolute;
- left:6.8%;
- right:6.8%;
- top:46%;
- bottom:10.5%;
+ left:6.8%;right:6.8%;
+ top:46%;bottom:10.5%;
  display:grid;
  grid-template-columns:1fr 1fr;
  grid-template-rows:1fr 1fr;
@@ -126,8 +117,7 @@ body{
 }
 .stat.balance strong{
  position:absolute;
- left:50%;
- top:50%;
+ left:50%;top:50%;
  transform:translate(-50%,-50%);
  width:100%;
  text-align:center;
@@ -135,9 +125,7 @@ body{
  font-weight:500;
  margin:0;
 }
-.stat small{
- font-size:16px;
-}
+.stat small{font-size:16px}
 .stats .stat:last-child small{
  transform:translateY(-5px);
 }
@@ -147,12 +135,14 @@ body{
  font-weight:500;
  margin-bottom:10px;
 }
+
 .notice{
  color:#927d70;
  font-size:17px;
  line-height:1.5;
  margin:20px 12px 26px;
 }
+
 .categories{
  display:flex;
  gap:12px;
@@ -160,9 +150,8 @@ body{
  scrollbar-width:none;
  margin-bottom:25px;
 }
-.categories::-webkit-scrollbar{
- display:none;
-}
+.categories::-webkit-scrollbar{display:none}
+
 .category{
  border:none;
  border-radius:35px;
@@ -177,6 +166,7 @@ body{
  background:#ff7500;
  color:white;
 }
+
 .orders{
  display:flex;
  flex-direction:column;
@@ -198,24 +188,17 @@ body{
  gap:13px;
  min-width:0;
 }
-.order-top{
- font-size:21px;
-}
+.order-top{font-size:21px}
 .reward-row{
  font-size:18px;
  line-height:1.5;
  white-space:nowrap;
 }
-.reward{
- color:#ef6500;
-}
+.reward{color:#ef6500}
 .bonus{
  color:#1677ff;
  font-weight:600;
  white-space:nowrap;
-}
-.final{
- font-size:17px;
 }
 .receive{
  border:none;
@@ -228,50 +211,49 @@ body{
  align-self:center;
 }
 
-/* STATISTICS PAGE */
-
+/* STATISTICS */
 .statistics-page{
- padding-bottom:20px;
+ padding-bottom:110px;
 }
 .statistics-heading{
  text-align:center;
  font-size:34px;
  margin-top:7vh;
- margin-bottom:8vh;
+ margin-bottom:5vh;
 }
 .statistics-card{
  background:#fff;
- border-radius:25px;
- padding:25px 20px 26px;
- box-shadow:0 5px 25px #e9d6c522;
+ border-radius:20px;
+ padding:20px 16px;
+ box-shadow:0 5px 20px #e9d6c522;
 }
 .section-title{
- font-size:26px;
+ font-size:22px;
  font-weight:600;
- margin-bottom:20px;
+ margin-bottom:17px;
  display:flex;
  align-items:center;
- gap:12px;
+ gap:10px;
 }
 .orange-line{
- width:9px;
- height:26px;
+ width:7px;
+ height:23px;
  border-radius:8px;
  background:#ff8500;
- display:inline-block;
+ flex-shrink:0;
 }
 .statistics-grid{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:15px;
- margin-bottom:23px;
+ gap:12px;
+ margin-bottom:22px;
 }
 .statistics-box{
  background:#fff;
- min-height:130px;
- border-radius:18px;
- padding:16px;
- box-shadow:0 3px 15px #e8d8c51c;
+ min-height:105px;
+ border-radius:15px;
+ padding:12px;
+ box-shadow:0 3px 12px #e8d8c51c;
  display:flex;
  flex-direction:column;
  justify-content:space-between;
@@ -279,19 +261,19 @@ body{
 .statistics-label{
  display:flex;
  align-items:center;
- gap:10px;
+ gap:9px;
  color:#927d70;
- font-size:19px;
+ font-size:16px;
 }
 .statistics-icon{
- width:49px;
- height:49px;
- border-radius:13px;
+ width:40px;
+ height:40px;
+ border-radius:11px;
  display:flex;
  align-items:center;
  justify-content:center;
  color:white;
- font-size:23px;
+ font-size:19px;
  flex-shrink:0;
 }
 .blue{background:#5085df}
@@ -301,80 +283,64 @@ body{
 
 .statistics-box strong{
  text-align:center;
- font-size:25px;
+ font-size:22px;
  color:#503421;
 }
+
 .payment-section{
  background:#fff7ed;
  border:1px solid #f6e7d5;
- border-radius:20px;
- padding:18px;
+ border-radius:17px;
+ padding:13px;
 }
-.exchange{
- background:#ffead7;
- color:#d96a19;
- border-radius:14px;
- padding:15px;
- font-size:19px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
- margin-bottom:15px;
-}
-.exchange strong{
- font-size:23px;
-}
+
 .payment-grid{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:12px;
+ gap:10px;
 }
 .payment-box{
  background:#fff;
- border-radius:16px;
- min-height:100px;
- padding:13px 10px;
+ border-radius:13px;
+ min-height:88px;
+ padding:11px 9px;
  display:flex;
  flex-direction:column;
  justify-content:space-between;
- gap:12px;
+ gap:9px;
 }
 .payment-label{
  color:#927d70;
- font-size:17px;
+ font-size:14px;
  display:flex;
  align-items:center;
- gap:7px;
+ gap:6px;
 }
 .payment-label span{
  color:#e8c75c;
- font-size:22px;
+ font-size:18px;
 }
 .payment-box strong{
- font-size:24px;
+ font-size:21px;
  text-align:center;
 }
 .closed-selling{
  display:block;
  width:80%;
- margin:35px auto 0;
+ margin:28px auto 0;
  border:0;
- border-radius:50px;
- padding:21px 10px;
+ border-radius:45px;
+ padding:16px 10px;
  background:#f9bd00;
  color:#fff;
- font-size:27px;
+ font-size:23px;
  font-weight:600;
- box-shadow:0 5px 15px #edc44b35;
 }
 
 /* BOTTOM NAVIGATION */
-
 .bottom-nav{
  position:fixed;
- bottom:0;
- left:0;
+ bottom:0;left:0;
  width:100%;
  height:82px;
  background:#fff;
@@ -397,21 +363,18 @@ body{
  font-weight:400;
  cursor:pointer;
 }
-.nav-item > svg{
- width:24px;
- height:24px;
+.nav-item>svg{
+ width:24px;height:24px;
  fill:none;
  stroke:currentColor;
  stroke-width:1.6;
  stroke-linecap:round;
  stroke-linejoin:round;
 }
-.nav-item.active{
- color:#df850d;
-}
+.nav-item.active{color:#df850d}
+
 .wallet-circle{
- width:54px;
- height:54px;
+ width:54px;height:54px;
  border-radius:50%;
  background:#ff7500;
  display:flex;
@@ -421,8 +384,7 @@ body{
  flex-shrink:0;
 }
 .wallet-circle svg{
- width:23px;
- height:23px;
+ width:23px;height:23px;
  fill:none;
  stroke:#713b13;
  stroke-width:1.8;
@@ -434,40 +396,23 @@ body{
  .cash-title{font-size:28px}
  .cash-percent{font-size:60px}
  .nav-item{font-size:12px}
- .nav-item > svg{
-  width:22px;
-  height:22px;
- }
- .wallet-circle{
-  width:52px;
-  height:52px;
- }
- .wallet-circle svg{
-  width:22px;
-  height:22px;
- }
+ .nav-item>svg{width:22px;height:22px}
+ .wallet-circle{width:52px;height:52px}
+ .wallet-circle svg{width:22px;height:22px}
  .order{padding:18px}
  .order-top{font-size:18px}
  .reward-row{font-size:16px}
- .final{font-size:15px}
- .receive{
-  padding:12px 18px;
-  font-size:16px;
- }
+ .receive{padding:12px 18px;font-size:16px}
  .statistics-heading{font-size:30px}
  .statistics-card{padding:18px 12px}
- .statistics-box{padding:12px;min-height:115px}
- .statistics-label{font-size:16px}
- .statistics-icon{
-  width:42px;
-  height:42px;
- }
- .statistics-box strong{font-size:22px}
- .payment-section{padding:12px}
- .payment-label{font-size:14px}
- .payment-box strong{font-size:21px}
- .exchange{font-size:15px}
- .closed-selling{font-size:23px}
+ .statistics-box{padding:12px;min-height:105px}
+ .statistics-label{font-size:15px}
+ .statistics-icon{width:38px;height:38px}
+ .statistics-box strong{font-size:20px}
+ .payment-section{padding:11px}
+ .payment-label{font-size:13px}
+ .payment-box strong{font-size:19px}
+ .closed-selling{font-size:21px}
 }
 </style>
 </head>
@@ -531,14 +476,14 @@ body{
 
 <div class="section-title">
 <span class="orange-line"></span>
-Statistics <span style="font-size:17px;color:#a89787;font-weight:400">(31/12/2026)</span>
+Statistics
 </div>
 
 <div class="statistics-grid">
 
 <div class="statistics-box">
 <div class="statistics-label">
-<div class="statistics-icon blue">▣</div>
+<div class="statistics-icon blue">▤</div>
 Balance
 </div>
 <strong>₹ 18.00</strong>
@@ -576,11 +521,6 @@ Payment
 </div>
 
 <div class="payment-section">
-
-<div class="exchange">
-<span>Real Time Exchange Rates(INR/USDT)</span>
-<strong>109</strong>
-</div>
 
 <div class="payment-grid">
 
@@ -673,7 +613,6 @@ Closed Selling
 <script>
 
 /* PAYMENT AMOUNTS */
-
 const amounts=[
 100,200,300,400,500,
 600,700,800,900,1000,
@@ -702,20 +641,11 @@ const finalAmount=amount+reward+bonus;
 
 let show=true;
 
-if(filter==="100-299")
-show=amount>=100 && amount<=299;
-
-if(filter==="300-499")
-show=amount>=300 && amount<=499;
-
-if(filter==="500-1000")
-show=amount>=500 && amount<=1000;
-
-if(filter==="1001-5000")
-show=amount>=1001 && amount<=5000;
-
-if(filter==="5001-20000")
-show=amount>=5001 && amount<=20000;
+if(filter==="100-299")show=amount>=100 && amount<=299;
+if(filter==="300-499")show=amount>=300 && amount<=499;
+if(filter==="500-1000")show=amount>=500 && amount<=1000;
+if(filter==="1001-5000")show=amount>=1001 && amount<=5000;
+if(filter==="5001-20000")show=amount>=5001 && amount<=20000;
 
 if(!show)return;
 
@@ -732,11 +662,8 @@ Reward:
 <span class="reward">${reward.toFixed(2)}</span>
 ${bonus>0 ? `<span class="bonus"> + Bonus ₹${bonus}</span>` : ""}
 </div>
-<div class="final">
-Final:
-<span class="reward">
-${finalAmount.toFixed(2)} INR
-</span>
+<div class="reward-row">
+<span class="reward">${finalAmount.toFixed(2)} INR</span>
 </div>
 </div>
 <button class="receive" type="button">Receive</button>
@@ -753,7 +680,6 @@ orders.appendChild(card);
 showOrders();
 
 /* FILTER BUTTONS */
-
 document.querySelectorAll(".category").forEach(button=>{
 button.addEventListener("click",()=>{
 
@@ -767,11 +693,9 @@ showOrders(button.dataset.filter);
 });
 });
 
-/* PAYMENT AND STATISTICS PAGE SWITCH */
-
+/* PAGE NAVIGATION */
 const paymentPage=document.getElementById("paymentPage");
 const statisticsPage=document.getElementById("statisticsPage");
-
 const paymentNav=document.getElementById("paymentNav");
 const statisticsNav=document.getElementById("statisticsNav");
 
