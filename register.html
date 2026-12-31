@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,85 +6,76 @@
 <title>Register - Yono Pay</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box;}
 
 html,body{
-    width:100%;
-    min-height:100%;
-    font-family:Arial,Helvetica,sans-serif;
-    overflow-x:hidden;
+ width:100%;
+ min-height:100%;
+ font-family:Arial,Helvetica,sans-serif;
+ overflow-x:hidden;
 }
 
-body{
-    background:#fff8f0;
-}
+body{background:#fff8f0;}
 
 .screen{
-    width:772px;
-    height:1536px;
-    position:absolute;
-    top:0;
-    left:50%;
-    margin-left:-386px;
-    transform-origin:top center;
-    background:#fff8f0;
+ width:772px;
+ height:1536px;
+ position:absolute;
+ top:0;
+ left:50%;
+ margin-left:-386px;
+ transform-origin:top center;
+ background:#fff8f0;
 }
 
-/* HEADER */
 .header{
-    width:772px;
-    height:83px;
-    background:#fff8f0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
+ width:772px;
+ height:83px;
+ background:#fff8f0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
 }
 
 .back{
-    position:absolute;
-    left:25px;
-    top:22px;
-    width:42px;
-    height:40px;
-    color:#302e2b;
-    text-decoration:none;
+ position:absolute;
+ left:25px;
+ top:22px;
+ width:42px;
+ height:40px;
+ color:#302e2b;
+ text-decoration:none;
 }
 
 .header h2{
-    position:relative;
-    top:9px;
-    font-size:40px;
-    font-weight:600;
-    color:#493323;
-    text-align:center;
+ position:relative;
+ top:9px;
+ font-size:40px;
+ font-weight:600;
+ color:#493323;
+ text-align:center;
 }
 
-/* FORM AREA */
 .form-area{
-    width:772px;
-    height:1453px;
-    position:relative;
-    background:#fff8f0;
+ width:772px;
+ height:1453px;
+ position:relative;
+ background:#fff8f0;
 }
 
-/* INPUT BOXES */
 .field{
-    position:absolute;
-    left:121px;
-    width:530px;
-    height:91px;
-    border-radius:25px;
-    background:#fff;
-    border:1px solid #f4e9df;
-    box-shadow:0 5px 16px rgba(150,105,65,.045);
-    display:flex;
-    align-items:center;
-    padding:0 32px;
+ position:absolute;
+ left:121px;
+ width:530px;
+ height:91px;
+ border-radius:25px;
+ background:#fff;
+ border:1px solid #f4e9df;
+ box-shadow:0 5px 16px rgba(150,105,65,.045);
+ display:flex;
+ align-items:center;
+ padding:0 32px;
 }
 
 .field.one{top:30px;}
@@ -93,82 +83,77 @@ body{
 .field.three{top:260px;}
 .field.four{top:377px;}
 
-/* ICONS */
 .field-icon{
-    width:48px;
-    height:48px;
-    flex-shrink:0;
-    margin-right:14px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+ width:48px;
+ height:48px;
+ flex-shrink:0;
+ margin-right:14px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
 }
 
 .field-icon svg{
-    width:48px;
-    height:48px;
-    fill:none;
-    stroke:#292929;
-    stroke-width:2.2;
-    stroke-linecap:round;
-    stroke-linejoin:round;
+ width:48px;
+ height:48px;
+ fill:none;
+ stroke:#292929;
+ stroke-width:2.2;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
 
-/* INPUT TEXT */
 .field input{
-    border:none;
-    outline:none;
-    background:transparent;
-    width:100%;
-    height:100%;
-    color:#a58b73;
-    font-size:30px;
-    font-family:Arial,Helvetica,sans-serif;
+ border:none;
+ outline:none;
+ background:transparent;
+ width:100%;
+ height:100%;
+ color:#a58b73;
+ font-size:30px;
+ font-family:Arial,Helvetica,sans-serif;
 }
 
 .field input::placeholder{
-    color:#a58b73;
-    opacity:1;
+ color:#a58b73;
+ opacity:1;
 }
 
-/* PHONE */
 .phone-code{
-    font-size:29px;
-    font-weight:600;
-    color:#e87922;
-    margin-right:17px;
-    white-space:nowrap;
+ font-size:29px;
+ font-weight:600;
+ color:#e87922;
+ margin-right:17px;
+ white-space:nowrap;
 }
 
 .phone-divider{
-    height:30px;
-    width:2px;
-    background:#eadfd5;
-    margin-right:27px;
+ height:30px;
+ width:2px;
+ background:#eadfd5;
+ margin-right:27px;
 }
 
-/* SIGN UP */
 .signup{
-    position:absolute;
-    top:495px;
-    left:121px;
-    width:530px;
-    height:94px;
-    border:0;
-    border-radius:50px;
-    background:linear-gradient(100deg,#ff7900,#ff9b00);
-    color:white;
-    font-size:34px;
-    font-weight:600;
-    box-shadow:0 8px 18px rgba(255,132,0,.16);
-    cursor:pointer;
+ position:absolute;
+ top:495px;
+ left:121px;
+ width:530px;
+ height:94px;
+ border:0;
+ border-radius:50px;
+ background:linear-gradient(100deg,#ff7900,#ff9b00);
+ color:white;
+ font-size:34px;
+ font-weight:600;
+ box-shadow:0 8px 18px rgba(255,132,0,.16);
+ cursor:pointer;
 }
 
-/* RESPONSIVE */
 @media(max-width:772px){
-    .screen{
-        transform:scale(calc(100vw / 772));
-    }
+ .screen{
+  transform:scale(calc(100vw / 772));
+ }
 }
 </style>
 </head>
@@ -178,27 +163,21 @@ body{
 <div class="screen">
 
 <header class="header">
-
 <a href="login.html" class="back">
 <svg viewBox="0 0 48 40" width="42" height="40">
 <path d="M23 5 L9 20 L23 35 M10 20 H44"
-fill="none"
-stroke="#302e2b"
-stroke-width="4"
-stroke-linecap="round"
+fill="none" stroke="#302e2b"
+stroke-width="4" stroke-linecap="round"
 stroke-linejoin="round"/>
 </svg>
 </a>
-
 <h2>Register</h2>
-
 </header>
 
 <main class="form-area">
 
 <form id="registerForm">
 
-<!-- USER NAME -->
 <div class="field one">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -211,7 +190,6 @@ stroke-linejoin="round"/>
 placeholder="User Name" required>
 </div>
 
-<!-- PASSWORD -->
 <div class="field two">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -224,7 +202,6 @@ placeholder="User Name" required>
 placeholder="Password" required>
 </div>
 
-<!-- PHONE -->
 <div class="field three">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -236,10 +213,10 @@ placeholder="Password" required>
 <input type="tel" id="phone"
 placeholder="Phone"
 maxlength="10"
+inputmode="numeric"
 pattern="[0-9]{10}" required>
 </div>
 
-<!-- REFER CODE -->
 <div class="field four">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -252,21 +229,19 @@ pattern="[0-9]{10}" required>
 placeholder="Invite Code">
 </div>
 
-<!-- SIGN UP -->
 <button type="submit" class="signup">
 Sign Up
 </button>
 
 </form>
-
 </main>
 </div>
 
 <script>
 function resizePage(){
-    const screen=document.querySelector(".screen");
-    const scale=Math.min(1,window.innerWidth/772);
-    screen.style.transform="scale("+scale+")";
+ const screen=document.querySelector(".screen");
+ const scale=Math.min(1,window.innerWidth/772);
+ screen.style.transform="scale("+scale+")";
 }
 
 window.addEventListener("resize",resizePage);
@@ -275,33 +250,45 @@ resizePage();
 document.getElementById("registerForm")
 .addEventListener("submit",function(e){
 
-    e.preventDefault();
+ e.preventDefault();
 
-    const username=document.getElementById("username").value.trim();
-    const password=document.getElementById("password").value;
-    const phone=document.getElementById("phone").value.trim();
-    const invite=document.getElementById("invite").value.trim();
+ const username=document.getElementById("username").value.trim();
+ const password=document.getElementById("password").value;
+ const phone=document.getElementById("phone").value.trim();
+ const invite=document.getElementById("invite").value.trim();
 
-    if(!/^[0-9]{10}$/.test(phone)){
-        alert("Please enter a valid 10 digit phone number");
-        return;
-    }
+ if(!/^[0-9]{10}$/.test(phone)){
+  alert("Please enter a valid 10 digit phone number");
+  return;
+ }
 
-    const user={
-        username:username,
-        password:password,
-        phone:phone,
-        invite:invite
-    };
+ if(!username || !password){
+  alert("Please enter User Name and Password");
+  return;
+ }
 
-    localStorage.setItem(
-        "yonoPayUser",
-        JSON.stringify(user)
-    );
+ const user={
+  username:username,
+  password:password,
+  phone:phone,
+  invite:invite
+ };
 
-    localStorage.setItem("yonoPayLoggedIn","true");
+ try{
+  localStorage.setItem("yonoPayUser",JSON.stringify(user));
 
-    window.location.href="index.html";
+  // Registration ke baad login status reset
+  localStorage.removeItem("yonoPayLoggedIn");
+  localStorage.removeItem("yonoPayCurrentUser");
+
+  alert("Registration successful. Please Login.");
+
+  window.location.href="login.html";
+
+ }catch(error){
+  alert("Unable to save registration data. Please try again.");
+ }
+
 });
 </script>
 
