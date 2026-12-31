@@ -21,7 +21,6 @@ body{
 }
 
 /* TITLE */
-
 .page-title{
     text-align:center;
     font-size:5.87vw;
@@ -31,7 +30,6 @@ body{
 }
 
 /* ASSET BOX */
-
 .asset-container{
     width:98%;
     margin:auto;
@@ -86,7 +84,6 @@ body{
 }
 
 /* SIX MENU ITEMS */
-
 .menu-section{
     margin-top:6.3vw;
     padding:3.4vw 1.4vw 0;
@@ -138,7 +135,6 @@ body{
 }
 
 /* LOGOUT */
-
 .logout-area{
     display:flex;
     justify-content:center;
@@ -158,7 +154,6 @@ body{
 }
 
 /* BOTTOM NAVIGATION */
-
 .bottom-nav{
     position:fixed;
     bottom:0;
@@ -200,8 +195,7 @@ body{
     color:#df850d;
 }
 
-/* CENTER WALLET */
-
+/* CENTER TOOLS */
 .wallet-circle{
     width:54px;
     height:54px;
@@ -225,7 +219,6 @@ body{
 }
 
 /* MOBILE */
-
 @media(max-width:400px){
 
     .nav-item{
@@ -256,16 +249,17 @@ a{
 
 <body>
 
+<!-- TITLE -->
 <div class="page-title">
     My Asset
 </div>
 
+<!-- ASSET BOX -->
 <div class="asset-container">
 
 <div class="asset-grid">
 
 <!-- DEPOSIT -->
-
 <div class="asset-card">
 <div class="asset-icon">
 <svg viewBox="0 0 40 40">
@@ -283,7 +277,6 @@ stroke="#3976d5" stroke-width="3"/>
 </div>
 
 <!-- WITHDRAW -->
-
 <div class="asset-card">
 <div class="asset-icon">
 <svg viewBox="0 0 40 40">
@@ -304,7 +297,6 @@ fill="none"/>
 </div>
 
 <!-- COMMISSION -->
-
 <div class="asset-card">
 <div class="asset-icon">
 <svg viewBox="0 0 40 40">
@@ -333,14 +325,10 @@ fill="none"/>
 </div>
 
 <!-- MENU -->
-
 <div class="menu-section">
 
-<!-- WALLET - OPEN TOOLS -->
-
-<a href="https://kausaralam123.github.io/Uono-pay/tools.html"
-class="menu-item">
-
+<!-- WALLET - TOOLS -->
+<a href="tools.html" class="menu-item">
 <div class="menu-icon">
 <svg viewBox="0 0 64 64">
 <path d="M10 12H52M14 7H48"/>
@@ -352,7 +340,6 @@ class="menu-item">
 </a>
 
 <!-- INTEGRAL -->
-
 <a href="integral.html" class="menu-item">
 <div class="menu-icon">
 <svg viewBox="0 0 64 64">
@@ -370,7 +357,6 @@ class="menu-item">
 </a>
 
 <!-- SERVICE -->
-
 <a href="service.html" class="menu-item">
 <div class="menu-icon">
 <svg viewBox="0 0 64 64">
@@ -387,9 +373,8 @@ C4 40 7 43 13 43Z"/>
 <span class="menu-name">Service</span>
 </a>
 
-<!-- MESSAGE -->
-
-<a href="message.html" class="menu-item">
+<!-- MESSAGE - NOTIFICATION -->
+<a href="notification.html" class="menu-item">
 <div class="menu-icon">
 <svg viewBox="0 0 64 64">
 <path d="M12 48V20C12 12 19 7 30 7
@@ -402,7 +387,6 @@ C57 43 48 52 36 52H23L12 58Z"/>
 </a>
 
 <!-- PIN -->
-
 <a href="pin.html" class="menu-item">
 <div class="menu-icon">
 <svg viewBox="0 0 64 64">
@@ -416,7 +400,6 @@ C19 54 10 44 10 30V15Z"/>
 </a>
 
 <!-- TUTORIAL -->
-
 <a href="tutorial.html" class="menu-item">
 <div class="menu-icon">
 <svg viewBox="0 0 64 64">
@@ -437,7 +420,6 @@ V51C49 47 40 49 32 56Z"/>
 </div>
 
 <!-- LOGOUT -->
-
 <div class="logout-area">
 <button class="logout-btn" onclick="logoutUser()">
 Logout
@@ -445,11 +427,9 @@ Logout
 </div>
 
 <!-- BOTTOM NAVIGATION -->
-
 <nav class="bottom-nav">
 
 <!-- HOME -->
-
 <a href="./index.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>
@@ -458,7 +438,6 @@ Logout
 </a>
 
 <!-- PAYMENT -->
-
 <a href="payment.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
@@ -467,10 +446,8 @@ Logout
 <span>Payment</span>
 </a>
 
-<!-- CENTER WALLET - TOOLS -->
-
-<a href="https://kausaralam123.github.io/Uono-pay/tools.html"
-class="nav-item">
+<!-- CENTER TOOLS -->
+<a href="tools.html" class="nav-item">
 <div class="wallet-circle">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
@@ -481,7 +458,6 @@ class="nav-item">
 </a>
 
 <!-- STATISTICS -->
-
 <a href="statistics.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <circle cx="14" cy="12" r="7"/>
@@ -493,7 +469,6 @@ class="nav-item">
 </a>
 
 <!-- MY -->
-
 <a href="my.html" class="nav-item active">
 <svg viewBox="0 0 40 40">
 <circle cx="20" cy="13" r="8"/>
