@@ -1,40 +1,35 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yono Pay</title>
-
 <style>
 *{
  margin:0;
  padding:0;
  box-sizing:border-box;
 }
-
 body{
  font-family:Arial,Helvetica,sans-serif;
  background:#fff8f0;
  color:#503421;
 }
-
 .app{
  width:100%;
  min-height:100vh;
  padding:20px 3.5vw 100px;
 }
-
 .header{
  display:flex;
  align-items:center;
  justify-content:space-between;
 }
-
 .profile{
  display:flex;
  align-items:center;
  gap:12px;
 }
-
 .avatar{
  width:58px;
  height:58px;
@@ -45,23 +40,19 @@ body{
  justify-content:center;
  flex-shrink:0;
 }
-
 .avatar svg{
  width:42px;
  height:42px;
  fill:#60a5e8;
 }
-
 .username{
  font-size:22px;
 }
-
 .user-id{
  color:#927969;
  margin-top:8px;
  font-size:15px;
 }
-
 .notify{
  width:48px;
  height:48px;
@@ -72,7 +63,6 @@ body{
  align-items:center;
  justify-content:center;
 }
-
 .notify svg{
  width:25px;
  height:25px;
@@ -82,13 +72,10 @@ body{
  stroke-linecap:round;
  stroke-linejoin:round;
 }
-
 .space{
  height:0;
 }
-
 /* BALANCE BOX */
-
 .balance{
  background:linear-gradient(115deg,#ff7900,#ff9900);
  border-radius:22px;
@@ -98,7 +85,6 @@ body{
  position:relative;
  overflow:hidden;
 }
-
 .balance:before,
 .balance:after{
  content:"";
@@ -110,29 +96,24 @@ body{
  right:-30px;
  top:-25px;
 }
-
 .balance:after{
  background:#ffb34e;
  top:25px;
  right:-45px;
 }
-
 .balance-label,
 .balance-amount,
 .detail{
  position:relative;
  z-index:2;
 }
-
 .balance-label{
  font-size:16px;
 }
-
 .balance-amount{
  font-size:42px;
  margin-top:10px;
 }
-
 .detail{
  float:right;
  margin-top:5px;
@@ -143,9 +124,7 @@ body{
  padding:12px 42px;
  font-size:15px;
 }
-
 /* DEPOSIT WITHDRAWAL */
-
 .actions{
  margin-top:14px;
  background:linear-gradient(115deg,#ff7900,#ff9900);
@@ -156,38 +135,31 @@ body{
  padding:18px 8px;
  text-align:center;
 }
-
 .action{
  font-size:16px;
  padding:4px;
 }
-
 .action:first-child{
  border-right:1px solid #ffbd55;
 }
-
 .action strong{
  display:block;
  margin-top:12px;
  font-size:18px;
 }
-
 /* QUICK ICONS */
-
 .quick{
  display:grid;
  grid-template-columns:repeat(4,1fr);
  gap:8px;
  margin-top:24px;
 }
-
 .quick-item{
  text-align:center;
  border:0;
  background:transparent;
  color:#503421;
 }
-
 .quick-icon{
  height:76px;
  border-radius:15px;
@@ -197,7 +169,6 @@ body{
  justify-content:center;
  margin-bottom:12px;
 }
-
 .quick-icon svg{
  width:42px;
  height:42px;
@@ -205,13 +176,10 @@ body{
  fill:none;
  stroke-width:1.6;
 }
-
 .quick-item span{
  font-size:15px;
 }
-
 /* TRANSACTIONS */
-
 .transactions{
  background:white;
  border-radius:18px;
@@ -219,19 +187,15 @@ body{
  min-height:180px;
  padding:20px;
 }
-
 .transaction-title{
  display:flex;
  justify-content:space-between;
  font-size:17px;
 }
-
 .see-all{
  color:#d66b00;
 }
-
 /* BOTTOM NAVIGATION */
-
 .bottom-nav{
  position:fixed;
  bottom:0;
@@ -244,7 +208,6 @@ body{
  justify-content:space-around;
  z-index:999;
 }
-
 .nav-item{
  flex:1;
  height:100%;
@@ -261,7 +224,6 @@ body{
  background:transparent;
  padding:0;
 }
-
 .nav-item > svg{
  width:24px;
  height:24px;
@@ -271,13 +233,10 @@ body{
  stroke-linecap:round;
  stroke-linejoin:round;
 }
-
 .nav-item.active{
  color:#df850d;
 }
-
 /* CENTER TOOLS ICON */
-
 .wallet-circle{
  width:54px;
  height:54px;
@@ -289,7 +248,6 @@ body{
  margin-top:-8px;
  flex-shrink:0;
 }
-
 .wallet-circle svg{
  width:23px;
  height:23px;
@@ -299,22 +257,18 @@ body{
  stroke-linecap:round;
  stroke-linejoin:round;
 }
-
 @media(max-width:400px){
  .nav-item{
   font-size:12px;
  }
-
  .nav-item > svg{
   width:22px;
   height:22px;
  }
-
  .wallet-circle{
   width:52px;
   height:52px;
  }
-
  .wallet-circle svg{
   width:22px;
   height:22px;
@@ -322,71 +276,53 @@ body{
 }
 </style>
 </head>
-
 <body>
-
 <div class="app">
-
 <header class="header">
-
 <div class="profile">
-
 <div class="avatar">
 <svg viewBox="0 0 48 48">
 <circle cx="24" cy="16" r="11"/>
 <path d="M5 43c0-11 8-17 19-17s19 6 19 17z"/>
 </svg>
 </div>
-
 <div>
 <div class="username" id="username">User</div>
 <div class="user-id" id="userCode">ID: 000000</div>
 </div>
-
 </div>
-
 <button class="notify"
 onclick="location.href='notification.html'">
-
 <svg viewBox="0 0 24 24">
 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
 <path d="M10 21h4"/>
 </svg>
-
 </button>
 </header>
 
 <div class="space"></div>
 
 <section class="balance">
-
 <div class="balance-label">Available Balance</div>
-
-<div class="balance-amount">₹0</div>
-
+<div class="balance-amount">₹100</div>
 <button class="detail"
 onclick="location.href='payment-history.html'">
 Detail
 </button>
-
 </section>
 
 <section class="actions">
-
 <div class="action">
 <span>↑ Deposit</span>
 <strong>₹0</strong>
 </div>
-
 <div class="action">
 <span>↓ Withdrawal</span>
 <strong>₹0</strong>
 </div>
-
 </section>
 
 <section class="quick">
-
 <button class="quick-item"
 onclick="location.href='payment.html'">
 <div class="quick-icon">
@@ -431,31 +367,24 @@ onclick="location.href='payment-history.html'">
 </div>
 <span>Order</span>
 </button>
-
 </section>
 
 <section class="transactions">
-
 <div class="transaction-title">
 <span>Transactions</span>
-
 <a href="payment-history.html"
 class="see-all"
 style="text-decoration:none;cursor:pointer;">
 See All
 </a>
 </div>
-
 <div style="text-align:center;margin-top:55px;color:#927969">
 No top-up orders yet
 </div>
-
 </section>
-
 </div>
 
 <nav class="bottom-nav">
-
 <a href="home.html" class="nav-item active">
 <svg viewBox="0 0 40 40">
 <path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>
@@ -499,7 +428,6 @@ class="nav-item">
 </svg>
 <span>My</span>
 </a>
-
 </nav>
 
 <script>
@@ -516,7 +444,6 @@ try{
 }
 
 if(user){
-
  document.getElementById("username").textContent=
   user.username || "User";
 
@@ -534,6 +461,5 @@ if(user){
   "ID: "+user.userCode;
 }
 </script>
-
 </body>
 </html>
