@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -77,6 +76,7 @@ body{
 .space{
  height:0;
 }
+
 /* BALANCE BOX */
 .balance{
  background:linear-gradient(115deg,#ff7900,#ff9900);
@@ -126,6 +126,7 @@ body{
  padding:12px 42px;
  font-size:15px;
 }
+
 /* DEPOSIT WITHDRAWAL */
 .actions{
  margin-top:14px;
@@ -149,6 +150,7 @@ body{
  margin-top:12px;
  font-size:18px;
 }
+
 /* QUICK ICONS */
 .quick{
  display:grid;
@@ -181,6 +183,7 @@ body{
 .quick-item span{
  font-size:15px;
 }
+
 /* TRANSACTIONS */
 .transactions{
  background:white;
@@ -197,6 +200,7 @@ body{
 .see-all{
  color:#d66b00;
 }
+
 /* BOTTOM NAVIGATION */
 .bottom-nav{
  position:fixed;
@@ -238,6 +242,7 @@ body{
 .nav-item.active{
  color:#df850d;
 }
+
 /* CENTER TOOLS ICON */
 .wallet-circle{
  width:54px;
@@ -461,7 +466,6 @@ import {
  getDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-
 const firebaseConfig = {
  apiKey: "AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXSY4",
  authDomain: "yono-pay-admin.firebaseapp.com",
@@ -475,46 +479,78 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const usernameElement=document.getElementById("username");
-const userCodeElement=document.getElementById("userCode");
+const usernameElement = document.getElementById("username");
+const userCodeElement = document.getElementById("userCode");
+
+/* SHOW SAVED USER DETAILS IMMEDIATELY */
+
+let cachedUser = null;
+
+try {
+
+ cachedUser = JSON.parse(
+  localStorage.getItem("yonoPayCurrentUser") || "null"
+ );
+
+ if (
+  cachedUser &&
+  cachedUser.username &&
+  Number.isInteger(cachedUser.userCode) &&
+  cachedUser.userCode >= 101
+ ) {
+
+  usernameElement.textContent = cachedUser.username;
+  userCodeElement.textContent = "ID: " + cachedUser.userCode;
+
+ }
+
+} catch(error) {
+
+ console.error("Cache error:",error);
+
+}
+
+/* VERIFY AND REFRESH FROM FIREBASE */
 
 onAuthStateChanged(auth,async(firebaseUser)=>{
 
  if(!firebaseUser){
+
   localStorage.removeItem("yonoPayCurrentUser");
   localStorage.removeItem("yonoPayLoggedIn");
+
   window.location.replace("./index.html");
   return;
+
  }
 
- try{
+ try {
 
-  const userRef=doc(db,"users",firebaseUser.uid);
-  const userSnap=await getDoc(userRef);
+  const userRef = doc(db,"users",firebaseUser.uid);
+  const userSnap = await getDoc(userRef);
 
   if(!userSnap.exists()){
    throw new Error("User profile not found");
   }
 
-  const user=userSnap.data();
+  const user = userSnap.data();
 
   if(
    !Number.isInteger(user.userCode) ||
-   user.userCode<101
+   user.userCode < 101
   ){
    throw new Error("Invalid user ID");
   }
 
-  usernameElement.textContent=user.username || "User";
-
-  userCodeElement.textContent="ID: "+user.userCode;
-
-  const currentUser={
-   uid:firebaseUser.uid,
-   username:user.username || "User",
-   phone:String(user.phone || ""),
-   userCode:user.userCode
+  const currentUser = {
+   uid: firebaseUser.uid,
+   username: user.username || "User",
+   phone: String(user.phone || ""),
+   userCode: user.userCode
   };
+
+  usernameElement.textContent = currentUser.username;
+  userCodeElement.textContent = "ID: " + currentUser.userCode;
 
   localStorage.setItem(
    "yonoPayCurrentUser",
@@ -523,14 +559,15 @@ onAuthStateChanged(auth,async(firebaseUser)=>{
 
   localStorage.setItem("yonoPayLoggedIn","true");
 
- }catch(error){
+ } catch(error) {
 
   console.error("Home profile error:",error);
 
-  usernameElement.textContent="User";
-  userCodeElement.textContent="ID unavailable";
+  userCodeElement.textContent = "ID unavailable";
 
-  alert("User information could not be loaded. Please contact administrator.");
+  if(!cachedUser){
+   usernameElement.textContent = "User";
+  }
 
  }
 
