@@ -11,16 +11,13 @@
  padding:0;
  box-sizing:border-box;
 }
-
 html,body{
  width:100%;
  min-height:100%;
  font-family:Arial,Helvetica,sans-serif;
  overflow-x:hidden;
 }
-
 body{background:#fff8f0;}
-
 .screen{
  width:772px;
  height:1536px;
@@ -31,7 +28,6 @@ body{background:#fff8f0;}
  transform-origin:top center;
  background:#fff8f0;
 }
-
 .header{
  width:772px;
  height:83px;
@@ -41,7 +37,6 @@ body{background:#fff8f0;}
  justify-content:center;
  position:relative;
 }
-
 .back{
  position:absolute;
  left:25px;
@@ -51,7 +46,6 @@ body{background:#fff8f0;}
  color:#302e2b;
  text-decoration:none;
 }
-
 .header h2{
  position:relative;
  top:9px;
@@ -60,14 +54,12 @@ body{background:#fff8f0;}
  color:#493323;
  text-align:center;
 }
-
 .form-area{
  width:772px;
  height:1453px;
  position:relative;
  background:#fff8f0;
 }
-
 .field{
  position:absolute;
  left:121px;
@@ -81,12 +73,10 @@ body{background:#fff8f0;}
  align-items:center;
  padding:0 32px;
 }
-
 .field.one{top:30px;}
 .field.two{top:145px;}
 .field.three{top:260px;}
 .field.four{top:377px;}
-
 .field-icon{
  width:48px;
  height:48px;
@@ -96,7 +86,6 @@ body{background:#fff8f0;}
  align-items:center;
  justify-content:center;
 }
-
 .field-icon svg{
  width:48px;
  height:48px;
@@ -106,7 +95,6 @@ body{background:#fff8f0;}
  stroke-linecap:round;
  stroke-linejoin:round;
 }
-
 .field input{
  border:none;
  outline:none;
@@ -117,12 +105,10 @@ body{background:#fff8f0;}
  font-size:30px;
  font-family:Arial,Helvetica,sans-serif;
 }
-
 .field input::placeholder{
  color:#a58b73;
  opacity:1;
 }
-
 .phone-code{
  font-size:29px;
  font-weight:600;
@@ -130,14 +116,12 @@ body{background:#fff8f0;}
  margin-right:17px;
  white-space:nowrap;
 }
-
 .phone-divider{
  height:30px;
  width:2px;
  background:#eadfd5;
  margin-right:27px;
 }
-
 .signup{
  position:absolute;
  top:495px;
@@ -153,7 +137,10 @@ body{background:#fff8f0;}
  box-shadow:0 8px 18px rgba(255,132,0,.16);
  cursor:pointer;
 }
-
+.signup:disabled{
+ opacity:.65;
+ cursor:wait;
+}
 @media(max-width:772px){
  .screen{
   transform:scale(calc(100vw / 772));
@@ -163,7 +150,6 @@ body{background:#fff8f0;}
 </head>
 
 <body>
-
 <div class="screen">
 
 <header class="header">
@@ -181,7 +167,6 @@ stroke-linejoin="round"/>
 </header>
 
 <main class="form-area">
-
 <form id="registerForm">
 
 <div class="field one">
@@ -205,7 +190,7 @@ placeholder="User Name" required>
 </svg>
 </span>
 <input type="password" id="password"
-placeholder="Password" required>
+placeholder="Password" minlength="6" required>
 </div>
 
 <div class="field three">
@@ -235,7 +220,7 @@ pattern="[0-9]{10}" required>
 placeholder="Invite Code">
 </div>
 
-<button type="submit" class="signup">
+<button type="submit" class="signup" id="signup">
 Sign Up
 </button>
 
@@ -243,21 +228,51 @@ Sign Up
 </main>
 </div>
 
-<script>
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ setDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+ apiKey: "AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXSY4",
+ authDomain: "yono-pay-admin.firebaseapp.com",
+ projectId: "yono-pay-admin",
+ storageBucket: "yono-pay-admin.firebasestorage.app",
+ messagingSenderId: "632217976064",
+ appId: "1:632217976064:web:296ace68d81e3b786247e5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* RESIZE PAGE */
 function resizePage(){
  const screen=document.querySelector(".screen");
  const scale=Math.min(1,window.innerWidth/772);
  screen.style.transform="scale("+scale+")";
 }
-
 window.addEventListener("resize",resizePage);
 resizePage();
 
 /* REGISTER */
-document.getElementById("registerForm")
-.addEventListener("submit",function(e){
+const form=document.getElementById("registerForm");
+const signup=document.getElementById("signup");
 
+form.addEventListener("submit",async function(e){
  e.preventDefault();
 
  const username=document.getElementById("username").value.trim();
@@ -265,8 +280,13 @@ document.getElementById("registerForm")
  const phone=document.getElementById("phone").value.replace(/\D/g,"");
  const invite=document.getElementById("invite").value.trim();
 
- if(!username || !password){
-  alert("Please enter User Name and Password");
+ if(!username){
+  alert("Please enter User Name");
+  return;
+ }
+
+ if(password.length<6){
+  alert("Password must be at least 6 characters");
   return;
  }
 
@@ -275,48 +295,73 @@ document.getElementById("registerForm")
   return;
  }
 
- const user={
-  username:username,
-  password:String(password),
-  phone:String(phone),
-  invite:invite,
-  userCode:invite
- };
+ signup.disabled=true;
+ signup.textContent="Please Wait...";
 
  try{
+  // Phone number se internal email
+  const internalEmail=phone+"@login.yonopay.com";
 
-  localStorage.setItem(
-   "yonoPayUser",
-   JSON.stringify(user)
+  // Firebase Authentication account
+  const credential=await createUserWithEmailAndPassword(
+   auth,
+   internalEmail,
+   password
   );
 
-  const verify=JSON.parse(
-   localStorage.getItem("yonoPayUser")
-  );
+  const uid=credential.user.uid;
 
-  if(
-   !verify ||
-   String(verify.phone)!==phone ||
-   String(verify.password)!==password
-  ){
-   throw new Error("Save verification failed");
-  }
+  // Unique numeric user ID
+  const userCode=Date.now()*1000+
+   Math.floor(Math.random()*1000);
 
-  localStorage.removeItem("yonoPayLoggedIn");
-  localStorage.removeItem("yonoPayCurrentUser");
+  // Save user profile in Firestore
+  await setDoc(doc(db,"users",uid),{
+   uid:uid,
+   username:username,
+   phone:phone,
+   invite:invite,
+   userCode:userCode,
+   createdAt:serverTimestamp()
+  });
+
+  // Registration ke baad logout
+  await signOut(auth);
 
   alert("Registration successful. Please Login.");
 
-  window.location.href="./index.html";
+  window.location.replace("./index.html");
 
  }catch(error){
+  console.error("Registration error:",error);
 
-  alert("Registration data could not be saved. Please try again.");
+  let message="Registration failed. Please try again.";
 
+  if(error.code==="auth/email-already-in-use"){
+   message="This phone number is already registered.";
+  }
+  else if(error.code==="auth/weak-password"){
+   message="Password must be at least 6 characters.";
+  }
+  else if(error.code==="auth/network-request-failed"){
+   message="Internet connection problem. Please try again.";
+  }
+  else if(error.code==="auth/operation-not-allowed"){
+   message="Email/Password login is not enabled in Firebase Authentication.";
+  }
+  else if(error.code==="permission-denied" ||
+          error.code==="firestore/permission-denied"){
+   message="Firestore permission denied. Please check Firebase Security Rules.";
+  }
+  else if(error.code==="auth/invalid-api-key"){
+   message="Firebase API key is invalid.";
+  }
+
+  alert(message);
+  signup.disabled=false;
+  signup.textContent="Sign Up";
  }
-
 });
-
 </script>
 
 </body>
