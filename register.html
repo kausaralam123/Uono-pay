@@ -259,8 +259,7 @@ import {
  setPersistence,
  browserLocalPersistence,
  createUserWithEmailAndPassword,
- updateProfile,
- deleteUser
+ updateProfile
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
@@ -279,9 +278,9 @@ const firebaseConfig = {
  appId: "1:632217976064:web:296ace68d81e3b786247e5"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
 function resizePage(){
  const screen=document.querySelector(".screen");
@@ -292,12 +291,14 @@ function resizePage(){
 window.addEventListener("resize",resizePage);
 resizePage();
 
-document.getElementById("registerForm")
-.addEventListener("submit",async function(e){
+const form=document.getElementById("registerForm");
+const button=document.getElementById("signup");
+
+form.addEventListener("submit",async function(e){
 
  e.preventDefault();
 
- const button=document.getElementById("signup");
+ if(button.disabled)return;
 
  const username=document.getElementById("username").value.trim();
  const password=document.getElementById("password").value;
@@ -322,14 +323,12 @@ document.getElementById("registerForm")
  button.disabled=true;
  button.textContent="Please Wait...";
 
- let authUser=null;
-
  try{
 
-  // IMPORTANT: Set Firebase persistence BEFORE registration.
+  // STEP 1: Firebase session persistence.
   await setPersistence(auth,browserLocalPersistence);
 
-  // Internal email generated from phone number.
+  // STEP 2: Create Firebase Authentication account.
   const internalEmail=phone+"@login.yonopay.com";
 
   const result=await createUserWithEmailAndPassword(
@@ -338,17 +337,17 @@ document.getElementById("registerForm")
    password
   );
 
-  authUser=result.user;
+  const authUser=result.user;
 
-  // Save username in Firebase Authentication.
+  // STEP 3: Save username.
   await updateProfile(authUser,{
    displayName:username
   });
 
+  // STEP 4: Create Firestore profile and User ID.
   const userRef=doc(db,"users",authUser.uid);
   const counterRef=doc(db,"counters","users");
 
-  // Allocate unique User ID.
   const newUserCode=await runTransaction(
    db,
    async(transaction)=>{
@@ -366,7 +365,7 @@ document.getElementById("registerForm")
 
     const lastId=Number(counterSnap.data().lastId);
 
-    if(!Number.isSafeInteger(lastId) || lastId<100){
+    if(!Number.isSafeInteger(lastId)||lastId<100){
      throw new Error("INVALID_COUNTER");
     }
 
@@ -389,16 +388,14 @@ document.getElementById("registerForm")
    }
   );
 
-  // Confirm the Firebase session belongs to this user.
-  await auth.authStateReady();
-
+  // STEP 5: Confirm current Firebase account.
   if(!auth.currentUser ||
      auth.currentUser.uid!==authUser.uid){
 
    throw new Error("SESSION_NOT_READY");
   }
 
-  // Save user details for the Home page.
+  // STEP 6: Save user information.
   const currentUser={
    uid:authUser.uid,
    username:username,
@@ -416,25 +413,14 @@ document.getElementById("registerForm")
    "true"
   );
 
-  // Direct Home after successful registration.
+  // STEP 7: Open Home.
   window.location.replace("./home.html");
 
  }catch(error){
 
-  console.error("Registration error:",error);
+  console.error("FULL REGISTRATION ERROR:",error);
 
-  // Only clean up newly created account on failure.
-  if(authUser){
-
-   try{
-    await deleteUser(authUser);
-   }catch(cleanupError){
-    console.error("Account cleanup error:",cleanupError);
-   }
-
-  }
-
-  let message="Registration failed. Please try again.";
+  let message="Registration failed.";
 
   if(error.code==="auth/email-already-in-use"){
    message="This phone number is already registered.";
@@ -442,23 +428,33 @@ document.getElementById("registerForm")
   else if(error.code==="auth/weak-password"){
    message="Password must be at least 6 characters.";
   }
+  else if(error.code==="auth/invalid-api-key"){
+   message="Firebase API configuration error.";
+  }
+  else if(error.code==="auth/network-request-failed"){
+   message="Network error. Check your internet.";
+  }
   else if(error.message==="COUNTER_NOT_FOUND"){
-   message="ID counter not found. Please check Firestore.";
+   message="Firestore users counter document not found.";
   }
   else if(error.message==="INVALID_COUNTER"){
-   message="ID counter value is invalid.";
+   message="Firestore counter value is invalid.";
   }
   else if(error.message==="USER_ALREADY_EXISTS"){
    message="User profile already exists.";
   }
   else if(error.message==="SESSION_NOT_READY"){
-   message="Firebase session could not be confirmed. Please try again.";
+   message="Firebase session could not be confirmed.";
   }
-  else if(error.code==="permission-denied"){
-   message="Firebase permission denied. Please check Firestore Rules.";
+  else if(error.code==="permission-denied" ||
+          error.code==="firestore/permission-denied"){
+   message="Firestore permission denied. Check Firestore Rules.";
   }
-  else if(error.code==="auth/network-request-failed"){
-   message="Network error. Please check your internet.";
+  else if(error.code){
+   message="Firebase Error: "+error.code;
+  }
+  else if(error.message){
+   message="Error: "+error.message;
   }
 
   alert(message);
@@ -474,3 +470,4 @@ document.getElementById("registerForm")
 
 </body>
 </html>
+
