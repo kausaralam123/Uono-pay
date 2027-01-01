@@ -47,22 +47,8 @@ body{
  font-weight:500;
  margin:4px 0 22px;
 }
-.tabs{
- height:57px;
- border-radius:35px;
- background:#ffead8;
- padding:5px;
- display:flex;
- margin-bottom:28px;
-}
-.tab{
- width:100%;
- border:0;
- border-radius:30px;
- background:#ff7900;
- color:white;
- font-size:17px;
-}
+
+/* TOOL LIST */
 .tool-list{
  display:flex;
  flex-direction:column;
@@ -129,11 +115,6 @@ body{
  font-weight:400;
  margin-bottom:8px;
 }
-.info p{
- font-size:14px;
- color:#e76c26;
- white-space:nowrap;
-}
 .saved-upi{
  font-size:12px !important;
  color:#079b69 !important;
@@ -161,17 +142,6 @@ body{
  padding:8px 0 8px 5px;
  cursor:pointer;
 }
-.sure{
- width:calc(100% - 20px);
- height:60px;
- display:block;
- margin:20px auto 0;
- border:0;
- border-radius:14px;
- background:#ff7900;
- color:white;
- font-size:20px;
-}
 .notice{
  display:none;
  margin:13px 0;
@@ -183,7 +153,7 @@ body{
  font-size:13px;
 }
 
-/* UPI POPUP OVERLAY */
+/* UPI POPUP */
 .upi-overlay{
  display:none;
  position:fixed;
@@ -340,6 +310,7 @@ body{
  stroke-linecap:round;
  stroke-linejoin:round;
 }
+
 @media(max-width:400px){
  .nav-item{
   font-size:12px;
@@ -376,9 +347,6 @@ body{
  .info h3{
   font-size:17px;
  }
- .info p{
-  font-size:12px;
- }
  .link{
   font-size:12px;
  }
@@ -406,15 +374,8 @@ body{
 
  <h1 class="heading">Choose your payment</h1>
 
- <div class="tabs">
-  <button class="tab">Personal</button>
- </div>
-
+ <!-- PAYMENT TOOL LIST -->
  <div class="tool-list" id="toolList"></div>
-
- <button class="sure" onclick="confirmTool()">
-  Sure
- </button>
 
  <div class="notice" id="notice"></div>
 
@@ -466,7 +427,6 @@ body{
 <!-- FIVE BOTTOM ICONS -->
 <nav class="bottom-nav">
 
-<!-- HOME -->
 <a href="home.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>
@@ -474,7 +434,6 @@ body{
 <span>Home</span>
 </a>
 
-<!-- PAYMENT -->
 <a href="payment.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
@@ -483,7 +442,6 @@ body{
 <span>Payment</span>
 </a>
 
-<!-- WALLET -->
 <a href="wallet.html" class="nav-item active">
 <div class="wallet-circle">
 <svg viewBox="0 0 40 40">
@@ -494,7 +452,6 @@ body{
 </div>
 </a>
 
-<!-- STATISTICS -->
 <a href="./statistics.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <circle cx="14" cy="12" r="7"/>
@@ -505,7 +462,6 @@ body{
 <span>Statistics</span>
 </a>
 
-<!-- MY -->
 <a href="my.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <circle cx="20" cy="13" r="8"/>
@@ -525,21 +481,18 @@ const tools=[
  name:"Paytm",
  logo:"paytm",
  symbol:"Paytm",
- range:"Payin 100.00 - 20000.00",
  suffix:""
 },
 {
  name:"Mobikwik",
  logo:"mobikwik",
  symbol:"M",
- range:"Payin 100.00 - 20000.00",
  suffix:""
 },
 {
  name:"Phonepe",
  logo:"phonepe",
  symbol:"पे",
- range:"Payin 100.00 - 20000.00",
  reward:true,
  suffix:"@ybl"
 },
@@ -547,21 +500,18 @@ const tools=[
  name:"Navi",
  logo:"navi",
  symbol:"n",
- range:"Payin 30.00 - 20000.00",
  suffix:""
 },
 {
  name:"MoneyView",
  logo:"money",
  symbol:"M",
- range:"Payin 30.00 - 20000.00",
  suffix:""
 },
 {
  name:"SuperMoney",
  logo:"super",
  symbol:"◆",
- range:"Payin 30.00 - 2000.00",
  suffix:""
 }
 ];
@@ -599,7 +549,6 @@ function render(){
 
  list.innerHTML="";
 
- /* SAVED APPS FIRST */
  const orderedTools=[
   ...tools.filter(tool=>savedUPI[tool.name]),
   ...tools.filter(tool=>!savedUPI[tool.name])
@@ -637,11 +586,6 @@ function render(){
 
    info.appendChild(reward);
   }
-
-  const range=document.createElement("p");
-  range.textContent=tool.range;
-
-  info.appendChild(range);
 
   /* SHOW SAVED UPI ID */
 
@@ -717,28 +661,22 @@ function saveUPI(){
 
  if(!currentTool) return;
 
+ const toolName=currentTool.name;
  const input=document.getElementById("upiInput");
-
  const upi=input.value.trim();
-
  const error=document.getElementById("upiError");
-
- /* BASIC UPI ID VALIDATION */
 
  const upiPattern=/^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9.-]{2,}$/;
 
  if(!upiPattern.test(upi)){
 
   error.style.display="block";
-
   error.textContent="Please enter a valid UPI ID.";
 
   return;
  }
 
- /* SAVE SEPARATELY FOR EACH APP */
-
- savedUPI[currentTool.name]=upi;
+ savedUPI[toolName]=upi;
 
  try{
 
@@ -750,28 +688,21 @@ function saveUPI(){
  }catch(storageError){
 
   error.style.display="block";
-
   error.textContent="Unable to save on this browser.";
 
   return;
  }
 
- selected=currentTool.name;
+ selected=toolName;
 
  closeUPI();
-
- /* SAVED TOOL MOVES TO FIRST POSITION */
 
  render();
 
  const notice=document.getElementById("notice");
 
  notice.style.display="block";
-
- notice.textContent=
-  currentTool
-   ? "UPI ID saved successfully."
-   : "UPI ID saved successfully.";
+ notice.textContent="UPI ID saved successfully.";
 
 }
 
@@ -787,20 +718,6 @@ document.getElementById("upiOverlay").addEventListener(
 
  }
 );
-
-/* CONFIRM TOOL */
-
-function confirmTool(){
-
- const notice=document.getElementById("notice");
-
- notice.style.display="block";
-
- notice.textContent=
-  selected+
-  " selected for demo preview. No real payout is processed.";
-
-}
 
 /* INITIAL RENDER */
 
