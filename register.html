@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -141,11 +142,6 @@ body{background:#fff8f0;}
  opacity:.65;
  cursor:wait;
 }
-@media(max-width:772px){
- .screen{
-  transform:scale(calc(100vw / 772));
- }
-}
 </style>
 </head>
 
@@ -229,19 +225,21 @@ Sign Up
 </div>
 
 <script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
  getAuth,
  createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
  signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
  getFirestore,
  doc,
- setDoc,
+ runTransaction,
  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -259,7 +257,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-/* RESIZE PAGE */
+/* RESIZE */
 function resizePage(){
  const screen=document.querySelector(".screen");
  const scale=Math.min(1,window.innerWidth/772);
@@ -273,6 +271,7 @@ const form=document.getElementById("registerForm");
 const signup=document.getElementById("signup");
 
 form.addEventListener("submit",async function(e){
+
  e.preventDefault();
 
  const username=document.getElementById("username").value.trim();
@@ -299,70 +298,154 @@ form.addEventListener("submit",async function(e){
  signup.textContent="Please Wait...";
 
  try{
-  // Phone number se internal email
-  const internalEmail=phone+"@login.yonopay.com";
 
-  // Firebase Authentication account
-  const credential=await createUserWithEmailAndPassword(
-   auth,
-   internalEmail,
-   password
-  );
+  const internalEmail=phone+"@login.yonopay.com";
+  let credential;
+
+  // पहले नया अकाउंट बनाने की कोशिश
+  try{
+
+   credential=await createUserWithEmailAndPassword(
+    auth,
+    internalEmail,
+    password
+   );
+
+  }catch(createError){
+
+   // अगर पिछली कोशिश में Auth अकाउंट बन चुका था,
+   // तो उसी अकाउंट में Login करके प्रोफाइल पूरी करेंगे।
+   if(createError.code==="auth/email-already-in-use"){
+
+    credential=await signInWithEmailAndPassword(
+     auth,
+     internalEmail,
+     password
+    );
+
+   }else{
+    throw createError;
+   }
+  }
 
   const uid=credential.user.uid;
 
-  // Unique numeric user ID
-  const userCode=Date.now()*1000+
-   Math.floor(Math.random()*1000);
+  const counterRef=doc(db,"counters","users");
+  const userRef=doc(db,"users",uid);
 
-  // Save user profile in Firestore
-  await setDoc(doc(db,"users",uid),{
-   uid:uid,
-   username:username,
-   phone:phone,
-   invite:invite,
-   userCode:userCode,
-   createdAt:serverTimestamp()
+  // COUNTER और USER PROFILE एक ही transaction में
+  const result=await runTransaction(db,async(transaction)=>{
+
+   // पहले दोनों डॉक्यूमेंट पढ़ें
+   const counterSnapshot=await transaction.get(counterRef);
+   const userSnapshot=await transaction.get(userRef);
+
+   if(!counterSnapshot.exists()){
+    throw new Error("COUNTER_NOT_FOUND");
+   }
+
+   // अगर प्रोफाइल पहले से मौजूद है तो ID दोबारा न बनाएँ
+   if(userSnapshot.exists()){
+    return {
+     alreadyRegistered:true,
+     userCode:userSnapshot.data().userCode
+    };
+   }
+
+   const oldId=Number(counterSnapshot.data().lastId);
+
+   if(!Number.isInteger(oldId) || oldId<0){
+    throw new Error("INVALID_COUNTER");
+   }
+
+   const newId=oldId+1;
+
+   // Counter में नई ID सेव
+   transaction.update(counterRef,{
+    lastId:newId
+   });
+
+   // उसी ID से User Profile सेव
+   transaction.set(userRef,{
+    uid:uid,
+    username:username,
+    phone:phone,
+    invite:invite,
+    userCode:newId,
+    createdAt:serverTimestamp()
+   });
+
+   return {
+    alreadyRegistered:false,
+    userCode:newId
+   };
+
   });
 
-  // Registration ke baad logout
+  // Firebase session बंद करके Login पेज खोलें
   await signOut(auth);
 
-  alert("Registration successful. Please Login.");
+  if(result.alreadyRegistered){
+   alert("This account is already registered. Please Login.");
+  }else{
+   alert(
+    "Registration successful! Your User ID is: "+result.userCode+
+    ". Please Login."
+   );
+  }
 
   window.location.replace("./index.html");
 
  }catch(error){
+
   console.error("Registration error:",error);
 
   let message="Registration failed. Please try again.";
 
-  if(error.code==="auth/email-already-in-use"){
-   message="This phone number is already registered.";
+  if(error.message==="COUNTER_NOT_FOUND"){
+   message="Firebase counters/users document not found.";
+  }
+  else if(error.message==="INVALID_COUNTER"){
+   message="Firebase lastId value is invalid.";
+  }
+  else if(error.code==="auth/wrong-password" ||
+          error.code==="auth/invalid-credential"){
+   message="This phone number already has an account. Please check its password.";
   }
   else if(error.code==="auth/weak-password"){
    message="Password must be at least 6 characters.";
   }
   else if(error.code==="auth/network-request-failed"){
-   message="Internet connection problem. Please try again.";
-  }
-  else if(error.code==="auth/operation-not-allowed"){
-   message="Email/Password login is not enabled in Firebase Authentication.";
+   message="Internet connection problem.";
   }
   else if(error.code==="permission-denied" ||
           error.code==="firestore/permission-denied"){
    message="Firestore permission denied. Please check Firebase Security Rules.";
   }
-  else if(error.code==="auth/invalid-api-key"){
-   message="Firebase API key is invalid.";
+  else if(error.code==="auth/operation-not-allowed"){
+   message="Enable Email/Password in Firebase Authentication.";
+  }
+  else if(error.code==="auth/too-many-requests"){
+   message="Too many attempts. Please try again later.";
+  }
+
+  try{
+   if(auth.currentUser){
+    await signOut(auth);
+   }
+  }catch(signOutError){
+   console.error(signOutError);
   }
 
   alert(message);
+
   signup.disabled=false;
   signup.textContent="Sign Up";
- }
-});
-</script>
 
+ }
+
+});
+
+</script>
 </body>
 </html>
