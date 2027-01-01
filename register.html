@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,6 +33,7 @@ body{background:#fff8f0;}
  background:#fff8f0;
 }
 
+/* HEADER */
 .header{
  width:772px;
  height:83px;
@@ -61,6 +63,7 @@ body{background:#fff8f0;}
  text-align:center;
 }
 
+/* FORM */
 .form-area{
  width:772px;
  height:1453px;
@@ -123,6 +126,7 @@ body{background:#fff8f0;}
  opacity:1;
 }
 
+/* PHONE */
 .phone-code{
  font-size:29px;
  font-weight:600;
@@ -138,6 +142,7 @@ body{background:#fff8f0;}
  margin-right:27px;
 }
 
+/* SIGN UP */
 .signup{
  position:absolute;
  top:495px;
@@ -154,11 +159,6 @@ body{background:#fff8f0;}
  cursor:pointer;
 }
 
-.signup:disabled{
- opacity:.7;
- cursor:wait;
-}
-
 @media(max-width:772px){
  .screen{
   transform:scale(calc(100vw / 772));
@@ -172,7 +172,7 @@ body{background:#fff8f0;}
 <div class="screen">
 
 <header class="header">
-<a href="./index.html" class="back">
+<a href="index.html" class="back">
 <svg viewBox="0 0 48 40" width="42" height="40">
 <path d="M23 5 L9 20 L23 35 M10 20 H44"
 fill="none"
@@ -189,6 +189,7 @@ stroke-linejoin="round"/>
 
 <form id="registerForm">
 
+<!-- USER NAME -->
 <div class="field one">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -201,6 +202,7 @@ stroke-linejoin="round"/>
 placeholder="User Name" required>
 </div>
 
+<!-- PASSWORD -->
 <div class="field two">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -213,6 +215,7 @@ placeholder="User Name" required>
 placeholder="Password" required>
 </div>
 
+<!-- PHONE -->
 <div class="field three">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -228,6 +231,7 @@ inputmode="numeric"
 pattern="[0-9]{10}" required>
 </div>
 
+<!-- REFER CODE -->
 <div class="field four">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -240,7 +244,7 @@ pattern="[0-9]{10}" required>
 placeholder="Invite Code">
 </div>
 
-<button type="submit" class="signup" id="signup">
+<button type="submit" class="signup">
 Sign Up
 </button>
 
@@ -248,40 +252,7 @@ Sign Up
 </main>
 </div>
 
-<script type="module">
-
-import {
- initializeApp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
- getAuth,
- setPersistence,
- browserLocalPersistence,
- createUserWithEmailAndPassword,
- updateProfile
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
- getFirestore,
- doc,
- runTransaction,
- serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXS4Y",
- authDomain: "yono-pay-admin.firebaseapp.com",
- projectId: "yono-pay-admin",
- storageBucket: "yono-pay-admin.firebasestorage.app",
- messagingSenderId: "632217976064",
- appId: "1:632217976064:web:296ace68d81e3b786247e5"
-};
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-
+<script>
 function resizePage(){
  const screen=document.querySelector(".screen");
  const scale=Math.min(1,window.innerWidth/772);
@@ -291,27 +262,19 @@ function resizePage(){
 window.addEventListener("resize",resizePage);
 resizePage();
 
-const form=document.getElementById("registerForm");
-const button=document.getElementById("signup");
-
-form.addEventListener("submit",async function(e){
+/* REGISTER */
+document.getElementById("registerForm")
+.addEventListener("submit",function(e){
 
  e.preventDefault();
 
- if(button.disabled)return;
-
  const username=document.getElementById("username").value.trim();
  const password=document.getElementById("password").value;
- const phone=document.getElementById("phone").value.replace(/\D/g,"");
+ const phone=document.getElementById("phone").value.replace(/\D/g,"").trim();
  const invite=document.getElementById("invite").value.trim();
 
- if(!username){
-  alert("Please enter User Name");
-  return;
- }
-
- if(password.length<6){
-  alert("Password must be at least 6 characters");
+ if(!username || !password){
+  alert("Please enter User Name and Password");
   return;
  }
 
@@ -320,154 +283,33 @@ form.addEventListener("submit",async function(e){
   return;
  }
 
- button.disabled=true;
- button.textContent="Please Wait...";
+ const user={
+  username:username,
+  password:password,
+  phone:phone,
+  invite:invite
+ };
 
  try{
 
-  // STEP 1: Firebase session persistence.
-  await setPersistence(auth,browserLocalPersistence);
+  // Save registration data
+  localStorage.setItem("yonoPayUser",JSON.stringify(user));
 
-  // STEP 2: Create Firebase Authentication account.
-  const internalEmail=phone+"@login.yonopay.com";
+  // Clear previous login session
+  localStorage.removeItem("yonoPayLoggedIn");
+  localStorage.removeItem("yonoPayCurrentUser");
 
-  const result=await createUserWithEmailAndPassword(
-   auth,
-   internalEmail,
-   password
-  );
+  alert("Registration successful. Please Login.");
 
-  const authUser=result.user;
-
-  // STEP 3: Save username.
-  await updateProfile(authUser,{
-   displayName:username
-  });
-
-  // STEP 4: Create Firestore profile and User ID.
-  const userRef=doc(db,"users",authUser.uid);
-  const counterRef=doc(db,"counters","users");
-
-  const newUserCode=await runTransaction(
-   db,
-   async(transaction)=>{
-
-    const counterSnap=await transaction.get(counterRef);
-    const userSnap=await transaction.get(userRef);
-
-    if(!counterSnap.exists()){
-     throw new Error("COUNTER_NOT_FOUND");
-    }
-
-    if(userSnap.exists()){
-     throw new Error("USER_ALREADY_EXISTS");
-    }
-
-    const lastId=Number(counterSnap.data().lastId);
-
-    if(!Number.isSafeInteger(lastId)||lastId<100){
-     throw new Error("INVALID_COUNTER");
-    }
-
-    const nextId=lastId+1;
-
-    transaction.update(counterRef,{
-     lastId:nextId
-    });
-
-    transaction.set(userRef,{
-     username:username,
-     phone:phone,
-     userCode:nextId,
-     invite:invite,
-     createdAt:serverTimestamp()
-    });
-
-    return nextId;
-
-   }
-  );
-
-  // STEP 5: Confirm current Firebase account.
-  if(!auth.currentUser ||
-     auth.currentUser.uid!==authUser.uid){
-
-   throw new Error("SESSION_NOT_READY");
-  }
-
-  // STEP 6: Save user information.
-  const currentUser={
-   uid:authUser.uid,
-   username:username,
-   phone:phone,
-   userCode:newUserCode
-  };
-
-  localStorage.setItem(
-   "yonoPayCurrentUser",
-   JSON.stringify(currentUser)
-  );
-
-  localStorage.setItem(
-   "yonoPayLoggedIn",
-   "true"
-  );
-
-  // STEP 7: Open Home.
-  window.location.replace("./home.html");
+  // Open main login page
+  window.location.href="index.html";
 
  }catch(error){
-
-  console.error("FULL REGISTRATION ERROR:",error);
-
-  let message="Registration failed.";
-
-  if(error.code==="auth/email-already-in-use"){
-   message="This phone number is already registered.";
-  }
-  else if(error.code==="auth/weak-password"){
-   message="Password must be at least 6 characters.";
-  }
-  else if(error.code==="auth/invalid-api-key"){
-   message="Firebase API configuration error.";
-  }
-  else if(error.code==="auth/network-request-failed"){
-   message="Network error. Check your internet.";
-  }
-  else if(error.message==="COUNTER_NOT_FOUND"){
-   message="Firestore users counter document not found.";
-  }
-  else if(error.message==="INVALID_COUNTER"){
-   message="Firestore counter value is invalid.";
-  }
-  else if(error.message==="USER_ALREADY_EXISTS"){
-   message="User profile already exists.";
-  }
-  else if(error.message==="SESSION_NOT_READY"){
-   message="Firebase session could not be confirmed.";
-  }
-  else if(error.code==="permission-denied" ||
-          error.code==="firestore/permission-denied"){
-   message="Firestore permission denied. Check Firestore Rules.";
-  }
-  else if(error.code){
-   message="Firebase Error: "+error.code;
-  }
-  else if(error.message){
-   message="Error: "+error.message;
-  }
-
-  alert(message);
-
-  button.disabled=false;
-  button.textContent="Sign Up";
-
+  alert("Registration data could not be saved. Please try again.");
  }
 
 });
-
 </script>
 
 </body>
 </html>
-
