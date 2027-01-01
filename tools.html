@@ -23,7 +23,12 @@ body{
  align-items:center;
  justify-content:center;
 }
-.header h2{font-size:25px;margin-top:13px;}
+
+.header h2{
+ font-size:25px;
+ margin-top:13px;
+}
+
 .back{
  position:absolute;
  left:17px;
@@ -59,6 +64,7 @@ body{
  border:1.5px solid transparent;
  box-shadow:0 5px 13px rgba(130,90,50,.055);
 }
+
 .tool-card.selected{border-color:#ffad75;}
 
 .logo{
@@ -131,7 +137,6 @@ body{
 }
 
 /* UPI POPUP */
-
 .upi-overlay{
  display:none;
  position:fixed;
@@ -144,6 +149,7 @@ body{
  padding:20px;
  z-index:2000;
 }
+
 .upi-overlay.show{display:flex;}
 
 .upi-modal{
@@ -167,6 +173,7 @@ body{
  justify-content:center;
  box-shadow:0 5px 20px rgba(0,0,0,.07);
 }
+
 .modal-logo .logo{margin:0;width:58px;height:58px;}
 
 .modal-name{
@@ -229,7 +236,6 @@ body{
 }
 
 /* BOTTOM NAVIGATION */
-
 .bottom-nav{
  position:fixed;
  bottom:0;
@@ -408,9 +414,7 @@ import {
 
 import {
  getAuth,
- onAuthStateChanged,
- setPersistence,
- browserLocalPersistence
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
@@ -421,8 +425,9 @@ import {
  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+/* FIREBASE CONFIG */
 const firebaseConfig={
- apiKey:"AIzaSyBlrxgxElkUrF8JhjxVihSd6kUNIUNXS4Y",
+ apiKey:"AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXS4Y",
  authDomain:"yono-pay-admin.firebaseapp.com",
  projectId:"yono-pay-admin",
  storageBucket:"yono-pay-admin.firebasestorage.app",
@@ -430,14 +435,15 @@ const firebaseConfig={
  appId:"1:632217976064:web:296ace68d81e3b786247e5"
 };
 
-/* FIREBASE */
+/* FIREBASE INITIALIZATION */
+const app=getApps().length
+ ?getApp()
+ :initializeApp(firebaseConfig);
 
-const app=getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-/* TOOLS */
-
+/* TOOLS DATA */
 const tools=[
  {name:"Paytm",logo:"paytm",symbol:"Paytm",suffix:""},
  {name:"Mobikwik",logo:"mobikwik",symbol:"M",suffix:""},
@@ -453,6 +459,7 @@ let savedUPI={};
 let selected="Paytm";
 let saving=false;
 let authReady=false;
+let loadingUid=null;
 
 const list=document.getElementById("toolList");
 const overlay=document.getElementById("upiOverlay");
@@ -462,8 +469,9 @@ const notice=document.getElementById("notice");
 const saveBtn=document.getElementById("saveBtn");
 
 /* FIRESTORE PATH */
-
 function getToolRef(toolName){
+ if(!currentUser)throw new Error("LOGIN_REQUIRED");
+
  return doc(
   db,
   "users",
@@ -473,19 +481,19 @@ function getToolRef(toolName){
  );
 }
 
+/* NOTICE */
 function showNotice(message){
  notice.style.display="block";
  notice.textContent=message;
 }
 
+/* LOGO HTML */
 function logoHTML(tool){
  return `<div class="logo ${tool.logo}">${tool.symbol}</div>`;
 }
 
-/* RENDER */
-
+/* RENDER TOOLS */
 function render(){
-
  list.innerHTML="";
 
  const orderedTools=[
@@ -542,12 +550,12 @@ function render(){
   list.appendChild(card);
 
  });
-
 }
 
 /* LOAD CURRENT USER UPI */
-
 async function loadUPI(){
+
+ if(!currentUser)throw new Error("LOGIN_REQUIRED");
 
  const loaded={};
 
@@ -562,16 +570,13 @@ async function loadUPI(){
     loaded[tool.name]=data.upi;
    }
   }
-
  }
 
  savedUPI=loaded;
  render();
-
 }
 
 /* OPEN POPUP */
-
 function openUPI(tool){
 
  if(!currentUser||!authReady)return;
@@ -579,6 +584,7 @@ function openUPI(tool){
  currentTool=tool;
 
  document.getElementById("modalLogo").innerHTML=logoHTML(tool);
+
  document.getElementById("modalName").textContent=tool.name;
 
  document.getElementById("modalSuffix").textContent=
@@ -587,13 +593,12 @@ function openUPI(tool){
    :"Enter your UPI ID";
 
  input.value=savedUPI[tool.name]||"";
+
  error.style.display="none";
  overlay.classList.add("show");
-
 }
 
 /* CLOSE POPUP */
-
 function closeUPI(){
 
  if(saving)return;
@@ -601,7 +606,6 @@ function closeUPI(){
  overlay.classList.remove("show");
  currentTool=null;
  error.style.display="none";
-
 }
 
 document.getElementById("cancelBtn").onclick=closeUPI;
@@ -611,7 +615,6 @@ overlay.addEventListener("click",function(event){
 });
 
 /* SAVE UPI */
-
 async function saveUPI(){
 
  if(!currentUser||!currentTool||saving)return;
@@ -679,34 +682,35 @@ async function saveUPI(){
   saveBtn.textContent="Save UPI ID";
 
  }
-
 }
 
+/* SAVE BUTTON */
 saveBtn.onclick=saveUPI;
 
-/* FIREBASE SESSION */
-
-async function startToolsPage(){
+/* FIREBASE LOGIN SESSION */
+onAuthStateChanged(auth,async function(user){
 
  authReady=false;
- currentUser=null;
+
+ if(!user){
+
+  currentUser=null;
+  savedUPI={};
+  render();
+
+  window.location.replace("./index.html");
+  return;
+ }
+
+ // अगर वही यूज़र पहले से लोड हो चुका है तो दोबारा लोड न करें
+ if(loadingUid===user.uid)return;
+
+ loadingUid=user.uid;
+ currentUser={uid:user.uid};
  savedUPI={};
  render();
 
  try{
-
-  await setPersistence(auth,browserLocalPersistence);
-
-  await auth.authStateReady();
-
-  const user=auth.currentUser;
-
-  if(!user){
-   window.location.replace("./index.html");
-   return;
-  }
-
-  currentUser={uid:user.uid};
 
   await loadUPI();
 
@@ -717,16 +721,19 @@ async function startToolsPage(){
   console.error("Tool loading error:",err);
 
   showNotice(
-   "Unable to verify login session. Please refresh the page."
+   "Unable to load saved UPI IDs. Please check Firestore permissions."
   );
+
+  authReady=true;
+
+ }finally{
+
+  loadingUid=null;
 
  }
 
-}
-
-startToolsPage();
+});
 
 </script>
-
 </body>
 </html>
