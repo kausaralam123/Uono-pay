@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,11 @@
 <title>Add Tool - Yono Pay</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
 
 body{
  font-family:Arial,sans-serif;
@@ -38,7 +43,9 @@ body{
  text-decoration:none;
 }
 
-.content{padding:20px 30px 0;}
+.content{
+ padding:20px 30px 0;
+}
 
 .heading{
  text-align:center;
@@ -65,7 +72,9 @@ body{
  box-shadow:0 5px 13px rgba(130,90,50,.055);
 }
 
-.tool-card.selected{border-color:#ffad75;}
+.tool-card.selected{
+ border-color:#ffad75;
+}
 
 .logo{
  width:56px;
@@ -81,14 +90,42 @@ body{
  font-size:23px;
 }
 
-.logo.paytm{background:#fff;color:#0875b9;font-size:17px;}
-.logo.mobikwik{background:#0875d1;font-size:36px;}
-.logo.phonepe{background:#6739b7;font-size:32px;}
-.logo.navi{background:#61006d;font-size:32px;}
-.logo.money{background:#075d48;border-radius:50%;font-size:28px;}
-.logo.super{background:#5141ee;font-size:30px;}
+.logo.paytm{
+ background:#fff;
+ color:#0875b9;
+ font-size:17px;
+}
 
-.info{flex:1;min-width:0;}
+.logo.mobikwik{
+ background:#0875d1;
+ font-size:36px;
+}
+
+.logo.phonepe{
+ background:#6739b7;
+ font-size:32px;
+}
+
+.logo.navi{
+ background:#61006d;
+ font-size:32px;
+}
+
+.logo.money{
+ background:#075d48;
+ border-radius:50%;
+ font-size:28px;
+}
+
+.logo.super{
+ background:#5141ee;
+ font-size:30px;
+}
+
+.info{
+ flex:1;
+ min-width:0;
+}
 
 .info h3{
  font-size:19px;
@@ -138,6 +175,7 @@ body{
 }
 
 /* UPI POPUP */
+
 .upi-overlay{
  display:none;
  position:fixed;
@@ -151,7 +189,9 @@ body{
  z-index:2000;
 }
 
-.upi-overlay.show{display:flex;}
+.upi-overlay.show{
+ display:flex;
+}
 
 .upi-modal{
  width:100%;
@@ -175,7 +215,11 @@ body{
  box-shadow:0 5px 20px rgba(0,0,0,.07);
 }
 
-.modal-logo .logo{margin:0;width:58px;height:58px;}
+.modal-logo .logo{
+ margin:0;
+ width:58px;
+ height:58px;
+}
 
 .modal-name{
  font-size:26px;
@@ -225,9 +269,20 @@ body{
  cursor:pointer;
 }
 
-.cancel-btn{background:#f0f4f8;color:#657386;}
-.save-btn{background:#00b875;color:white;}
-.save-btn:disabled{opacity:.6;cursor:wait;}
+.cancel-btn{
+ background:#f0f4f8;
+ color:#657386;
+}
+
+.save-btn{
+ background:#00b875;
+ color:white;
+}
+
+.save-btn:disabled{
+ opacity:.6;
+ cursor:wait;
+}
 
 .upi-error{
  display:none;
@@ -237,6 +292,7 @@ body{
 }
 
 /* BOTTOM NAVIGATION */
+
 .bottom-nav{
  position:fixed;
  bottom:0;
@@ -274,7 +330,9 @@ body{
  stroke-linejoin:round;
 }
 
-.nav-item.active{color:#df850d;}
+.nav-item.active{
+ color:#df850d;
+}
 
 .wallet-circle{
  width:54px;
@@ -306,10 +364,17 @@ body{
 }
 
 @media(max-width:380px){
- .content{padding-left:20px;padding-right:20px;}
+ .content{
+  padding-left:20px;
+  padding-right:20px;
+ }
  .heading{font-size:25px;}
  .tool-card{padding:10px 13px;}
- .logo{width:52px;height:52px;margin-right:12px;}
+ .logo{
+  width:52px;
+  height:52px;
+  margin-right:12px;
+ }
  .info h3{font-size:17px;}
  .link{font-size:12px;}
  .upi-modal{padding:30px 20px 25px;}
@@ -334,8 +399,11 @@ body{
 
 <div class="upi-overlay" id="upiOverlay">
  <div class="upi-modal">
+
   <div class="modal-logo" id="modalLogo"></div>
+
   <h2 class="modal-name" id="modalName"></h2>
+
   <p class="modal-suffix" id="modalSuffix"></p>
 
   <input
@@ -350,9 +418,15 @@ body{
   <div class="upi-error" id="upiError"></div>
 
   <div class="upi-buttons">
-   <button class="cancel-btn" id="cancelBtn">Cancel</button>
-   <button class="save-btn" id="saveBtn">Save UPI ID</button>
+   <button class="cancel-btn" id="cancelBtn">
+    Cancel
+   </button>
+
+   <button class="save-btn" id="saveBtn">
+    Save UPI ID
+   </button>
   </div>
+
  </div>
 </div>
 
@@ -427,6 +501,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* FIREBASE CONFIG */
+
 const firebaseConfig={
  apiKey:"AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXS4Y",
  authDomain:"yono-pay-admin.firebaseapp.com",
@@ -437,6 +512,7 @@ const firebaseConfig={
 };
 
 /* FIREBASE INITIALIZATION */
+
 const app=getApps().length
  ?getApp()
  :initializeApp(firebaseConfig);
@@ -445,13 +521,51 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 
 /* TOOLS DATA */
+
 const tools=[
- {name:"Paytm",logo:"paytm",symbol:"Paytm",suffix:""},
- {name:"Mobikwik",logo:"mobikwik",symbol:"M",suffix:""},
- {name:"Phonepe",logo:"phonepe",symbol:"पे",reward:true,suffix:"@ybl"},
- {name:"Navi",logo:"navi",symbol:"n",suffix:""},
- {name:"MoneyView",logo:"money",symbol:"M",suffix:""},
- {name:"SuperMoney",logo:"super",symbol:"◆",suffix:""}
+ {
+  name:"Paytm",
+  logo:"paytm",
+  symbol:"Paytm",
+  suffix:"@paytm",
+  placeholder:"mobile@paytm"
+ },
+ {
+  name:"Mobikwik",
+  logo:"mobikwik",
+  symbol:"M",
+  suffix:"",
+  placeholder:"Enter your Mobikwik UPI ID"
+ },
+ {
+  name:"Phonepe",
+  logo:"phonepe",
+  symbol:"पे",
+  reward:true,
+  suffix:"@ybl",
+  placeholder:"Enter your PhonePe UPI ID"
+ },
+ {
+  name:"Navi",
+  logo:"navi",
+  symbol:"n",
+  suffix:"",
+  placeholder:"Enter your Navi UPI ID"
+ },
+ {
+  name:"MoneyView",
+  logo:"money",
+  symbol:"M",
+  suffix:"",
+  placeholder:"Enter your MoneyView UPI ID"
+ },
+ {
+  name:"SuperMoney",
+  logo:"super",
+  symbol:"◆",
+  suffix:"",
+  placeholder:"Enter your SuperMoney UPI ID"
+ }
 ];
 
 let currentUser=null;
@@ -469,6 +583,7 @@ const notice=document.getElementById("notice");
 const saveBtn=document.getElementById("saveBtn");
 
 /* NOTICE */
+
 function showNotice(message){
  notice.style.display="block";
  notice.textContent=message;
@@ -480,6 +595,7 @@ function hideNotice(){
 }
 
 /* FIRESTORE PATH */
+
 function getToolRef(toolName,uid){
  return doc(
   db,
@@ -491,6 +607,7 @@ function getToolRef(toolName,uid){
 }
 
 /* LOGO */
+
 function logoHTML(tool){
  const div=document.createElement("div");
  div.className="logo "+tool.logo;
@@ -499,6 +616,7 @@ function logoHTML(tool){
 }
 
 /* RENDER TOOLS */
+
 function render(){
 
  list.innerHTML="";
@@ -527,6 +645,7 @@ function render(){
 
   const name=document.createElement("h3");
   name.textContent=tool.name;
+
   info.appendChild(name);
 
   if(tool.reward){
@@ -544,6 +663,7 @@ function render(){
   }
 
   const link=document.createElement("button");
+
   link.className="link";
   link.textContent=savedUPI[tool.name]?"Edit":"+ Link";
 
@@ -553,17 +673,21 @@ function render(){
   };
 
   card.append(logo,info,link);
+
   list.appendChild(card);
 
  });
 }
 
 /* LOAD SAVED UPI */
+
 async function loadUPI(){
 
- if(!currentUser)return;
+ if(!currentUser || !authReady)return;
 
  const uid=currentUser.uid;
+
+ savedUPI={};
 
  for(const tool of tools){
 
@@ -582,7 +706,6 @@ async function loadUPI(){
 
     if(typeof data.upi==="string" && data.upi.trim()){
      savedUPI[tool.name]=data.upi.trim();
-     render();
     }
 
    }
@@ -595,30 +718,37 @@ async function loadUPI(){
 
  }
 
+ render();
 }
 
 /* OPEN UPI POPUP */
+
 function openUPI(tool){
 
- if(!currentUser || !authReady){
-  showNotice("Login session is not ready. Please login again.");
-  return;
- }
+ /*
+  Popup अब Firebase session के बिना भी खुलेगा।
+  Firebase login की जांच केवल Save के समय होगी।
+ */
 
  currentTool=tool;
 
  const modalLogo=document.getElementById("modalLogo");
+
  modalLogo.innerHTML="";
  modalLogo.appendChild(logoHTML(tool));
 
- document.getElementById("modalName").textContent=tool.name;
+ document.getElementById("modalName").textContent=
+  tool.name+" UPI";
 
  document.getElementById("modalSuffix").textContent=
   tool.suffix
    ?"Default suffix: "+tool.suffix
    :"Enter your UPI ID";
 
+ input.placeholder=tool.placeholder;
+
  input.value=savedUPI[tool.name]||"";
+
  error.style.display="none";
 
  overlay.classList.add("show");
@@ -626,12 +756,15 @@ function openUPI(tool){
 }
 
 /* CLOSE POPUP */
+
 function closeUPI(){
 
  if(saving)return;
 
  overlay.classList.remove("show");
+
  currentTool=null;
+
  error.style.display="none";
 
 }
@@ -639,58 +772,88 @@ function closeUPI(){
 document.getElementById("cancelBtn").onclick=closeUPI;
 
 overlay.addEventListener("click",function(event){
+
  if(event.target===overlay){
   closeUPI();
  }
+
 });
 
 /* SAVE UPI TO FIRESTORE */
+
 async function saveUPI(){
 
- if(!currentUser || !currentTool || saving)return;
+ if(!currentTool || saving)return;
+
+ /*
+  Firebase session must be ready for saving.
+ */
+
+ const firebaseUser=auth.currentUser;
+
+ if(!authReady || !firebaseUser){
+
+  error.textContent=
+   "Firebase login not found. Please login again.";
+
+  error.style.display="block";
+
+  return;
+
+ }
+
+ if(!currentUser || firebaseUser.uid!==currentUser.uid){
+
+  error.textContent=
+   "Login session changed. Please login again.";
+
+  error.style.display="block";
+
+  return;
+
+ }
 
  const upi=input.value.trim();
 
  const pattern=/^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9.-]{2,}$/;
 
  if(!pattern.test(upi)){
+
   error.textContent="Please enter a valid UPI ID.";
+
   error.style.display="block";
+
   return;
+
  }
 
  saving=true;
+
  saveBtn.disabled=true;
  saveBtn.textContent="Saving...";
 
  try{
 
-  const firebaseUser=auth.currentUser;
-
-  if(
-   !firebaseUser ||
-   firebaseUser.uid!==currentUser.uid
-  ){
-   throw new Error("LOGIN_CHANGED");
-  }
-
   const toolName=currentTool.name;
-  const uid=currentUser.uid;
+  const uid=firebaseUser.uid;
 
   await setDoc(
    getToolRef(toolName,uid),
    {
     toolName:toolName,
     upi:upi,
+    uid:uid,
     updatedAt:serverTimestamp()
    },
    {merge:true}
   );
 
   savedUPI[toolName]=upi;
+
   selected=toolName;
 
   overlay.classList.remove("show");
+
   currentTool=null;
 
   render();
@@ -702,11 +865,15 @@ async function saveUPI(){
   console.error("Save UPI error:",err);
 
   if(err.code==="permission-denied"){
-   error.textContent="Firebase permission denied. Check Firestore Rules.";
-  }else if(err.message==="LOGIN_CHANGED"){
-   error.textContent="Login session changed. Please login again.";
+
+   error.textContent=
+    "Firebase permission denied. Check Firestore Rules.";
+
   }else{
-   error.textContent="Unable to save UPI ID. Check internet and Firebase.";
+
+   error.textContent=
+    "Unable to save UPI ID. Check internet and Firebase.";
+
   }
 
   error.style.display="block";
@@ -714,7 +881,9 @@ async function saveUPI(){
  }finally{
 
   saving=false;
+
   saveBtn.disabled=false;
+
   saveBtn.textContent="Save UPI ID";
 
  }
@@ -724,69 +893,57 @@ async function saveUPI(){
 saveBtn.onclick=saveUPI;
 
 /* FIREBASE AUTH SESSION */
-async function startAuth(){
+
+function startAuth(){
 
  render();
 
- try{
+ onAuthStateChanged(auth,function(user){
 
-  await setPersistence(auth,browserLocalPersistence);
+  authReady=false;
 
-  onAuthStateChanged(auth,function(user){
+  if(!user){
 
-   authReady=false;
+   currentUser=null;
+   savedUPI={};
 
-   if(!user){
-
-    currentUser=null;
-    savedUPI={};
-
-    render();
-
-    showNotice(
-     "Login session not found. Please login again."
-    );
-
-    return;
-
-   }
-
-   currentUser={uid:user.uid};
-   authReady=true;
-
-   hideNotice();
    render();
 
-   loadUPI();
-
-  },function(err){
-
-   console.error("Firebase Auth error:",err);
-
-   authReady=false;
-
    showNotice(
-    "Firebase Auth error: "+(err.code||err.message)
+    "Firebase login session not found. UPI saving is unavailable until login."
    );
 
-  });
+   return;
 
- }catch(err){
+  }
 
-  console.error("Firebase setup error:",err);
+  currentUser={uid:user.uid};
+
+  authReady=true;
+
+  hideNotice();
+
+  render();
+
+  loadUPI();
+
+ },function(err){
+
+  console.error("Firebase Auth error:",err);
 
   authReady=false;
 
   showNotice(
-   "Firebase setup error: "+(err.code||err.message)
+   "Firebase Auth error: "+(err.code||err.message)
   );
 
- }
+ });
 
 }
 
 startAuth();
 
 </script>
+
 </body>
 </html>
