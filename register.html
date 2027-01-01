@@ -250,11 +250,14 @@ Sign Up
 
 <script type="module">
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+ initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
  getAuth,
+ setPersistence,
+ browserLocalPersistence,
  createUserWithEmailAndPassword,
  updateProfile,
  deleteUser
@@ -267,9 +270,8 @@ import {
  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-
 const firebaseConfig = {
- apiKey: "AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXSY4",
+ apiKey: "AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXS4Y",
  authDomain: "yono-pay-admin.firebaseapp.com",
  projectId: "yono-pay-admin",
  storageBucket: "yono-pay-admin.firebasestorage.app",
@@ -289,7 +291,6 @@ function resizePage(){
 
 window.addEventListener("resize",resizePage);
 resizePage();
-
 
 document.getElementById("registerForm")
 .addEventListener("submit",async function(e){
@@ -325,8 +326,10 @@ document.getElementById("registerForm")
 
  try{
 
-  // Internal login email generated from phone.
-  // User only enters phone and password.
+  // IMPORTANT: Set Firebase persistence BEFORE registration.
+  await setPersistence(auth,browserLocalPersistence);
+
+  // Internal email generated from phone number.
   const internalEmail=phone+"@login.yonopay.com";
 
   const result=await createUserWithEmailAndPassword(
@@ -337,6 +340,7 @@ document.getElementById("registerForm")
 
   authUser=result.user;
 
+  // Save username in Firebase Authentication.
   await updateProfile(authUser,{
    displayName:username
   });
@@ -344,44 +348,57 @@ document.getElementById("registerForm")
   const userRef=doc(db,"users",authUser.uid);
   const counterRef=doc(db,"counters","users");
 
-  // Atomic ID allocation.
-  // Two simultaneous registrations cannot receive the same ID.
-  const newUserCode=await runTransaction(db,async(transaction)=>{
+  // Allocate unique User ID.
+  const newUserCode=await runTransaction(
+   db,
+   async(transaction)=>{
 
-   const counterSnap=await transaction.get(counterRef);
-   const userSnap=await transaction.get(userRef);
+    const counterSnap=await transaction.get(counterRef);
+    const userSnap=await transaction.get(userRef);
 
-   if(!counterSnap.exists()){
-    throw new Error("COUNTER_NOT_FOUND");
+    if(!counterSnap.exists()){
+     throw new Error("COUNTER_NOT_FOUND");
+    }
+
+    if(userSnap.exists()){
+     throw new Error("USER_ALREADY_EXISTS");
+    }
+
+    const lastId=Number(counterSnap.data().lastId);
+
+    if(!Number.isSafeInteger(lastId) || lastId<100){
+     throw new Error("INVALID_COUNTER");
+    }
+
+    const nextId=lastId+1;
+
+    transaction.update(counterRef,{
+     lastId:nextId
+    });
+
+    transaction.set(userRef,{
+     username:username,
+     phone:phone,
+     userCode:nextId,
+     invite:invite,
+     createdAt:serverTimestamp()
+    });
+
+    return nextId;
+
    }
+  );
 
-   if(userSnap.exists()){
-    throw new Error("USER_ALREADY_EXISTS");
-   }
+  // Confirm the Firebase session belongs to this user.
+  await auth.authStateReady();
 
-   const lastId=Number(counterSnap.data().lastId);
+  if(!auth.currentUser ||
+     auth.currentUser.uid!==authUser.uid){
 
-   if(!Number.isSafeInteger(lastId) || lastId<100){
-    throw new Error("INVALID_COUNTER");
-   }
+   throw new Error("SESSION_NOT_READY");
+  }
 
-   const nextId=lastId+1;
-
-   transaction.update(counterRef,{
-    lastId:nextId
-   });
-
-   transaction.set(userRef,{
-    username:username,
-    phone:phone,
-    userCode:nextId,
-    invite:invite,
-    createdAt:serverTimestamp()
-   });
-
-   return nextId;
-  });
-
+  // Save user details for the Home page.
   const currentUser={
    uid:authUser.uid,
    username:username,
@@ -394,42 +411,61 @@ document.getElementById("registerForm")
    JSON.stringify(currentUser)
   );
 
-  localStorage.setItem("yonoPayLoggedIn","true");
+  localStorage.setItem(
+   "yonoPayLoggedIn",
+   "true"
+  );
 
   // Direct Home after successful registration.
-  window.location.href="./home.html";
+  window.location.replace("./home.html");
 
  }catch(error){
 
-  // Remove newly created Auth account if ID allocation failed.
+  console.error("Registration error:",error);
+
+  // Only clean up newly created account on failure.
   if(authUser){
+
    try{
     await deleteUser(authUser);
    }catch(cleanupError){
     console.error("Account cleanup error:",cleanupError);
    }
-  }
 
-  console.error(error);
+  }
 
   let message="Registration failed. Please try again.";
 
   if(error.code==="auth/email-already-in-use"){
    message="This phone number is already registered.";
-  }else if(error.code==="auth/weak-password"){
+  }
+  else if(error.code==="auth/weak-password"){
    message="Password must be at least 6 characters.";
-  }else if(error.message==="COUNTER_NOT_FOUND"){
+  }
+  else if(error.message==="COUNTER_NOT_FOUND"){
    message="ID counter not found. Please check Firestore.";
-  }else if(error.message==="INVALID_COUNTER"){
+  }
+  else if(error.message==="INVALID_COUNTER"){
    message="ID counter value is invalid.";
-  }else if(error.code==="permission-denied"){
+  }
+  else if(error.message==="USER_ALREADY_EXISTS"){
+   message="User profile already exists.";
+  }
+  else if(error.message==="SESSION_NOT_READY"){
+   message="Firebase session could not be confirmed. Please try again.";
+  }
+  else if(error.code==="permission-denied"){
    message="Firebase permission denied. Please check Firestore Rules.";
+  }
+  else if(error.code==="auth/network-request-failed"){
+   message="Network error. Please check your internet.";
   }
 
   alert(message);
 
   button.disabled=false;
   button.textContent="Sign Up";
+
  }
 
 });
