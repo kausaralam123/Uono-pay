@@ -28,6 +28,7 @@ html,body{
  overflow:hidden;
  background:#fff;
 }
+
 /* LOGO */
 .logo{
  position:absolute;
@@ -215,7 +216,6 @@ html,body{
 <body>
 <main class="page">
 
-<!-- YONO PAY LOGO -->
 <div class="logo">
 <svg viewBox="0 0 400 310" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -246,7 +246,6 @@ fill="url(#ring)"/>
 </div>
 </div>
 
-<!-- PHONE -->
 <label class="field phone">
 <svg viewBox="0 0 48 48">
 <circle cx="24" cy="24" r="20"/>
@@ -258,7 +257,6 @@ placeholder="Phone" inputmode="numeric"
 maxlength="10" required>
 </label>
 
-<!-- PASSWORD -->
 <label class="field password">
 <svg viewBox="0 0 48 48">
 <rect x="7" y="21" width="34" height="24" rx="3"/>
@@ -268,9 +266,8 @@ maxlength="10" required>
 placeholder="Password" required>
 </label>
 
-<!-- OPTIONS -->
 <div class="options">
-<a href="register.html">Register</a>
+<a href="./register.html">Register</a>
 
 <label class="remember">
 <input type="checkbox" id="remember">
@@ -278,7 +275,6 @@ placeholder="Password" required>
 </label>
 </div>
 
-<!-- PRIVACY -->
 <label class="agree">
 <input type="checkbox" checked required>
 <span>Agree
@@ -286,88 +282,103 @@ placeholder="Password" required>
 </span>
 </label>
 
-<!-- SIGN IN -->
 <button class="signin" id="signin" type="button">
 Sign In
 </button>
 
 <div class="notice" id="notice"></div>
 
-<!-- FORGET PASSWORD -->
 <a href="#" class="forgot" id="forgot">
 Forget Password
 </a>
 
-<!-- VERSION -->
 <div class="version">v1.5.6</div>
 
 </main>
 
 <script>
+
 const phoneInput = document.getElementById("phone");
 const passwordInput = document.getElementById("password");
 const notice = document.getElementById("notice");
+
+/* REMEMBER ME */
+try{
+ if(localStorage.getItem("yonoPayRemember")==="true"){
+  phoneInput.value=localStorage.getItem("yonoPayRememberPhone") || "";
+  document.getElementById("remember").checked=true;
+ }
+}catch(error){}
 
 /* LOGIN */
 document.getElementById("signin")
 .addEventListener("click",function(){
 
- const phone = phoneInput.value.trim();
+ const phone = phoneInput.value.replace(/\D/g,"").trim();
  const password = passwordInput.value;
  const privacy = document.querySelector(".agree input").checked;
 
- let saved;
-
- try{
-  saved = JSON.parse(
-   localStorage.getItem("yonoPayUser") || "null"
-  );
- }catch(error){
-  saved = null;
- }
-
- notice.textContent = "";
+ notice.textContent="";
 
  if(!phone || !password){
-  notice.textContent = "Enter Phone and Password";
+  notice.textContent="Enter Phone and Password";
   return;
  }
 
  if(!/^[0-9]{10}$/.test(phone)){
-  notice.textContent = "Enter valid 10 digit Phone Number";
+  notice.textContent="Enter valid 10 digit Phone Number";
   return;
  }
 
  if(!privacy){
-  notice.textContent =
-  "Please agree to User Privacy Agreement";
+  notice.textContent="Please agree to User Privacy Agreement";
   return;
  }
 
- if(
-  saved &&
-  saved.phone === phone &&
-  saved.password === password
- ){
+ let saved=null;
 
-  localStorage.setItem("yonoPayLoggedIn","true");
+ try{
+  saved=JSON.parse(localStorage.getItem("yonoPayUser") || "null");
+ }catch(error){
+  saved=null;
+ }
 
-  localStorage.setItem(
-   "yonoPayCurrentUser",
-   JSON.stringify({
-    username:saved.username,
-    phone:saved.phone,
-    userCode:saved.userCode || ""
-   })
-  );
+ if(!saved){
+  notice.textContent="Account not found. Please Register.";
+  return;
+ }
 
-  location.href = "home.html";
+ const savedPhone=String(saved.phone || "").trim();
+ const savedPassword=String(saved.password ?? "");
+
+ if(savedPhone===phone && savedPassword===password){
+
+  const currentUser={
+   username:saved.username || "",
+   phone:savedPhone,
+   userCode:saved.userCode || saved.invite || ""
+  };
+
+  try{
+   localStorage.setItem("yonoPayCurrentUser",JSON.stringify(currentUser));
+   localStorage.setItem("yonoPayLoggedIn","true");
+
+   if(document.getElementById("remember").checked){
+    localStorage.setItem("yonoPayRemember","true");
+    localStorage.setItem("yonoPayRememberPhone",phone);
+   }else{
+    localStorage.removeItem("yonoPayRemember");
+    localStorage.removeItem("yonoPayRememberPhone");
+   }
+
+   window.location.href="./home.html";
+
+  }catch(error){
+   notice.textContent="Login could not be saved. Please try again.";
+  }
 
  }else{
-
-  notice.textContent =
-  "Phone number or password is incorrect";
-
+  notice.textContent="Phone number or password is incorrect";
  }
 
 });
@@ -383,6 +394,7 @@ document.getElementById("privacyLink").onclick=function(e){
  e.preventDefault();
  alert("User Privacy Agreement");
 };
+
 </script>
 
 </body>
