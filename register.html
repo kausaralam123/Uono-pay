@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -155,6 +154,11 @@ body{background:#fff8f0;}
  cursor:pointer;
 }
 
+.signup:disabled{
+ opacity:.7;
+ cursor:wait;
+}
+
 @media(max-width:772px){
  .screen{
   transform:scale(calc(100vw / 772));
@@ -236,7 +240,7 @@ pattern="[0-9]{10}" required>
 placeholder="Invite Code">
 </div>
 
-<button type="submit" class="signup">
+<button type="submit" class="signup" id="signup">
 Sign Up
 </button>
 
@@ -244,7 +248,38 @@ Sign Up
 </main>
 </div>
 
-<script>
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ updateProfile,
+ deleteUser
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ runTransaction,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXSY4",
+ authDomain: "yono-pay-admin.firebaseapp.com",
+ projectId: "yono-pay-admin",
+ storageBucket: "yono-pay-admin.firebasestorage.app",
+ messagingSenderId: "632217976064",
+ appId: "1:632217976064:web:296ace68d81e3b786247e5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
 function resizePage(){
  const screen=document.querySelector(".screen");
@@ -255,19 +290,26 @@ function resizePage(){
 window.addEventListener("resize",resizePage);
 resizePage();
 
-/* REGISTER */
+
 document.getElementById("registerForm")
-.addEventListener("submit",function(e){
+.addEventListener("submit",async function(e){
 
  e.preventDefault();
+
+ const button=document.getElementById("signup");
 
  const username=document.getElementById("username").value.trim();
  const password=document.getElementById("password").value;
  const phone=document.getElementById("phone").value.replace(/\D/g,"");
  const invite=document.getElementById("invite").value.trim();
 
- if(!username || !password){
-  alert("Please enter User Name and Password");
+ if(!username){
+  alert("Please enter User Name");
+  return;
+ }
+
+ if(password.length<6){
+  alert("Password must be at least 6 characters");
   return;
  }
 
@@ -276,44 +318,118 @@ document.getElementById("registerForm")
   return;
  }
 
- const user={
-  username:username,
-  password:String(password),
-  phone:String(phone),
-  invite:invite,
-  userCode:invite
- };
+ button.disabled=true;
+ button.textContent="Please Wait...";
+
+ let authUser=null;
 
  try{
 
+  // Internal login email generated from phone.
+  // User only enters phone and password.
+  const internalEmail=phone+"@login.yonopay.com";
+
+  const result=await createUserWithEmailAndPassword(
+   auth,
+   internalEmail,
+   password
+  );
+
+  authUser=result.user;
+
+  await updateProfile(authUser,{
+   displayName:username
+  });
+
+  const userRef=doc(db,"users",authUser.uid);
+  const counterRef=doc(db,"counters","users");
+
+  // Atomic ID allocation.
+  // Two simultaneous registrations cannot receive the same ID.
+  const newUserCode=await runTransaction(db,async(transaction)=>{
+
+   const counterSnap=await transaction.get(counterRef);
+   const userSnap=await transaction.get(userRef);
+
+   if(!counterSnap.exists()){
+    throw new Error("COUNTER_NOT_FOUND");
+   }
+
+   if(userSnap.exists()){
+    throw new Error("USER_ALREADY_EXISTS");
+   }
+
+   const lastId=Number(counterSnap.data().lastId);
+
+   if(!Number.isSafeInteger(lastId) || lastId<100){
+    throw new Error("INVALID_COUNTER");
+   }
+
+   const nextId=lastId+1;
+
+   transaction.update(counterRef,{
+    lastId:nextId
+   });
+
+   transaction.set(userRef,{
+    username:username,
+    phone:phone,
+    userCode:nextId,
+    invite:invite,
+    createdAt:serverTimestamp()
+   });
+
+   return nextId;
+  });
+
+  const currentUser={
+   uid:authUser.uid,
+   username:username,
+   phone:phone,
+   userCode:newUserCode
+  };
+
   localStorage.setItem(
-   "yonoPayUser",
-   JSON.stringify(user)
+   "yonoPayCurrentUser",
+   JSON.stringify(currentUser)
   );
 
-  const verify=JSON.parse(
-   localStorage.getItem("yonoPayUser")
-  );
+  localStorage.setItem("yonoPayLoggedIn","true");
 
-  if(
-   !verify ||
-   String(verify.phone)!==phone ||
-   String(verify.password)!==password
-  ){
-   throw new Error("Save verification failed");
-  }
-
-  localStorage.removeItem("yonoPayLoggedIn");
-  localStorage.removeItem("yonoPayCurrentUser");
-
-  alert("Registration successful. Please Login.");
-
-  window.location.href="./index.html";
+  // Direct Home after successful registration.
+  window.location.href="./home.html";
 
  }catch(error){
 
-  alert("Registration data could not be saved. Please try again.");
+  // Remove newly created Auth account if ID allocation failed.
+  if(authUser){
+   try{
+    await deleteUser(authUser);
+   }catch(cleanupError){
+    console.error("Account cleanup error:",cleanupError);
+   }
+  }
 
+  console.error(error);
+
+  let message="Registration failed. Please try again.";
+
+  if(error.code==="auth/email-already-in-use"){
+   message="This phone number is already registered.";
+  }else if(error.code==="auth/weak-password"){
+   message="Password must be at least 6 characters.";
+  }else if(error.message==="COUNTER_NOT_FOUND"){
+   message="ID counter not found. Please check Firestore.";
+  }else if(error.message==="INVALID_COUNTER"){
+   message="ID counter value is invalid.";
+  }else if(error.code==="permission-denied"){
+   message="Firebase permission denied. Please check Firestore Rules.";
+  }
+
+  alert(message);
+
+  button.disabled=false;
+  button.textContent="Sign Up";
  }
 
 });
