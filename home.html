@@ -314,8 +314,7 @@ body{
 
 </div>
 
-<button class="notify"
-onclick="location.href='./notification.html'">
+<button class="notify" onclick="location.href='./notification.html'">
 <svg viewBox="0 0 24 24">
 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
 <path d="M10 21h4"/>
@@ -329,30 +328,25 @@ onclick="location.href='./notification.html'">
 <section class="balance">
 <div class="balance-label">Available Balance</div>
 <div class="balance-amount">₹100</div>
-<button class="detail"
-onclick="location.href='./payment-history.html'">
+<button class="detail" onclick="location.href='./payment-history.html'">
 Detail
 </button>
 </section>
 
 <section class="actions">
-
 <div class="action">
 <span>↑ Deposit</span>
 <strong>₹0</strong>
 </div>
-
 <div class="action">
 <span>↓ Withdrawal</span>
 <strong>₹0</strong>
 </div>
-
 </section>
 
 <section class="quick">
 
-<button class="quick-item"
-onclick="location.href='./payment.html'">
+<button class="quick-item" onclick="location.href='./payment.html'">
 <div class="quick-icon">
 <svg viewBox="0 0 48 48">
 <path d="M5 8h38v8H5z M9 16v26h30V16 M16 23h16 M16 29h16 M24 23v15"/>
@@ -361,8 +355,7 @@ onclick="location.href='./payment.html'">
 <span>USDT</span>
 </button>
 
-<button class="quick-item"
-onclick="location.href='./payment.html'">
+<button class="quick-item" onclick="location.href='./payment.html'">
 <div class="quick-icon">
 <svg viewBox="0 0 48 48">
 <circle cx="9" cy="12" r="3"/>
@@ -374,8 +367,7 @@ onclick="location.href='./payment.html'">
 <span>Task</span>
 </button>
 
-<button class="quick-item"
-onclick="location.href='./team.html'">
+<button class="quick-item" onclick="location.href='./team.html'">
 <div class="quick-icon">
 <svg viewBox="0 0 48 48">
 <circle cx="24" cy="13" r="8"/>
@@ -385,8 +377,7 @@ onclick="location.href='./team.html'">
 <span>Team</span>
 </button>
 
-<button class="quick-item"
-onclick="location.href='./payment-history.html'">
+<button class="quick-item" onclick="location.href='./payment-history.html'">
 <div class="quick-icon">
 <svg viewBox="0 0 48 48">
 <rect x="9" y="9" width="30" height="34" rx="3"/>
@@ -399,12 +390,9 @@ onclick="location.href='./payment-history.html'">
 </section>
 
 <section class="transactions">
-
 <div class="transaction-title">
 <span>Transactions</span>
-<a href="./payment-history.html"
-class="see-all"
-style="text-decoration:none;cursor:pointer;">
+<a href="./payment-history.html" class="see-all" style="text-decoration:none;cursor:pointer;">
 See All
 </a>
 </div>
@@ -412,7 +400,6 @@ See All
 <div style="text-align:center;margin-top:55px;color:#927969">
 No top-up orders yet
 </div>
-
 </section>
 
 </div>
@@ -473,10 +460,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,
- onAuthStateChanged,
- setPersistence,
- browserLocalPersistence
+ getAuth
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
@@ -494,25 +478,18 @@ const firebaseConfig={
  appId:"1:632217976064:web:296ace68d81e3b786247e5"
 };
 
-/* FIREBASE INITIALIZATION */
-
-const app=getApps().length
- ? getApp()
- : initializeApp(firebaseConfig);
-
+const app=getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
 const usernameElement=document.getElementById("username");
 const userCodeElement=document.getElementById("userCode");
 
-let cachedUser=null;
-let authChecked=false;
+/* DISPLAY CACHED USER */
 
-/* LOAD CACHED DISPLAY DETAILS */
+let cachedUser=null;
 
 try{
-
  cachedUser=JSON.parse(
   localStorage.getItem("yonoPayCurrentUser")||"null"
  );
@@ -529,36 +506,27 @@ try{
  console.error("Cache error:",error);
 }
 
-/* CHECK FIREBASE SESSION */
+/* LOAD FIREBASE SESSION */
 
 async function startHome(){
 
  try{
 
-  // Keep same persistence as Login page
-  await setPersistence(auth,browserLocalPersistence);
-
-  // Wait until Firebase restores saved session
+  // Wait for Firebase to restore the saved login session.
   await auth.authStateReady();
 
   const firebaseUser=auth.currentUser;
 
   if(!firebaseUser){
 
-   authChecked=true;
-
-   usernameElement.textContent="User";
    userCodeElement.textContent="Login session not found";
 
-   // Do not repeatedly redirect and create a login loop.
-   // User can use Login page directly if session has expired.
-   const loginNotice=document.createElement("div");
-   loginNotice.style.cssText=
+   const message=document.createElement("div");
+   message.style.cssText=
     "margin-top:15px;padding:12px;background:#fff0dc;color:#a94d00;border-radius:10px;text-align:center;font-size:13px;";
-   loginNotice.textContent="Your login session is not active. Please login again.";
+   message.textContent="Your login session is not active. Please login again.";
 
-   document.querySelector(".app").prepend(loginNotice);
-
+   document.querySelector(".app").prepend(message);
    return;
   }
 
@@ -566,25 +534,24 @@ async function startHome(){
   const userSnap=await getDoc(userRef);
 
   if(!userSnap.exists()){
-   throw new Error("User profile not found in Firestore.");
+   throw new Error("USER_PROFILE_NOT_FOUND");
   }
 
   const user=userSnap.data();
 
   const currentUser={
    uid:firebaseUser.uid,
-   username:user.username||"User",
+   username:user.username||firebaseUser.displayName||"User",
    phone:String(user.phone||""),
    userCode:user.userCode
   };
 
   usernameElement.textContent=currentUser.username;
 
-  if(Number.isInteger(currentUser.userCode)){
-   userCodeElement.textContent="ID: "+currentUser.userCode;
-  }else{
-   userCodeElement.textContent="ID unavailable";
-  }
+  userCodeElement.textContent=
+   Number.isInteger(currentUser.userCode)
+   ?"ID: "+currentUser.userCode
+   :"ID unavailable";
 
   localStorage.setItem(
    "yonoPayCurrentUser",
@@ -593,24 +560,18 @@ async function startHome(){
 
   localStorage.setItem("yonoPayLoggedIn","true");
 
-  authChecked=true;
-
  }catch(error){
 
   console.error("Home profile error:",error);
 
   userCodeElement.textContent="Unable to load ID";
 
-  if(cachedUser && cachedUser.username){
-   usernameElement.textContent=cachedUser.username;
-  }
-
-  const errorBox=document.createElement("div");
-  errorBox.style.cssText=
+  const message=document.createElement("div");
+  message.style.cssText=
    "margin-top:15px;padding:12px;background:#fff0dc;color:#a94d00;border-radius:10px;text-align:center;font-size:13px;";
-  errorBox.textContent="Unable to verify your account. Check internet and Firebase settings.";
+  message.textContent="Unable to verify account. Please check internet and Firebase settings.";
 
-  document.querySelector(".app").prepend(errorBox);
+  document.querySelector(".app").prepend(message);
 
  }
 
