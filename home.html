@@ -1,575 +1,525 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yono Pay</title>
-
-<style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
-body{
- font-family:Arial,Helvetica,sans-serif;
- background:#fff8f0;
- color:#503421;
-}
-.app{
- width:100%;
- min-height:100vh;
- padding:20px 3.5vw 100px;
-}
-.header{
- display:flex;
- align-items:center;
- justify-content:space-between;
-}
-.profile{
- display:flex;
- align-items:center;
- gap:12px;
-}
-.avatar{
- width:58px;
- height:58px;
- border-radius:50%;
- background:#e5efff;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-shrink:0;
-}
-.avatar svg{
- width:42px;
- height:42px;
- fill:#60a5e8;
-}
-.username{
- font-size:22px;
-}
-.user-id{
- color:#927969;
- margin-top:8px;
- font-size:15px;
-}
-.notify{
- width:48px;
- height:48px;
- border:0;
- border-radius:50%;
- background:white;
- display:flex;
- align-items:center;
- justify-content:center;
-}
-.notify svg{
- width:25px;
- height:25px;
- stroke:#333;
- fill:none;
- stroke-width:2;
- stroke-linecap:round;
- stroke-linejoin:round;
-}
-.space{
- height:0;
-}
-
-/* BALANCE BOX */
-.balance{
- background:linear-gradient(115deg,#ff7900,#ff9900);
- border-radius:22px;
- color:white;
- padding:20px 24px;
- height:165px;
- position:relative;
- overflow:hidden;
-}
-.balance:before,
-.balance:after{
- content:"";
- position:absolute;
- border-radius:50%;
- background:#ffcf42;
- width:100px;
- height:100px;
- right:-30px;
- top:-25px;
-}
-.balance:after{
- background:#ffb34e;
- top:25px;
- right:-45px;
-}
-.balance-label,
-.balance-amount,
-.detail{
- position:relative;
- z-index:2;
-}
-.balance-label{
- font-size:16px;
-}
-.balance-amount{
- font-size:42px;
- margin-top:10px;
-}
-.detail{
- float:right;
- margin-top:5px;
- background:white;
- color:#d66b00;
- border:0;
- border-radius:30px;
- padding:12px 42px;
- font-size:15px;
-}
-
-/* DEPOSIT WITHDRAWAL */
-.actions{
- margin-top:14px;
- background:linear-gradient(115deg,#ff7900,#ff9900);
- border-radius:18px;
- color:white;
- display:grid;
- grid-template-columns:1fr 1fr;
- padding:18px 8px;
- text-align:center;
-}
-.action{
- font-size:16px;
- padding:4px;
-}
-.action:first-child{
- border-right:1px solid #ffbd55;
-}
-.action strong{
- display:block;
- margin-top:12px;
- font-size:18px;
-}
-
-/* QUICK ICONS */
-.quick{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:8px;
- margin-top:24px;
-}
-.quick-item{
- text-align:center;
- border:0;
- background:transparent;
- color:#503421;
-}
-.quick-icon{
- height:76px;
- border-radius:15px;
- background:white;
- display:flex;
- align-items:center;
- justify-content:center;
- margin-bottom:12px;
-}
-.quick-icon svg{
- width:42px;
- height:42px;
- stroke:#333;
- fill:none;
- stroke-width:1.6;
-}
-.quick-item span{
- font-size:15px;
-}
-
-/* TRANSACTIONS */
-.transactions{
- background:white;
- border-radius:18px;
- margin-top:28px;
- min-height:180px;
- padding:20px;
-}
-.transaction-title{
- display:flex;
- justify-content:space-between;
- font-size:17px;
-}
-.see-all{
- color:#d66b00;
-}
-
-/* BOTTOM NAVIGATION */
-.bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- width:100%;
- height:82px;
- background:#fff;
- display:flex;
- align-items:center;
- justify-content:space-around;
- z-index:999;
-}
-.nav-item{
- flex:1;
- height:100%;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- gap:4px;
- text-decoration:none;
- color:#999;
- font-size:12px;
- font-weight:400;
- border:0;
- background:transparent;
- padding:0;
-}
-.nav-item > svg{
- width:24px;
- height:24px;
- fill:none;
- stroke:currentColor;
- stroke-width:1.6;
- stroke-linecap:round;
- stroke-linejoin:round;
-}
-.nav-item.active{
- color:#df850d;
-}
-
-/* CENTER TOOLS ICON */
-.wallet-circle{
- width:54px;
- height:54px;
- border-radius:50%;
- background:#ff7500;
- display:flex;
- align-items:center;
- justify-content:center;
- margin-top:-8px;
- flex-shrink:0;
-}
-.wallet-circle svg{
- width:23px;
- height:23px;
- fill:none;
- stroke:#713b13;
- stroke-width:1.8;
- stroke-linecap:round;
- stroke-linejoin:round;
-}
-@media(max-width:400px){
- .nav-item{
-  font-size:12px;
- }
- .nav-item > svg{
-  width:22px;
-  height:22px;
- }
- .wallet-circle{
-  width:52px;
-  height:52px;
- }
- .wallet-circle svg{
-  width:22px;
-  height:22px;
- }
-}
-</style>
-</head>
-
-<body>
-
-<div class="app">
-
-<header class="header">
-<div class="profile">
-
-<div class="avatar">
-<svg viewBox="0 0 48 48">
-<circle cx="24" cy="16" r="11"/>
-<path d="M5 43c0-11 8-17 19-17s19 6 19 17z"/>
-</svg>
-</div>
-
-<div>
-<div class="username" id="username">User</div>
-<div class="user-id" id="userCode">Loading ID...</div>
-</div>
-
-</div>
-
-<button class="notify"
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Yono Pay</title>  <style>  
+*{  
+ margin:0;  
+ padding:0;  
+ box-sizing:border-box;  
+}  
+body{  
+ font-family:Arial,Helvetica,sans-serif;  
+ background:#fff8f0;  
+ color:#503421;  
+}  
+.app{  
+ width:100%;  
+ min-height:100vh;  
+ padding:20px 3.5vw 100px;  
+}  
+.header{  
+ display:flex;  
+ align-items:center;  
+ justify-content:space-between;  
+}  
+.profile{  
+ display:flex;  
+ align-items:center;  
+ gap:12px;  
+}  
+.avatar{  
+ width:58px;  
+ height:58px;  
+ border-radius:50%;  
+ background:#e5efff;  
+ display:flex;  
+ align-items:center;  
+ justify-content:center;  
+ flex-shrink:0;  
+}  
+.avatar svg{  
+ width:42px;  
+ height:42px;  
+ fill:#60a5e8;  
+}  
+.username{  
+ font-size:22px;  
+}  
+.user-id{  
+ color:#927969;  
+ margin-top:8px;  
+ font-size:15px;  
+}  
+.notify{  
+ width:48px;  
+ height:48px;  
+ border:0;  
+ border-radius:50%;  
+ background:white;  
+ display:flex;  
+ align-items:center;  
+ justify-content:center;  
+}  
+.notify svg{  
+ width:25px;  
+ height:25px;  
+ stroke:#333;  
+ fill:none;  
+ stroke-width:2;  
+ stroke-linecap:round;  
+ stroke-linejoin:round;  
+}  
+.space{  
+ height:0;  
+}  
+  
+/* BALANCE BOX */  
+.balance{  
+ background:linear-gradient(115deg,#ff7900,#ff9900);  
+ border-radius:22px;  
+ color:white;  
+ padding:20px 24px;  
+ height:165px;  
+ position:relative;  
+ overflow:hidden;  
+}  
+.balance:before,  
+.balance:after{  
+ content:"";  
+ position:absolute;  
+ border-radius:50%;  
+ background:#ffcf42;  
+ width:100px;  
+ height:100px;  
+ right:-30px;  
+ top:-25px;  
+}  
+.balance:after{  
+ background:#ffb34e;  
+ top:25px;  
+ right:-45px;  
+}  
+.balance-label,  
+.balance-amount,  
+.detail{  
+ position:relative;  
+ z-index:2;  
+}  
+.balance-label{  
+ font-size:16px;  
+}  
+.balance-amount{  
+ font-size:42px;  
+ margin-top:10px;  
+}  
+.detail{  
+ float:right;  
+ margin-top:5px;  
+ background:white;  
+ color:#d66b00;  
+ border:0;  
+ border-radius:30px;  
+ padding:12px 42px;  
+ font-size:15px;  
+}  
+  
+/* DEPOSIT WITHDRAWAL */  
+.actions{  
+ margin-top:14px;  
+ background:linear-gradient(115deg,#ff7900,#ff9900);  
+ border-radius:18px;  
+ color:white;  
+ display:grid;  
+ grid-template-columns:1fr 1fr;  
+ padding:18px 8px;  
+ text-align:center;  
+}  
+.action{  
+ font-size:16px;  
+ padding:4px;  
+}  
+.action:first-child{  
+ border-right:1px solid #ffbd55;  
+}  
+.action strong{  
+ display:block;  
+ margin-top:12px;  
+ font-size:18px;  
+}  
+  
+/* QUICK ICONS */  
+.quick{  
+ display:grid;  
+ grid-template-columns:repeat(4,1fr);  
+ gap:8px;  
+ margin-top:24px;  
+}  
+.quick-item{  
+ text-align:center;  
+ border:0;  
+ background:transparent;  
+ color:#503421;  
+}  
+.quick-icon{  
+ height:76px;  
+ border-radius:15px;  
+ background:white;  
+ display:flex;  
+ align-items:center;  
+ justify-content:center;  
+ margin-bottom:12px;  
+}  
+.quick-icon svg{  
+ width:42px;  
+ height:42px;  
+ stroke:#333;  
+ fill:none;  
+ stroke-width:1.6;  
+}  
+.quick-item span{  
+ font-size:15px;  
+}  
+  
+/* TRANSACTIONS */  
+.transactions{  
+ background:white;  
+ border-radius:18px;  
+ margin-top:28px;  
+ min-height:180px;  
+ padding:20px;  
+}  
+.transaction-title{  
+ display:flex;  
+ justify-content:space-between;  
+ font-size:17px;  
+}  
+.see-all{  
+ color:#d66b00;  
+}  
+  
+/* BOTTOM NAVIGATION */  
+.bottom-nav{  
+ position:fixed;  
+ bottom:0;  
+ left:0;  
+ width:100%;  
+ height:82px;  
+ background:#fff;  
+ display:flex;  
+ align-items:center;  
+ justify-content:space-around;  
+ z-index:999;  
+}  
+.nav-item{  
+ flex:1;  
+ height:100%;  
+ display:flex;  
+ align-items:center;  
+ justify-content:center;  
+ flex-direction:column;  
+ gap:4px;  
+ text-decoration:none;  
+ color:#999;  
+ font-size:12px;  
+ font-weight:400;  
+ border:0;  
+ background:transparent;  
+ padding:0;  
+}  
+.nav-item > svg{  
+ width:24px;  
+ height:24px;  
+ fill:none;  
+ stroke:currentColor;  
+ stroke-width:1.6;  
+ stroke-linecap:round;  
+ stroke-linejoin:round;  
+}  
+.nav-item.active{  
+ color:#df850d;  
+}  
+  
+/* CENTER TOOLS ICON */  
+.wallet-circle{  
+ width:54px;  
+ height:54px;  
+ border-radius:50%;  
+ background:#ff7500;  
+ display:flex;  
+ align-items:center;  
+ justify-content:center;  
+ margin-top:-8px;  
+ flex-shrink:0;  
+}  
+.wallet-circle svg{  
+ width:23px;  
+ height:23px;  
+ fill:none;  
+ stroke:#713b13;  
+ stroke-width:1.8;  
+ stroke-linecap:round;  
+ stroke-linejoin:round;  
+}  
+@media(max-width:400px){  
+ .nav-item{  
+  font-size:12px;  
+ }  
+ .nav-item > svg{  
+  width:22px;  
+  height:22px;  
+ }  
+ .wallet-circle{  
+  width:52px;  
+  height:52px;  
+ }  
+ .wallet-circle svg{  
+  width:22px;  
+  height:22px;  
+ }  
+}  
+</style>  </head>  <body>  <div class="app">  <header class="header">  
+<div class="profile">  <div class="avatar">  
+<svg viewBox="0 0 48 48">  
+<circle cx="24" cy="16" r="11"/>  
+<path d="M5 43c0-11 8-17 19-17s19 6 19 17z"/>  
+</svg>  
+</div>  <div>  
+<div class="username" id="username">User</div>  
+<div class="user-id" id="userCode">Loading ID...</div>  
+</div>  </div>  <button class="notify"  
 onclick="location.href='notification.html'">
 <svg viewBox="0 0 24 24">
 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
 <path d="M10 21h4"/>
 </svg>
 </button>
-</header>
 
-<div class="space"></div>
-
-<section class="balance">
-<div class="balance-label">Available Balance</div>
-<div class="balance-amount">₹100</div>
-<button class="detail"
-onclick="location.href='payment-history.html'">
-Detail
-</button>
-</section>
-
-<section class="actions">
-<div class="action">
-<span>↑ Deposit</span>
-<strong>₹0</strong>
-</div>
-<div class="action">
-<span>↓ Withdrawal</span>
-<strong>₹0</strong>
-</div>
-</section>
-
-<section class="quick">
-
-<button class="quick-item"
+</header>  <div class="space"></div>  <section class="balance">  
+<div class="balance-label">Available Balance</div>  
+<div class="balance-amount">₹100</div>  
+<button class="detail"  
+onclick="location.href='payment-history.html'">  
+Detail  
+</button>  
+</section>  <section class="actions">  
+<div class="action">  
+<span>↑ Deposit</span>  
+<strong>₹0</strong>  
+</div>  
+<div class="action">  
+<span>↓ Withdrawal</span>  
+<strong>₹0</strong>  
+</div>  
+</section>  <section class="quick">  <button class="quick-item"  
 onclick="location.href='payment.html'">
-<div class="quick-icon">
-<svg viewBox="0 0 48 48">
-<path d="M5 8h38v8H5z M9 16v26h30V16 M16 23h16 M16 29h16 M24 23v15"/>
-</svg>
-</div>
-<span>USDT</span>
-</button>
 
-<button class="quick-item"
+<div class="quick-icon">  
+<svg viewBox="0 0 48 48">  
+<path d="M5 8h38v8H5z M9 16v26h30V16 M16 23h16 M16 29h16 M24 23v15"/>  
+</svg>  
+</div>  
+<span>USDT</span>  
+</button>  <button class="quick-item"  
 onclick="location.href='payment.html'">
-<div class="quick-icon">
-<svg viewBox="0 0 48 48">
-<circle cx="9" cy="12" r="3"/>
-<circle cx="9" cy="24" r="3"/>
-<circle cx="9" cy="36" r="3"/>
-<path d="M18 12h24 M18 24h24 M18 36h24"/>
-</svg>
-</div>
-<span>Task</span>
-</button>
 
-<button class="quick-item"
+<div class="quick-icon">  
+<svg viewBox="0 0 48 48">  
+<circle cx="9" cy="12" r="3"/>  
+<circle cx="9" cy="24" r="3"/>  
+<circle cx="9" cy="36" r="3"/>  
+<path d="M18 12h24 M18 24h24 M18 36h24"/>  
+</svg>  
+</div>  
+<span>Task</span>  
+</button>  <button class="quick-item"  
 onclick="location.href='team.html'">
-<div class="quick-icon">
-<svg viewBox="0 0 48 48">
-<circle cx="24" cy="13" r="8"/>
-<path d="M7 40c0-9 7-14 17-14s17 5 17 14 M24 31v13 M18 37h12"/>
-</svg>
-</div>
-<span>Team</span>
-</button>
 
-<button class="quick-item"
+<div class="quick-icon">  
+<svg viewBox="0 0 48 48">  
+<circle cx="24" cy="13" r="8"/>  
+<path d="M7 40c0-9 7-14 17-14s17 5 17 14 M24 31v13 M18 37h12"/>  
+</svg>  
+</div>  
+<span>Team</span>  
+</button>  <button class="quick-item"  
 onclick="location.href='payment-history.html'">
-<div class="quick-icon">
-<svg viewBox="0 0 48 48">
-<rect x="9" y="9" width="30" height="34" rx="3"/>
-<path d="M18 9V5h12v4 M27 15l-7 13h8l-7 9"/>
-</svg>
-</div>
-<span>Order</span>
-</button>
 
-</section>
+<div class="quick-icon">  
+<svg viewBox="0 0 48 48">  
+<rect x="9" y="9" width="30" height="34" rx="3"/>  
+<path d="M18 9V5h12v4 M27 15l-7 13h8l-7 9"/>  
+</svg>  
+</div>  
+<span>Order</span>  
+</button>  </section>  <section class="transactions">  
+<div class="transaction-title">  
+<span>Transactions</span>  
+<a href="payment-history.html"  
+class="see-all"  
+style="text-decoration:none;cursor:pointer;">  
+See All  
+</a>  
+</div>  <div style="text-align:center;margin-top:55px;color:#927969">  
+No top-up orders yet  
+</div>  
+</section>  </div>  <nav class="bottom-nav">  <a href="home.html" class="nav-item active">  
+<svg viewBox="0 0 40 40">  
+<path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>  
+</svg>  
+<span>Home</span>  
+</a>  <a href="payment.html" class="nav-item">  
+<svg viewBox="0 0 40 40">  
+<rect x="5" y="9" width="30" height="22" rx="3"/>  
+<path d="M6 16 H34 M10 25 H17"/>  
+</svg>  
+<span>Payment</span>  
+</a>  <a href="https://kausaralam123.github.io/Uono-pay/tools.html"  
+class="nav-item">
 
-<section class="transactions">
-<div class="transaction-title">
-<span>Transactions</span>
-<a href="payment-history.html"
-class="see-all"
-style="text-decoration:none;cursor:pointer;">
-See All
-</a>
-</div>
-
-<div style="text-align:center;margin-top:55px;color:#927969">
-No top-up orders yet
-</div>
-</section>
-
-</div>
-
-<nav class="bottom-nav">
-
-<a href="./home.html" class="nav-item active">
-<svg viewBox="0 0 40 40">
-<path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>
-</svg>
-<span>Home</span>
-</a>
-
-<a href="./payment.html" class="nav-item">
-<svg viewBox="0 0 40 40">
-<rect x="5" y="9" width="30" height="22" rx="3"/>
-<path d="M6 16 H34 M10 25 H17"/>
-</svg>
-<span>Payment</span>
-</a>
-
-<!-- CORRECT TOOLS FILE LINK -->
-<a href="./tools.html" class="nav-item">
-<div class="wallet-circle">
-<svg viewBox="0 0 40 40">
-<rect x="5" y="9" width="30" height="22" rx="3"/>
-<path d="M5 15 H35"/>
-<path d="M24 24 H29"/>
-</svg>
-</div>
-</a>
-
-<a href="./statistics.html" class="nav-item">
-<svg viewBox="0 0 40 40">
-<circle cx="14" cy="12" r="7"/>
-<circle cx="27" cy="12" r="6"/>
-<path d="M2 34 C2 25 8 20 14 20 C21 20 27 25 27 34"/>
-<path d="M23 21 C31 19 38 25 38 34"/>
-</svg>
-<span>Statistics</span>
-</a>
-
-<a href="./my.html" class="nav-item">
-<svg viewBox="0 0 40 40">
-<circle cx="20" cy="13" r="8"/>
-<path d="M5 34 C5 26 11 22 20 22 C29 22 35 26 35 34"/>
-</svg>
-<span>My</span>
-</a>
-
-</nav>
-
-<script type="module">
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
- getAuth,
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
- getFirestore,
- doc,
- getDoc
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyBlrxgxElkUrF8JhjxVihSd6kUNIUNXS4Y",
- authDomain: "yono-pay-admin.firebaseapp.com",
- projectId: "yono-pay-admin",
- storageBucket: "yono-pay-admin.firebasestorage.app",
- messagingSenderId: "632217976064",
- appId: "1:632217976064:web:296ace68d81e3b786247e5"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const usernameElement = document.getElementById("username");
-const userCodeElement = document.getElementById("userCode");
-
-let cachedUser = null;
-
-try {
-
- cachedUser = JSON.parse(
-  localStorage.getItem("yonoPayCurrentUser") || "null"
- );
-
- if (
-  cachedUser &&
-  cachedUser.username &&
-  Number.isInteger(cachedUser.userCode) &&
-  cachedUser.userCode >= 101
- ) {
-
-  usernameElement.textContent = cachedUser.username;
-  userCodeElement.textContent = "ID: " + cachedUser.userCode;
-
- }
-
-} catch(error) {
-
- console.error("Cache error:",error);
-
-}
-
-onAuthStateChanged(auth,async(firebaseUser)=>{
-
- if(!firebaseUser){
-
-  localStorage.removeItem("yonoPayCurrentUser");
-  localStorage.removeItem("yonoPayLoggedIn");
-
-  window.location.replace("./index.html");
-  return;
-
- }
-
- try {
-
-  const userRef = doc(db,"users",firebaseUser.uid);
-  const userSnap = await getDoc(userRef);
-
-  if(!userSnap.exists()){
-   throw new Error("User profile not found");
-  }
-
-  const user = userSnap.data();
-
-  if(
-   !Number.isInteger(user.userCode) ||
-   user.userCode < 101
-  ){
-   throw new Error("Invalid user ID");
-  }
-
-  const currentUser = {
-   uid: firebaseUser.uid,
-   username: user.username || "User",
-   phone: String(user.phone || ""),
-   userCode: user.userCode
-  };
-
-  usernameElement.textContent = currentUser.username;
-  userCodeElement.textContent = "ID: " + currentUser.userCode;
-
-  localStorage.setItem(
-   "yonoPayCurrentUser",
-   JSON.stringify(currentUser)
-  );
-
-  localStorage.setItem("yonoPayLoggedIn","true");
-
- } catch(error) {
-
-  console.error("Home profile error:",error);
-
-  userCodeElement.textContent = "ID unavailable";
-
-  if(!cachedUser){
-   usernameElement.textContent = "User";
-  }
-
- }
-
-});
-
-</script>
-
-</body>
-</html>
+<div class="wallet-circle">  
+<svg viewBox="0 0 40 40">  
+<rect x="5" y="9" width="30" height="22" rx="3"/>  
+<path d="M5 15 H35"/>  
+<path d="M24 24 H29"/>  
+</svg>  
+</div>  
+</a>  <a href="statistics.html" class="nav-item">  
+<svg viewBox="0 0 40 40">  
+<circle cx="14" cy="12" r="7"/>  
+<circle cx="27" cy="12" r="6"/>  
+<path d="M2 34 C2 25 8 20 14 20 C21 20 27 25 27 34"/>  
+<path d="M23 21 C31 19 38 25 38 34"/>  
+</svg>  
+<span>Statistics</span>  
+</a>  <a href="my.html" class="nav-item">  
+<svg viewBox="0 0 40 40">  
+<circle cx="20" cy="13" r="8"/>  
+<path d="M5 34 C5 26 11 22 20 22 C29 22 35 26 35 34"/>  
+</svg>  
+<span>My</span>  
+</a>  </nav>  <script type="module">  
+  
+import { initializeApp }  
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";  
+  
+import {  
+ getAuth,  
+ onAuthStateChanged  
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";  
+  
+import {  
+ getFirestore,  
+ doc,  
+ getDoc  
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";  
+  
+const firebaseConfig = {  
+ apiKey: "AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXSY4",  
+ authDomain: "yono-pay-admin.firebaseapp.com",  
+ projectId: "yono-pay-admin",  
+ storageBucket: "yono-pay-admin.firebasestorage.app",  
+ messagingSenderId: "632217976064",  
+ appId: "1:632217976064:web:296ace68d81e3b786247e5"  
+};  
+  
+const app = initializeApp(firebaseConfig);  
+const auth = getAuth(app);  
+const db = getFirestore(app);  
+  
+const usernameElement = document.getElementById("username");  
+const userCodeElement = document.getElementById("userCode");  
+  
+/* SHOW SAVED USER DETAILS IMMEDIATELY */  
+  
+let cachedUser = null;  
+  
+try {  
+  
+ cachedUser = JSON.parse(  
+  localStorage.getItem("yonoPayCurrentUser") || "null"  
+ );  
+  
+ if (  
+  cachedUser &&  
+  cachedUser.username &&  
+  Number.isInteger(cachedUser.userCode) &&  
+  cachedUser.userCode >= 101  
+ ) {  
+  
+  usernameElement.textContent = cachedUser.username;  
+  userCodeElement.textContent = "ID: " + cachedUser.userCode;  
+  
+ }  
+  
+} catch(error) {  
+  
+ console.error("Cache error:",error);  
+  
+}  
+  
+/* VERIFY AND REFRESH FROM FIREBASE */  
+  
+onAuthStateChanged(auth,async(firebaseUser)=>{  
+  
+ if(!firebaseUser){  
+  
+  localStorage.removeItem("yonoPayCurrentUser");  
+  localStorage.removeItem("yonoPayLoggedIn");  
+  
+  window.location.replace("./index.html");  
+  return;  
+  
+ }  
+  
+ try {  
+  
+  const userRef = doc(db,"users",firebaseUser.uid);  
+  const userSnap = await getDoc(userRef);  
+  
+  if(!userSnap.exists()){  
+   throw new Error("User profile not found");  
+  }  
+  
+  const user = userSnap.data();  
+  
+  if(  
+   !Number.isInteger(user.userCode) ||  
+   user.userCode < 101  
+  ){  
+   throw new Error("Invalid user ID");  
+  }  
+  
+  const currentUser = {  
+   uid: firebaseUser.uid,  
+   username: user.username || "User",  
+   phone: String(user.phone || ""),  
+   userCode: user.userCode  
+  };  
+  
+  usernameElement.textContent = currentUser.username;  
+  userCodeElement.textContent = "ID: " + currentUser.userCode;  
+  
+  localStorage.setItem(  
+   "yonoPayCurrentUser",  
+   JSON.stringify(currentUser)  
+  );  
+  
+  localStorage.setItem("yonoPayLoggedIn","true");  
+  
+ } catch(error) {  
+  
+  console.error("Home profile error:",error);  
+  
+  userCodeElement.textContent = "ID unavailable";  
+  
+  if(!cachedUser){  
+   usernameElement.textContent = "User";  
+  }  
+  
+ }  
+  
+});  
+  
+</script>  </body>  
+</html>  
