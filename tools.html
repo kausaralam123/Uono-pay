@@ -6,11 +6,8 @@
 <title>Add Tool - Yono Pay</title>
 
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box;}
+
 body{
  font-family:Arial,sans-serif;
  background:#fff8ef;
@@ -18,6 +15,7 @@ body{
  min-height:100vh;
  padding-bottom:100px;
 }
+
 .header{
  height:105px;
  position:relative;
@@ -25,10 +23,7 @@ body{
  align-items:center;
  justify-content:center;
 }
-.header h2{
- font-size:25px;
- margin-top:13px;
-}
+.header h2{font-size:25px;margin-top:13px;}
 .back{
  position:absolute;
  left:17px;
@@ -37,9 +32,9 @@ body{
  font-size:37px;
  text-decoration:none;
 }
-.content{
- padding:20px 30px 0;
-}
+
+.content{padding:20px 30px 0;}
+
 .heading{
  text-align:center;
  color:#e95e00;
@@ -48,12 +43,12 @@ body{
  margin:4px 0 22px;
 }
 
-/* TOOL LIST */
 .tool-list{
  display:flex;
  flex-direction:column;
  gap:17px;
 }
+
 .tool-card{
  min-height:86px;
  border-radius:17px;
@@ -64,9 +59,8 @@ body{
  border:1.5px solid transparent;
  box-shadow:0 5px 13px rgba(130,90,50,.055);
 }
-.tool-card.selected{
- border-color:#ffad75;
-}
+.tool-card.selected{border-color:#ffad75;}
+
 .logo{
  width:56px;
  height:56px;
@@ -80,48 +74,27 @@ body{
  font-weight:bold;
  font-size:23px;
 }
-.logo.paytm{
- background:#fff;
- color:#0875b9;
- font-size:17px;
-}
-.logo.mobikwik{
- background:#0875d1;
- font-size:36px;
-}
-.logo.phonepe{
- background:#6739b7;
- font-size:32px;
-}
-.logo.navi{
- background:#61006d;
- font-size:32px;
-}
-.logo.money{
- background:#075d48;
- border-radius:50%;
- font-size:28px;
-}
-.logo.super{
- background:#5141ee;
- font-size:30px;
-}
-.info{
- flex:1;
- min-width:0;
-}
+.logo.paytm{background:#fff;color:#0875b9;font-size:17px;}
+.logo.mobikwik{background:#0875d1;font-size:36px;}
+.logo.phonepe{background:#6739b7;font-size:32px;}
+.logo.navi{background:#61006d;font-size:32px;}
+.logo.money{background:#075d48;border-radius:50%;font-size:28px;}
+.logo.super{background:#5141ee;font-size:30px;}
+
+.info{flex:1;min-width:0;}
 .info h3{
  font-size:19px;
  font-weight:400;
  margin-bottom:8px;
 }
+
 .saved-upi{
- font-size:12px !important;
- color:#079b69 !important;
+ font-size:12px!important;
+ color:#079b69!important;
  margin-top:7px;
- white-space:normal !important;
  overflow-wrap:anywhere;
 }
+
 .reward{
  display:table;
  font-size:11px;
@@ -131,6 +104,7 @@ body{
  border-radius:5px;
  margin:-2px 0 7px;
 }
+
 .link{
  border:0;
  background:transparent;
@@ -142,6 +116,7 @@ body{
  padding:8px 0 8px 5px;
  cursor:pointer;
 }
+
 .notice{
  display:none;
  margin:13px 0;
@@ -166,9 +141,8 @@ body{
  padding:20px;
  z-index:2000;
 }
-.upi-overlay.show{
- display:flex;
-}
+.upi-overlay.show{display:flex;}
+
 .upi-modal{
  width:100%;
  max-width:390px;
@@ -178,6 +152,7 @@ body{
  text-align:center;
  box-shadow:0 12px 40px rgba(0,0,0,.12);
 }
+
 .modal-logo{
  width:76px;
  height:76px;
@@ -189,11 +164,8 @@ body{
  justify-content:center;
  box-shadow:0 5px 20px rgba(0,0,0,.07);
 }
-.modal-logo .logo{
- margin:0;
- width:58px;
- height:58px;
-}
+.modal-logo .logo{margin:0;width:58px;height:58px;}
+
 .modal-name{
  font-size:26px;
  font-weight:600;
@@ -205,6 +177,7 @@ body{
  color:#111;
  margin-bottom:32px;
 }
+
 .upi-input{
  width:100%;
  height:59px;
@@ -222,13 +195,13 @@ body{
  border-color:#ff9b56;
  background:white;
 }
+
 .upi-buttons{
  display:flex;
  gap:17px;
  margin-top:35px;
 }
-.cancel-btn,
-.save-btn{
+.cancel-btn,.save-btn{
  flex:1;
  height:58px;
  border:0;
@@ -237,14 +210,10 @@ body{
  font-weight:600;
  cursor:pointer;
 }
-.cancel-btn{
- background:#f0f4f8;
- color:#657386;
-}
-.save-btn{
- background:#00b875;
- color:white;
-}
+.cancel-btn{background:#f0f4f8;color:#657386;}
+.save-btn{background:#00b875;color:white;}
+.save-btn:disabled{opacity:.6;cursor:wait;}
+
 .upi-error{
  display:none;
  color:#d94c35;
@@ -265,6 +234,7 @@ body{
  justify-content:space-around;
  z-index:999;
 }
+
 .nav-item{
  flex:1;
  height:100%;
@@ -278,7 +248,7 @@ body{
  font-size:12px;
  font-weight:400;
 }
-.nav-item > svg{
+.nav-item>svg{
  width:24px;
  height:24px;
  fill:none;
@@ -287,9 +257,8 @@ body{
  stroke-linecap:round;
  stroke-linejoin:round;
 }
-.nav-item.active{
- color:#df850d;
-}
+.nav-item.active{color:#df850d;}
+
 .wallet-circle{
  width:54px;
  height:54px;
@@ -312,53 +281,22 @@ body{
 }
 
 @media(max-width:400px){
- .nav-item{
-  font-size:12px;
- }
- .nav-item > svg{
-  width:22px;
-  height:22px;
- }
- .wallet-circle{
-  width:52px;
-  height:52px;
- }
- .wallet-circle svg{
-  width:22px;
-  height:22px;
- }
+ .nav-item{font-size:12px;}
+ .nav-item>svg{width:22px;height:22px;}
+ .wallet-circle{width:52px;height:52px;}
+ .wallet-circle svg{width:22px;height:22px;}
 }
+
 @media(max-width:380px){
- .content{
-  padding-left:20px;
-  padding-right:20px;
- }
- .heading{
-  font-size:25px;
- }
- .tool-card{
-  padding:10px 13px;
- }
- .logo{
-  width:52px;
-  height:52px;
-  margin-right:12px;
- }
- .info h3{
-  font-size:17px;
- }
- .link{
-  font-size:12px;
- }
- .upi-modal{
-  padding:30px 20px 25px;
- }
- .modal-name{
-  font-size:24px;
- }
- .modal-suffix{
-  font-size:17px;
- }
+ .content{padding-left:20px;padding-right:20px;}
+ .heading{font-size:25px;}
+ .tool-card{padding:10px 13px;}
+ .logo{width:52px;height:52px;margin-right:12px;}
+ .info h3{font-size:17px;}
+ .link{font-size:12px;}
+ .upi-modal{padding:30px 20px 25px;}
+ .modal-name{font-size:24px;}
+ .modal-suffix{font-size:17px;}
 }
 </style>
 </head>
@@ -366,35 +304,24 @@ body{
 <body>
 
 <header class="header">
- <a href="home.html" class="back">←</a>
+ <a href="./home.html" class="back">←</a>
  <h2>Add Tool</h2>
 </header>
 
 <main class="content">
-
  <h1 class="heading">Choose your payment</h1>
-
- <!-- PAYMENT TOOL LIST -->
  <div class="tool-list" id="toolList"></div>
-
  <div class="notice" id="notice"></div>
-
 </main>
 
-<!-- UPI ID POPUP -->
+<!-- UPI POPUP -->
 <div class="upi-overlay" id="upiOverlay">
-
  <div class="upi-modal">
 
   <div class="modal-logo" id="modalLogo"></div>
 
-  <h2 class="modal-name" id="modalName">
-   PhonePe
-  </h2>
-
-  <p class="modal-suffix" id="modalSuffix">
-   Default suffix: @ybl
-  </p>
+  <h2 class="modal-name" id="modalName"></h2>
+  <p class="modal-suffix" id="modalSuffix"></p>
 
   <input
    type="text"
@@ -405,20 +332,11 @@ body{
    spellcheck="false"
   >
 
-  <div class="upi-error" id="upiError">
-   Please enter a valid UPI ID.
-  </div>
+  <div class="upi-error" id="upiError"></div>
 
   <div class="upi-buttons">
-
-   <button class="cancel-btn" onclick="closeUPI()">
-    Cancel
-   </button>
-
-   <button class="save-btn" onclick="saveUPI()">
-    Save UPI ID
-   </button>
-
+   <button class="cancel-btn" id="cancelBtn">Cancel</button>
+   <button class="save-btn" id="saveBtn">Save UPI ID</button>
   </div>
 
  </div>
@@ -427,14 +345,14 @@ body{
 <!-- FIVE BOTTOM ICONS -->
 <nav class="bottom-nav">
 
-<a href="home.html" class="nav-item">
+<a href="./home.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <path d="M5 18 L20 6 L35 18 V34 H24 V23 H16 V34 H5 Z"/>
 </svg>
 <span>Home</span>
 </a>
 
-<a href="payment.html" class="nav-item">
+<a href="./payment.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
 <path d="M6 16 H34 M10 25 H17"/>
@@ -442,7 +360,7 @@ body{
 <span>Payment</span>
 </a>
 
-<a href="wallet.html" class="nav-item active">
+<a href="./wallet.html" class="nav-item active">
 <div class="wallet-circle">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
@@ -462,7 +380,7 @@ body{
 <span>Statistics</span>
 </a>
 
-<a href="my.html" class="nav-item">
+<a href="./my.html" class="nav-item">
 <svg viewBox="0 0 40 40">
 <circle cx="20" cy="13" r="8"/>
 <path d="M5 34 C5 26 11 22 20 22 C29 22 35 26 35 34"/>
@@ -472,86 +390,100 @@ body{
 
 </nav>
 
-<script>
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* FIREBASE CONFIG */
+
+const firebaseConfig={
+ apiKey:"AIzaSyBlrxgxElkUrF8JhjxVihSd6kUNIUNXS4Y",
+ authDomain:"yono-pay-admin.firebaseapp.com",
+ projectId:"yono-pay-admin",
+ storageBucket:"yono-pay-admin.firebasestorage.app",
+ messagingSenderId:"632217976064",
+ appId:"1:632217976064:web:296ace68d81e3b786247e5"
+};
+
+/* FIREBASE INITIALIZATION */
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
 /* PAYMENT TOOLS */
 
 const tools=[
-{
- name:"Paytm",
- logo:"paytm",
- symbol:"Paytm",
- suffix:""
-},
-{
- name:"Mobikwik",
- logo:"mobikwik",
- symbol:"M",
- suffix:""
-},
-{
- name:"Phonepe",
- logo:"phonepe",
- symbol:"पे",
- reward:true,
- suffix:"@ybl"
-},
-{
- name:"Navi",
- logo:"navi",
- symbol:"n",
- suffix:""
-},
-{
- name:"MoneyView",
- logo:"money",
- symbol:"M",
- suffix:""
-},
-{
- name:"SuperMoney",
- logo:"super",
- symbol:"◆",
- suffix:""
-}
+ {name:"Paytm",logo:"paytm",symbol:"Paytm",suffix:""},
+ {name:"Mobikwik",logo:"mobikwik",symbol:"M",suffix:""},
+ {name:"Phonepe",logo:"phonepe",symbol:"पे",reward:true,suffix:"@ybl"},
+ {name:"Navi",logo:"navi",symbol:"n",suffix:""},
+ {name:"MoneyView",logo:"money",symbol:"M",suffix:""},
+ {name:"SuperMoney",logo:"super",symbol:"◆",suffix:""}
 ];
 
-let selected="Paytm";
+let currentUser=null;
 let currentTool=null;
-
-/* LOAD SAVED UPI IDS */
-
 let savedUPI={};
+let selected="Paytm";
+let saving=false;
+let authReady=false;
 
-try{
- savedUPI=JSON.parse(
-  localStorage.getItem("yonoPaySavedUPI") || "{}"
- ) || {};
-}catch(error){
- savedUPI={};
+const list=document.getElementById("toolList");
+const overlay=document.getElementById("upiOverlay");
+const input=document.getElementById("upiInput");
+const error=document.getElementById("upiError");
+const notice=document.getElementById("notice");
+const saveBtn=document.getElementById("saveBtn");
+
+/* USER-SPECIFIC FIRESTORE PATH */
+
+function getToolRef(toolName){
+ return doc(
+  db,
+  "users",
+  currentUser.uid,
+  "paymentTools",
+  toolName.toLowerCase()
+ );
 }
 
-/* LOGO HTML */
+/* NOTICE */
+
+function showNotice(message){
+ notice.style.display="block";
+ notice.textContent=message;
+}
+
+/* LOGO */
 
 function logoHTML(tool){
- return `
-  <div class="logo ${tool.logo}">
-   ${tool.symbol}
-  </div>
- `;
+ return `<div class="logo ${tool.logo}">${tool.symbol}</div>`;
 }
 
 /* RENDER TOOL LIST */
 
 function render(){
 
- const list=document.getElementById("toolList");
-
  list.innerHTML="";
 
  const orderedTools=[
-  ...tools.filter(tool=>savedUPI[tool.name]),
-  ...tools.filter(tool=>!savedUPI[tool.name])
+  ...tools.filter(t=>savedUPI[t.name]),
+  ...tools.filter(t=>!savedUPI[t.name])
  ];
 
  orderedTools.forEach(tool=>{
@@ -575,35 +507,25 @@ function render(){
 
   const name=document.createElement("h3");
   name.textContent=tool.name;
-
   info.appendChild(name);
 
   if(tool.reward){
-
    const reward=document.createElement("span");
    reward.className="reward";
    reward.textContent="Payout Reward";
-
    info.appendChild(reward);
   }
 
-  /* SHOW SAVED UPI ID */
-
   if(savedUPI[tool.name]){
-
    const upi=document.createElement("p");
-
    upi.className="saved-upi";
-
    upi.textContent="UPI: "+savedUPI[tool.name];
-
    info.appendChild(upi);
   }
 
   const link=document.createElement("button");
-
   link.className="link";
-  link.textContent="+ Link";
+  link.textContent=savedUPI[tool.name]?"Edit":"+ Link";
 
   link.onclick=(event)=>{
    event.stopPropagation();
@@ -611,16 +533,42 @@ function render(){
   };
 
   card.append(logo,info,link);
-
   list.appendChild(card);
 
  });
 
 }
 
+/* LOAD CURRENT USER UPI */
+
+async function loadUPI(){
+
+ const loaded={};
+
+ for(const tool of tools){
+
+  const snap=await getDoc(getToolRef(tool.name));
+
+  if(snap.exists()){
+   const data=snap.data();
+
+   if(typeof data.upi==="string" && data.upi){
+    loaded[tool.name]=data.upi;
+   }
+  }
+
+ }
+
+ savedUPI=loaded;
+ render();
+
+}
+
 /* OPEN UPI POPUP */
 
 function openUPI(tool){
+
+ if(!currentUser||!authReady)return;
 
  currentTool=tool;
 
@@ -632,16 +580,13 @@ function openUPI(tool){
 
  document.getElementById("modalSuffix").textContent=
   tool.suffix
-   ? "Default suffix: "+tool.suffix
-   : "Enter your UPI ID";
+   ?"Default suffix: "+tool.suffix
+   :"Enter your UPI ID";
 
- document.getElementById("upiInput").value=
-  savedUPI[tool.name] || "";
+ input.value=savedUPI[tool.name]||"";
+ error.style.display="none";
 
- document.getElementById("upiError").style.display=
-  "none";
-
- document.getElementById("upiOverlay").classList.add("show");
+ overlay.classList.add("show");
 
 }
 
@@ -649,79 +594,132 @@ function openUPI(tool){
 
 function closeUPI(){
 
- document.getElementById("upiOverlay").classList.remove("show");
+ if(saving)return;
 
+ overlay.classList.remove("show");
  currentTool=null;
+ error.style.display="none";
 
 }
+
+document.getElementById("cancelBtn").onclick=closeUPI;
+
+overlay.addEventListener("click",function(event){
+ if(event.target===overlay)closeUPI();
+});
 
 /* SAVE UPI ID */
 
-function saveUPI(){
+async function saveUPI(){
 
- if(!currentTool) return;
+ if(!currentUser||!currentTool||saving)return;
 
- const toolName=currentTool.name;
- const input=document.getElementById("upiInput");
  const upi=input.value.trim();
- const error=document.getElementById("upiError");
 
- const upiPattern=/^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9.-]{2,}$/;
+ const pattern=/^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9.-]{2,}$/;
 
- if(!upiPattern.test(upi)){
-
-  error.style.display="block";
+ if(!pattern.test(upi)){
   error.textContent="Please enter a valid UPI ID.";
-
+  error.style.display="block";
   return;
  }
 
- savedUPI[toolName]=upi;
+ saving=true;
+ saveBtn.disabled=true;
+ saveBtn.textContent="Saving...";
 
  try{
 
-  localStorage.setItem(
-   "yonoPaySavedUPI",
-   JSON.stringify(savedUPI)
+  if(!auth.currentUser||
+     auth.currentUser.uid!==currentUser.uid){
+   throw new Error("LOGIN_CHANGED");
+  }
+
+  await setDoc(
+   getToolRef(currentTool.name),
+   {
+    toolName:currentTool.name,
+    upi:upi,
+    updatedAt:serverTimestamp()
+   }
   );
 
- }catch(storageError){
+  savedUPI[currentTool.name]=upi;
+  selected=currentTool.name;
+
+  overlay.classList.remove("show");
+  currentTool=null;
+
+  render();
+  showNotice("UPI ID saved successfully.");
+
+ }catch(err){
+
+  console.error("Save UPI error:",err);
+
+  error.textContent=
+   err.message==="LOGIN_CHANGED"
+   ?"Login session changed. Please login again."
+   :"Unable to save UPI ID. Check Firestore Rules.";
 
   error.style.display="block";
-  error.textContent="Unable to save on this browser.";
 
-  return;
+ }finally{
+
+  saving=false;
+  saveBtn.disabled=false;
+  saveBtn.textContent="Save UPI ID";
+
  }
-
- selected=toolName;
-
- closeUPI();
-
- render();
-
- const notice=document.getElementById("notice");
-
- notice.style.display="block";
- notice.textContent="UPI ID saved successfully.";
 
 }
 
-/* CLOSE WHEN CLICKING OUTSIDE */
+saveBtn.onclick=saveUPI;
 
-document.getElementById("upiOverlay").addEventListener(
- "click",
- function(event){
+/* FIREBASE LOGIN CHECK */
 
-  if(event.target===this){
-   closeUPI();
+onAuthStateChanged(auth,async(user)=>{
+
+ authReady=false;
+ savedUPI={};
+ render();
+
+ if(!user){
+  window.location.replace("./login.html");
+  return;
+ }
+
+ try{
+
+  const stored=JSON.parse(
+   localStorage.getItem("yonoPayCurrentUser")||"null"
+  );
+
+  if(!stored||stored.uid!==user.uid){
+   window.location.replace("./login.html");
+   return;
   }
 
+  currentUser={
+   uid:user.uid,
+   phone:stored.phone,
+   userCode:stored.userCode
+  };
+
+  await loadUPI();
+
+  authReady=true;
+
+ }catch(err){
+
+  console.error("Tool loading error:",err);
+  showNotice(
+   "Unable to load your UPI IDs. Please check internet and Firestore Rules."
+  );
+
  }
-);
 
-/* INITIAL RENDER */
-
-render();
+});
 
 </script>
 
