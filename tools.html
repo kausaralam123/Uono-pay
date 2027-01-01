@@ -74,6 +74,7 @@ body{
  font-weight:bold;
  font-size:23px;
 }
+
 .logo.paytm{background:#fff;color:#0875b9;font-size:17px;}
 .logo.mobikwik{background:#0875d1;font-size:36px;}
 .logo.phonepe{background:#6739b7;font-size:32px;}
@@ -82,6 +83,7 @@ body{
 .logo.super{background:#5141ee;font-size:30px;}
 
 .info{flex:1;min-width:0;}
+
 .info h3{
  font-size:19px;
  font-weight:400;
@@ -129,6 +131,7 @@ body{
 }
 
 /* UPI POPUP */
+
 .upi-overlay{
  display:none;
  position:fixed;
@@ -172,6 +175,7 @@ body{
  color:#171717;
  margin-bottom:6px;
 }
+
 .modal-suffix{
  font-size:19px;
  color:#111;
@@ -191,6 +195,7 @@ body{
  outline:none;
  padding:0 12px;
 }
+
 .upi-input:focus{
  border-color:#ff9b56;
  background:white;
@@ -201,6 +206,7 @@ body{
  gap:17px;
  margin-top:35px;
 }
+
 .cancel-btn,.save-btn{
  flex:1;
  height:58px;
@@ -210,6 +216,7 @@ body{
  font-weight:600;
  cursor:pointer;
 }
+
 .cancel-btn{background:#f0f4f8;color:#657386;}
 .save-btn{background:#00b875;color:white;}
 .save-btn:disabled{opacity:.6;cursor:wait;}
@@ -222,6 +229,7 @@ body{
 }
 
 /* BOTTOM NAVIGATION */
+
 .bottom-nav{
  position:fixed;
  bottom:0;
@@ -248,6 +256,7 @@ body{
  font-size:12px;
  font-weight:400;
 }
+
 .nav-item>svg{
  width:24px;
  height:24px;
@@ -257,6 +266,7 @@ body{
  stroke-linecap:round;
  stroke-linejoin:round;
 }
+
 .nav-item.active{color:#df850d;}
 
 .wallet-circle{
@@ -270,6 +280,7 @@ body{
  margin-top:-8px;
  flex-shrink:0;
 }
+
 .wallet-circle svg{
  width:23px;
  height:23px;
@@ -357,7 +368,7 @@ body{
 <span>Payment</span>
 </a>
 
-<a href="./wallet.html" class="nav-item active">
+<a href="./tools.html" class="nav-item active">
 <div class="wallet-circle">
 <svg viewBox="0 0 40 40">
 <rect x="5" y="9" width="30" height="22" rx="3"/>
@@ -389,12 +400,17 @@ body{
 
 <script type="module">
 
-import { initializeApp, getApps, getApp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+ initializeApp,
+ getApps,
+ getApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
  getAuth,
- onAuthStateChanged
+ onAuthStateChanged,
+ setPersistence,
+ browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
@@ -445,7 +461,7 @@ const error=document.getElementById("upiError");
 const notice=document.getElementById("notice");
 const saveBtn=document.getElementById("saveBtn");
 
-/* USER UID FIRESTORE PATH */
+/* FIRESTORE PATH */
 
 function getToolRef(toolName){
  return doc(
@@ -529,7 +545,7 @@ function render(){
 
 }
 
-/* LOAD ONLY CURRENT LOGGED-IN USER'S UPI */
+/* LOAD CURRENT USER UPI */
 
 async function loadUPI(){
 
@@ -668,23 +684,27 @@ async function saveUPI(){
 
 saveBtn.onclick=saveUPI;
 
-/* FIREBASE AUTH SESSION */
+/* FIREBASE SESSION */
 
-onAuthStateChanged(auth,async(user)=>{
+async function startToolsPage(){
 
  authReady=false;
  currentUser=null;
  savedUPI={};
  render();
 
- if(!user){
-
-  window.location.replace("./index.html");
-  return;
-
- }
-
  try{
+
+  await setPersistence(auth,browserLocalPersistence);
+
+  await auth.authStateReady();
+
+  const user=auth.currentUser;
+
+  if(!user){
+   window.location.replace("./index.html");
+   return;
+  }
 
   currentUser={uid:user.uid};
 
@@ -697,12 +717,14 @@ onAuthStateChanged(auth,async(user)=>{
   console.error("Tool loading error:",err);
 
   showNotice(
-   "Unable to load your UPI IDs. Please check internet and Firestore Rules."
+   "Unable to verify login session. Please refresh the page."
   );
 
  }
 
-});
+}
+
+startToolsPage();
 
 </script>
 
