@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -80,8 +81,6 @@ body{
 
 .space{height:0;}
 
-/* BALANCE BOX */
-
 .balance{
  background:linear-gradient(115deg,#ff7900,#ff9900);
  border-radius:22px;
@@ -135,8 +134,6 @@ body{
  font-size:15px;
 }
 
-/* DEPOSIT WITHDRAWAL */
-
 .actions{
  margin-top:14px;
  background:linear-gradient(115deg,#ff7900,#ff9900);
@@ -162,8 +159,6 @@ body{
  margin-top:12px;
  font-size:18px;
 }
-
-/* QUICK ICONS */
 
 .quick{
  display:grid;
@@ -199,8 +194,6 @@ body{
 
 .quick-item span{font-size:15px;}
 
-/* TRANSACTIONS */
-
 .transactions{
  background:white;
  border-radius:18px;
@@ -216,8 +209,6 @@ body{
 }
 
 .see-all{color:#d66b00;}
-
-/* BOTTOM NAVIGATION */
 
 .bottom-nav{
  position:fixed;
@@ -460,7 +451,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth
+ getAuth,
+ setPersistence,
+ browserLocalPersistence,
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
@@ -485,50 +479,37 @@ const db=getFirestore(app);
 const usernameElement=document.getElementById("username");
 const userCodeElement=document.getElementById("userCode");
 
-/* DISPLAY CACHED USER */
+let messageElement=null;
 
-let cachedUser=null;
+function showMessage(message){
 
-try{
- cachedUser=JSON.parse(
-  localStorage.getItem("yonoPayCurrentUser")||"null"
- );
+ if(!messageElement){
 
- if(cachedUser && cachedUser.username){
-  usernameElement.textContent=cachedUser.username;
+  messageElement=document.createElement("div");
+
+  messageElement.style.cssText=
+   "margin-top:15px;padding:12px;background:#fff0dc;color:#a94d00;border-radius:10px;text-align:center;font-size:13px;";
+
+  document.querySelector(".app").prepend(messageElement);
+
  }
 
- if(cachedUser && cachedUser.userCode){
-  userCodeElement.textContent="ID: "+cachedUser.userCode;
- }
+ messageElement.textContent=message;
 
-}catch(error){
- console.error("Cache error:",error);
 }
 
-/* LOAD FIREBASE SESSION */
+function hideMessage(){
 
-async function startHome(){
+ if(messageElement){
+  messageElement.remove();
+  messageElement=null;
+ }
+
+}
+
+async function loadUser(firebaseUser){
 
  try{
-
-  // Wait for Firebase to restore the saved login session.
-  await auth.authStateReady();
-
-  const firebaseUser=auth.currentUser;
-
-  if(!firebaseUser){
-
-   userCodeElement.textContent="Login session not found";
-
-   const message=document.createElement("div");
-   message.style.cssText=
-    "margin-top:15px;padding:12px;background:#fff0dc;color:#a94d00;border-radius:10px;text-align:center;font-size:13px;";
-   message.textContent="Your login session is not active. Please login again.";
-
-   document.querySelector(".app").prepend(message);
-   return;
-  }
 
   const userRef=doc(db,"users",firebaseUser.uid);
   const userSnap=await getDoc(userRef);
@@ -541,8 +522,8 @@ async function startHome(){
 
   const currentUser={
    uid:firebaseUser.uid,
-   username:user.username||firebaseUser.displayName||"User",
-   phone:String(user.phone||""),
+   username:user.username || firebaseUser.displayName || "User",
+   phone:String(user.phone || ""),
    userCode:user.userCode
   };
 
@@ -560,18 +541,53 @@ async function startHome(){
 
   localStorage.setItem("yonoPayLoggedIn","true");
 
+  hideMessage();
+
  }catch(error){
 
-  console.error("Home profile error:",error);
+  console.error("Profile loading error:",error);
 
-  userCodeElement.textContent="Unable to load ID";
+  showMessage(
+   "Unable to load account details. Please check Firebase Firestore."
+  );
 
-  const message=document.createElement("div");
-  message.style.cssText=
-   "margin-top:15px;padding:12px;background:#fff0dc;color:#a94d00;border-radius:10px;text-align:center;font-size:13px;";
-  message.textContent="Unable to verify account. Please check internet and Firebase settings.";
+ }
 
-  document.querySelector(".app").prepend(message);
+}
+
+async function startHome(){
+
+ try{
+
+  await setPersistence(auth,browserLocalPersistence);
+
+  onAuthStateChanged(auth,async(firebaseUser)=>{
+
+   if(firebaseUser){
+
+    await loadUser(firebaseUser);
+
+   }else{
+
+    localStorage.removeItem("yonoPayLoggedIn");
+
+    showMessage(
+     "Login session not found. Please login again."
+    );
+
+    userCodeElement.textContent="Login required";
+
+   }
+
+  });
+
+ }catch(error){
+
+  console.error("Firebase session error:",error);
+
+  showMessage(
+   "Unable to connect to Firebase. Please try again."
+  );
 
  }
 
