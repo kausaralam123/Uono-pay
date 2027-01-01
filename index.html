@@ -181,6 +181,10 @@ html,body{
  font-weight:600;
  cursor:pointer;
 }
+.signin:disabled{
+ opacity:.65;
+ cursor:wait;
+}
 
 /* FORGET PASSWORD */
 .forgot{
@@ -209,6 +213,7 @@ html,body{
  text-align:center;
  color:#c45d20;
  font-size:14px;
+ padding:0 20px;
 }
 </style>
 </head>
@@ -276,7 +281,7 @@ placeholder="Password" required>
 </div>
 
 <label class="agree">
-<input type="checkbox" checked required>
+<input type="checkbox" id="privacy" checked required>
 <span>Agree
 <a href="#" id="privacyLink">"User Privacy Agreement"</a>
 </span>
@@ -296,27 +301,61 @@ Forget Password
 
 </main>
 
-<script>
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+ apiKey: "AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXSY4",
+ authDomain: "yono-pay-admin.firebaseapp.com",
+ projectId: "yono-pay-admin",
+ storageBucket: "yono-pay-admin.firebasestorage.app",
+ messagingSenderId: "632217976064",
+ appId: "1:632217976064:web:296ace68d81e3b786247e5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
 const phoneInput = document.getElementById("phone");
 const passwordInput = document.getElementById("password");
 const notice = document.getElementById("notice");
+const signin = document.getElementById("signin");
 
 /* REMEMBER ME */
 try{
  if(localStorage.getItem("yonoPayRemember")==="true"){
-  phoneInput.value=localStorage.getItem("yonoPayRememberPhone") || "";
+  phoneInput.value =
+   localStorage.getItem("yonoPayRememberPhone") || "";
+
   document.getElementById("remember").checked=true;
  }
-}catch(error){}
+}catch(error){
+ console.error(error);
+}
 
-/* LOGIN */
-document.getElementById("signin")
-.addEventListener("click",function(){
+/* FIREBASE LOGIN */
+async function loginUser(){
 
- const phone = phoneInput.value.replace(/\D/g,"").trim();
- const password = passwordInput.value;
- const privacy = document.querySelector(".agree input").checked;
+ const phone=phoneInput.value.replace(/\D/g,"").trim();
+ const password=passwordInput.value;
+ const privacy=document.getElementById("privacy").checked;
+ const remember=document.getElementById("remember").checked;
 
  notice.textContent="";
 
@@ -335,52 +374,114 @@ document.getElementById("signin")
   return;
  }
 
- let saved=null;
+ signin.disabled=true;
+ signin.textContent="Please Wait...";
 
  try{
-  saved=JSON.parse(localStorage.getItem("yonoPayUser") || "null");
- }catch(error){
-  saved=null;
- }
 
- if(!saved){
-  notice.textContent="Account not found. Please Register.";
-  return;
- }
+  // Same internal email used during registration
+  const internalEmail=phone+"@login.yonopay.com";
 
- const savedPhone=String(saved.phone || "").trim();
- const savedPassword=String(saved.password ?? "");
+  // Firebase Authentication login
+  const credential=await signInWithEmailAndPassword(
+   auth,
+   internalEmail,
+   password
+  );
 
- if(savedPhone===phone && savedPassword===password){
+  const uid=credential.user.uid;
 
-  const currentUser={
-   username:saved.username || "",
-   phone:savedPhone,
-   userCode:saved.userCode || saved.invite || ""
-  };
+  // Get user profile from Firestore
+  const userRef=doc(db,"users",uid);
+  const userSnapshot=await getDoc(userRef);
 
-  try{
-   localStorage.setItem("yonoPayCurrentUser",JSON.stringify(currentUser));
-   localStorage.setItem("yonoPayLoggedIn","true");
-
-   if(document.getElementById("remember").checked){
-    localStorage.setItem("yonoPayRemember","true");
-    localStorage.setItem("yonoPayRememberPhone",phone);
-   }else{
-    localStorage.removeItem("yonoPayRemember");
-    localStorage.removeItem("yonoPayRememberPhone");
-   }
-
-   window.location.href="./home.html";
-
-  }catch(error){
-   notice.textContent="Login could not be saved. Please try again.";
+  if(!userSnapshot.exists()){
+   await signOut(auth);
+   throw new Error("PROFILE_NOT_FOUND");
   }
 
- }else{
-  notice.textContent="Phone number or password is incorrect";
- }
+  const saved=userSnapshot.data();
 
+  if(String(saved.phone || "")!==phone){
+   await signOut(auth);
+   throw new Error("PHONE_MISMATCH");
+  }
+
+  if(!Number.isInteger(saved.userCode)){
+   await signOut(auth);
+   throw new Error("USER_ID_MISSING");
+  }
+
+  // Current logged-in user details
+  const currentUser={
+   uid:uid,
+   username:saved.username || "",
+   phone:phone,
+   userCode:saved.userCode,
+   invite:saved.invite || ""
+  };
+
+  localStorage.setItem(
+   "yonoPayCurrentUser",
+   JSON.stringify(currentUser)
+  );
+
+  localStorage.setItem("yonoPayLoggedIn","true");
+
+  // Remember only phone number, never password
+  if(remember){
+   localStorage.setItem("yonoPayRemember","true");
+   localStorage.setItem("yonoPayRememberPhone",phone);
+  }else{
+   localStorage.removeItem("yonoPayRemember");
+   localStorage.removeItem("yonoPayRememberPhone");
+  }
+
+  window.location.replace("./home.html");
+
+ }catch(error){
+
+  console.error("Login error:",error);
+
+  if(error.message==="PROFILE_NOT_FOUND"){
+   notice.textContent="Account profile not found. Please contact administrator.";
+  }
+  else if(error.message==="PHONE_MISMATCH"){
+   notice.textContent="Phone number does not match account.";
+  }
+  else if(error.message==="USER_ID_MISSING"){
+   notice.textContent="User ID missing. Please contact administrator.";
+  }
+  else if(error.code==="auth/invalid-credential" ||
+          error.code==="auth/wrong-password" ||
+          error.code==="auth/user-not-found"){
+   notice.textContent="Phone number or password is incorrect.";
+  }
+  else if(error.code==="auth/too-many-requests"){
+   notice.textContent="Too many attempts. Please try again later.";
+  }
+  else if(error.code==="auth/network-request-failed"){
+   notice.textContent="Internet connection problem.";
+  }
+  else if(error.code==="permission-denied"){
+   notice.textContent="Firebase permission denied. Check Firestore Rules.";
+  }
+  else{
+   notice.textContent="Login failed. Please try again.";
+  }
+
+  signin.disabled=false;
+  signin.textContent="Sign In";
+ }
+}
+
+signin.addEventListener("click",loginUser);
+
+/* ENTER KEY LOGIN */
+passwordInput.addEventListener("keydown",function(e){
+ if(e.key==="Enter"){
+  loginUser();
+ }
 });
 
 /* FORGET PASSWORD */
@@ -396,6 +497,5 @@ document.getElementById("privacyLink").onclick=function(e){
 };
 
 </script>
-
 </body>
 </html>
