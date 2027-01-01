@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,7 +32,6 @@ body{background:#fff8f0;}
  background:#fff8f0;
 }
 
-/* HEADER */
 .header{
  width:772px;
  height:83px;
@@ -63,7 +61,6 @@ body{background:#fff8f0;}
  text-align:center;
 }
 
-/* FORM */
 .form-area{
  width:772px;
  height:1453px;
@@ -126,7 +123,6 @@ body{background:#fff8f0;}
  opacity:1;
 }
 
-/* PHONE */
 .phone-code{
  font-size:29px;
  font-weight:600;
@@ -142,7 +138,6 @@ body{background:#fff8f0;}
  margin-right:27px;
 }
 
-/* SIGN UP */
 .signup{
  position:absolute;
  top:495px;
@@ -172,7 +167,7 @@ body{background:#fff8f0;}
 <div class="screen">
 
 <header class="header">
-<a href="index.html" class="back">
+<a href="./index.html" class="back">
 <svg viewBox="0 0 48 40" width="42" height="40">
 <path d="M23 5 L9 20 L23 35 M10 20 H44"
 fill="none"
@@ -189,7 +184,6 @@ stroke-linejoin="round"/>
 
 <form id="registerForm">
 
-<!-- USER NAME -->
 <div class="field one">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -202,7 +196,6 @@ stroke-linejoin="round"/>
 placeholder="User Name" required>
 </div>
 
-<!-- PASSWORD -->
 <div class="field two">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -215,7 +208,6 @@ placeholder="User Name" required>
 placeholder="Password" required>
 </div>
 
-<!-- PHONE -->
 <div class="field three">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -231,7 +223,6 @@ inputmode="numeric"
 pattern="[0-9]{10}" required>
 </div>
 
-<!-- REFER CODE -->
 <div class="field four">
 <span class="field-icon">
 <svg viewBox="0 0 48 48">
@@ -253,6 +244,7 @@ Sign Up
 </div>
 
 <script>
+
 function resizePage(){
  const screen=document.querySelector(".screen");
  const scale=Math.min(1,window.innerWidth/772);
@@ -270,7 +262,7 @@ document.getElementById("registerForm")
 
  const username=document.getElementById("username").value.trim();
  const password=document.getElementById("password").value;
- const phone=document.getElementById("phone").value.replace(/\D/g,"").trim();
+ const phone=document.getElementById("phone").value.replace(/\D/g,"");
  const invite=document.getElementById("invite").value.trim();
 
  if(!username || !password){
@@ -285,30 +277,46 @@ document.getElementById("registerForm")
 
  const user={
   username:username,
-  password:password,
-  phone:phone,
-  invite:invite
+  password:String(password),
+  phone:String(phone),
+  invite:invite,
+  userCode:invite
  };
 
  try{
 
-  // Save registration data
-  localStorage.setItem("yonoPayUser",JSON.stringify(user));
+  localStorage.setItem(
+   "yonoPayUser",
+   JSON.stringify(user)
+  );
 
-  // Clear previous login session
+  const verify=JSON.parse(
+   localStorage.getItem("yonoPayUser")
+  );
+
+  if(
+   !verify ||
+   String(verify.phone)!==phone ||
+   String(verify.password)!==password
+  ){
+   throw new Error("Save verification failed");
+  }
+
   localStorage.removeItem("yonoPayLoggedIn");
   localStorage.removeItem("yonoPayCurrentUser");
 
   alert("Registration successful. Please Login.");
 
-  // Open main login page
-  window.location.href="index.html";
+  window.location.href="./index.html";
 
  }catch(error){
+
   alert("Registration data could not be saved. Please try again.");
+
  }
 
 });
+
 </script>
 
 </body>
