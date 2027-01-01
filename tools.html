@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -375,9 +376,7 @@ import {
 
 import {
  getAuth,
- onAuthStateChanged,
- setPersistence,
- browserLocalPersistence
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
@@ -498,7 +497,6 @@ function render(){
 
   const name=document.createElement("h3");
   name.textContent=tool.name;
-
   info.appendChild(name);
 
   if(tool.reward){
@@ -530,48 +528,71 @@ function render(){
  });
 }
 
-/* LOAD CURRENT USER UPI */
+/* LOAD SAVED UPI IN BACKGROUND */
 
 async function loadUPI(){
 
- if(!currentUser){
-  throw new Error("LOGIN_REQUIRED");
- }
+ if(!currentUser)return;
 
- const loaded={};
+ const uid=currentUser.uid;
 
  for(const tool of tools){
 
-  const snap=await getDoc(getToolRef(tool.name));
+  try{
 
-  if(snap.exists()){
+   const ref=doc(
+    db,
+    "users",
+    uid,
+    "paymentTools",
+    tool.name.toLowerCase()
+   );
 
-   const data=snap.data();
+   const snap=await getDoc(ref);
 
-   if(typeof data.upi==="string" && data.upi){
-    loaded[tool.name]=data.upi;
+   if(
+    snap.exists() &&
+    currentUser &&
+    currentUser.uid===uid
+   ){
+
+    const data=snap.data();
+
+    if(typeof data.upi==="string" && data.upi){
+
+     savedUPI[tool.name]=data.upi;
+     render();
+
+    }
+
    }
+
+  }catch(err){
+
+   console.error("UPI load error:",tool.name,err);
 
   }
 
  }
 
- savedUPI=loaded;
- render();
 }
 
-/* OPEN POPUP */
+/* OPEN UPI POPUP */
 
 function openUPI(tool){
 
  if(!currentUser || !authReady){
-  showNotice("Please wait. Login session is being checked.");
+
+  showNotice("Login session is not ready. Please login again.");
+
   return;
+
  }
 
  currentTool=tool;
 
  document.getElementById("modalLogo").innerHTML=logoHTML(tool);
+
  document.getElementById("modalName").textContent=tool.name;
 
  document.getElementById("modalSuffix").textContent=
@@ -580,9 +601,11 @@ function openUPI(tool){
    :"Enter your UPI ID";
 
  input.value=savedUPI[tool.name]||"";
+
  error.style.display="none";
 
  overlay.classList.add("show");
+
 }
 
 /* CLOSE POPUP */
@@ -600,7 +623,11 @@ function closeUPI(){
 document.getElementById("cancelBtn").onclick=closeUPI;
 
 overlay.addEventListener("click",function(event){
- if(event.target===overlay)closeUPI();
+
+ if(event.target===overlay){
+  closeUPI();
+ }
+
 });
 
 /* SAVE UPI */
@@ -614,9 +641,12 @@ async function saveUPI(){
  const pattern=/^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9.-]{2,}$/;
 
  if(!pattern.test(upi)){
+
   error.textContent="Please enter a valid UPI ID.";
   error.style.display="block";
+
   return;
+
  }
 
  saving=true;
@@ -627,8 +657,13 @@ async function saveUPI(){
 
   const firebaseUser=auth.currentUser;
 
-  if(!firebaseUser || firebaseUser.uid!==currentUser.uid){
+  if(
+   !firebaseUser ||
+   firebaseUser.uid!==currentUser.uid
+  ){
+
    throw new Error("LOGIN_CHANGED");
+
   }
 
   const toolName=currentTool.name;
@@ -650,6 +685,7 @@ async function saveUPI(){
   currentTool=null;
 
   render();
+
   showNotice("UPI ID saved successfully.");
 
  }catch(err){
@@ -677,87 +713,67 @@ async function saveUPI(){
 
 saveBtn.onclick=saveUPI;
 
-/* FIREBASE LOGIN SESSION */
+/* FIREBASE AUTH SESSION */
 
-async function startAuthCheck(){
+render();
 
- try{
+onAuthStateChanged(
+ auth,
 
-  /*
-   * Use persistent browser login storage.
-   * This is set before checking the current user.
-   */
+ function(user){
 
-  await setPersistence(auth,browserLocalPersistence);
+  authReady=false;
 
-  onAuthStateChanged(auth,async function(user){
+  if(!user){
 
-   authReady=false;
-
-   if(!user){
-
-    currentUser=null;
-    savedUPI={};
-    render();
-
-    /*
-     * Do not redirect immediately.
-     * Show a message so the session problem can be diagnosed.
-     */
-
-    showNotice(
-     "Firebase login session not found. Please check your Login session."
-    );
-
-    return;
-   }
-
-   currentUser={uid:user.uid};
+   currentUser=null;
    savedUPI={};
 
-   hideNotice();
    render();
 
-   try{
+   showNotice(
+    "Firebase login session not found. Please login again."
+   );
 
-    await loadUPI();
+   return;
 
-    authReady=true;
+  }
 
-    hideNotice();
+  currentUser={uid:user.uid};
 
-   }catch(err){
+  /*
+   * User is identified.
+   * Enable the Link button immediately.
+   */
 
-    console.error("Tool loading error:",err);
+  authReady=true;
 
-    authReady=true;
+  hideNotice();
 
-    showNotice(
-     err.code==="permission-denied"
-     ?"Firebase permission denied. Please check Firestore Rules."
-     :"Unable to load saved UPI IDs. Please check internet connection."
-    );
+  render();
 
-   }
+  /*
+   * Load saved UPI IDs separately.
+   * The popup does not wait for all six records.
+   */
 
-  });
+  loadUPI();
 
- }catch(err){
+ },
 
-  console.error("Firebase session setup error:",err);
+ function(err){
+
+  console.error("Firebase Auth error:",err);
+
+  authReady=false;
 
   showNotice(
-   "Firebase session setup failed. Please check internet and Firebase settings."
+   "Firebase Auth error: "+(err.code||err.message)
   );
 
  }
 
-}
-
-/* START */
-
-render();
-startAuthCheck();
+);
 
 </script>
 </body>
