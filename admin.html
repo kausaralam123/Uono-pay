@@ -1,21 +1,671 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yono Pay - Admin</title>
+<title>Yono Pay - Admin Panel</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:Arial, sans-serif; background:#fff8ef;color:#503421;}
-.header{height:105px;display:flex;align-items:center;
-justify-content:center;}
-.header h1{font-size:24px;font-weight:600;}
-.card{width:93%;margin:0 auto;
-padding:16px;background:#fff;border-radius: 23px; box-shadow:0 5px 20px rgba(120,80,40,.035);}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#fff8ef;
+ color:#503421;
+ padding-bottom:35px;
+}
+.header{
+ height:90px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+}
+.header h2{font-size:25px}
+.refresh{
+ position:absolute;right:18px;
+ border:0;background:#fff;
+ border-radius:12px;padding:10px;
+ color:#e87916;font-size:14px;
+}
+.container{width:94%;max-width:650px;margin:auto}
+.search{
+ width:100%;height:48px;
+ border:1px solid #eee;border-radius:13px;
+ padding:0 15px;font-size:15px;
+ outline:none;background:white;
+}
+.section-title{
+ font-size:19px;margin:23px 0 13px;
+}
+.user-card{
+ background:white;border-radius:15px;
+ padding:15px;margin-bottom:12px;
+ box-shadow:0 4px 15px #79552a0d;
+ cursor:pointer;border:1px solid transparent;
+}
+.user-card:active{border-color:#f3a36c}
+.user-top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+}
+.user-name{font-size:17px;font-weight:bold}
+.user-meta{font-size:12px;color:#917b68;margin-top:7px}
+.user-balance{color:#079c68;font-weight:bold;font-size:17px}
+.status{font-size:11px;color:#079c68}
+.empty{text-align:center;padding:25px;color:#998675}
+.details{
+ display:none;background:white;
+ border-radius:19px;padding:18px;
+ margin-top:18px;
+ box-shadow:0 5px 20px #79552a0d;
+}
+.details.show{display:block}
+.back{
+ border:0;background:#fff0e2;color:#a45a20;
+ padding:9px 14px;border-radius:10px;
+ margin-bottom:17px;
+}
+.detail-head{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:17px;
+}
+.detail-head h3{font-size:20px}
+.balance-box{
+ background:linear-gradient(110deg,#ff7100,#ff9b22);
+ color:white;border-radius:16px;
+ padding:22px;margin-bottom:14px;
+}
+.balance-box small{opacity:.9}
+.balance-box h1{font-size:32px;margin-top:9px}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:10px;margin-bottom:18px;
+}
+.stat{
+ background:#fff8ef;padding:15px;
+ border-radius:12px;
+}
+.stat small{font-size:12px;color:#987d66}
+.stat h3{font-size:19px;margin-top:8px}
+.actions{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin:16px 0;
+}
+.action{
+ border:0;border-radius:12px;
+ height:49px;font-size:15px;font-weight:bold;
+ color:white;cursor:pointer;
+}
+.deposit{background:#0aab76}
+.withdraw{background:#e75e50}
+.field-label{
+ display:block;font-size:13px;
+ margin:13px 0 7px;color:#80664e;
+}
+.form-input{
+ width:100%;height:45px;
+ border:1px solid #e9dfd4;
+ border-radius:10px;padding:0 12px;
+ font-size:15px;outline:none;
+}
+.submit{
+ width:100%;height:47px;border:0;
+ background:#f58219;color:white;
+ font-weight:bold;border-radius:12px;
+ margin-top:14px;font-size:15px;
+}
+.cancel{
+ width:100%;height:42px;border:0;
+ background:#eee;color:#555;
+ border-radius:10px;margin-top:8px;
+}
+.transaction{
+ display:flex;justify-content:space-between;
+ gap:10px;padding:13px 0;
+ border-bottom:1px solid #f1e9e0;
+ font-size:13px;
+}
+.transaction small{
+ display:block;color:#998675;margin-top:5px;
+}
+.plus{color:#079c68;font-weight:bold}
+.minus{color:#d95749;font-weight:bold}
+.upi-row{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+ padding:12px 0;border-bottom:1px solid #f1e9e0;
+ font-size:13px;
+}
+.upi-value{
+ text-align:right;overflow-wrap:anywhere;
+ color:#079c68;
+}
+.notice{
+ padding:12px;background:#fff0dc;
+ color:#a04b00;border-radius:10px;
+ font-size:13px;margin:12px 0;
+ display:none;overflow-wrap:anywhere;
+}
+.hidden{display:none!important}
+.loading{text-align:center;padding:25px;color:#987d66}
+.test-note{
+ font-size:11px;color:#957c67;
+ margin:10px 0;
+}
 </style>
 </head>
+
 <body>
-<div class="header">
-<h1>Admin Panel</h1>
-</div>
-<div class="card">
+
+<header class="header">
+ <h2>Admin Panel</h2>
+ <button class="refresh" id="refreshBtn">↻ Refresh</button>
+</header>
+
+<main class="container">
+
+ <div id="notice" class="notice"></div>
+
+ <section id="usersSection">
+  <input id="search" class="search"
+   placeholder="Search User ID, Name or Mobile">
+
+  <h3 class="section-title">All Users</h3>
+  <div id="userList" class="loading">Loading users...</div>
+ </section>
+
+ <section id="details" class="details">
+
+  <button class="back" id="backBtn">← Back to Users</button>
+
+  <div class="detail-head">
+   <h3>User Details</h3>
+   <span class="status">● Registered</span>
+  </div>
+
+  <div id="userInfo"></div>
+
+  <div class="balance-box">
+   <small>Test Wallet Balance</small>
+   <h1 id="balance">₹0.00</h1>
+  </div>
+
+  <div class="stats">
+   <div class="stat">
+    <small>Total Deposit</small>
+    <h3 id="totalDeposit">₹0</h3>
+   </div>
+   <div class="stat">
+    <small>Total Withdraw</small>
+    <h3 id="totalWithdraw">₹0</h3>
+   </div>
+  </div>
+
+  <h3 class="section-title">Manage Balance</h3>
+
+  <div class="actions">
+   <button class="action deposit" id="depositBtn">
+    + Deposit
+   </button>
+   <button class="action withdraw" id="withdrawBtn">
+    − Withdraw
+   </button>
+  </div>
+
+  <div id="balanceForm" class="hidden">
+   <h3 id="formTitle">Deposit Amount</h3>
+
+   <label class="field-label">Amount (₹)</label>
+   <input id="amount" class="form-input"
+    type="number" min="0.01" step="0.01"
+    placeholder="Enter amount">
+
+   <label class="field-label">Reason / Note</label>
+   <input id="reason" class="form-input"
+    maxlength="150" placeholder="Enter reason">
+
+   <button class="submit" id="confirmBtn">Confirm</button>
+   <button class="cancel" id="cancelBtn">Cancel</button>
+  </div>
+
+  <h3 class="section-title">UPI Details</h3>
+  <div id="upiList">
+   <div class="empty">Loading UPI details...</div>
+  </div>
+
+  <h3 class="section-title">Payment History</h3>
+  <div id="history">
+   <div class="empty">Loading history...</div>
+  </div>
+
+ </section>
+</main>
+
+<script type="module">
+
+import {
+ initializeApp,getApps,getApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,doc,getDoc,getDocs,
+ collection,query,orderBy,runTransaction,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXS4Y",
+ authDomain:"yono-pay-admin.firebaseapp.com",
+ projectId:"yono-pay-admin",
+ storageBucket:"yono-pay-admin.firebasestorage.app",
+ messagingSenderId:"632217976064",
+ appId:"1:632217976064:web:296ace68d81e3b786247e5"
+};
+
+const app=getApps().length?getApp():initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const $=id=>document.getElementById(id);
+
+let users=[];
+let selectedUser=null;
+let actionType="";
+let busy=false;
+
+function money(value){
+ return "₹"+Number(value||0).toLocaleString("en-IN",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+}
+
+function message(msg){
+ $("notice").style.display="block";
+ $("notice").textContent=msg;
+}
+
+function hideMessage(){
+ $("notice").style.display="none";
+}
+
+function safe(value){
+ return String(value??"");
+}
+
+/* ADMIN ACCESS */
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  message("Please login with an authorized admin account.");
+  $("userList").textContent="Admin login required.";
+  return;
+ }
+
+ try{
+  const adminSnap=await getDoc(doc(db,"admins",user.uid));
+
+  if(!adminSnap.exists() || adminSnap.data().active!==true){
+   message("Access denied. This account is not an authorized admin.");
+   $("userList").textContent="Admin access required.";
+   return;
+  }
+
+  await loadUsers();
+
+ }catch(e){
+  console.error(e);
+  message("Unable to verify admin access: "+e.message);
+ }
+});
+
+/* LOAD ALL USERS */
+
+async function loadUsers(){
+ try{
+  $("userList").textContent="Loading users...";
+
+  const snap=await getDocs(collection(db,"users"));
+
+  users=snap.docs.map(d=>({
+   uid:d.id,
+   ...d.data()
+  }));
+
+  renderUsers();
+
+ }catch(e){
+  console.error(e);
+  $("userList").textContent="Unable to load users.";
+  message("User loading error: "+e.message);
+ }
+}
+
+function renderUsers(){
+ const search=$("search").value.toLowerCase().trim();
+
+ const filtered=users.filter(u=>
+  safe(u.username).toLowerCase().includes(search)||
+  safe(u.phone).includes(search)||
+  safe(u.userCode).toLowerCase().includes(search)
+ );
+
+ $("userList").innerHTML="";
+
+ if(!filtered.length){
+  $("userList").innerHTML='<div class="empty">No users found.</div>';
+  return;
+ }
+
+ filtered.forEach(u=>{
+  const card=document.createElement("div");
+  card.className="user-card";
+
+  const top=document.createElement("div");
+  top.className="user-top";
+
+  const info=document.createElement("div");
+  const name=document.createElement("div");
+  name.className="user-name";
+  name.textContent=u.username||"User";
+
+  const meta=document.createElement("div");
+  meta.className="user-meta";
+  meta.textContent="ID: "+(u.userCode??u.uid)+" • "+(u.phone||"No phone");
+
+  info.append(name,meta);
+
+  const amount=document.createElement("div");
+  amount.className="user-balance";
+  amount.textContent="View →";
+
+  top.append(info,amount);
+  card.append(top);
+
+  card.onclick=()=>openUser(u);
+  $("userList").append(card);
+ });
+}
+
+/* OPEN USER */
+
+async function openUser(user){
+ selectedUser=user;
+
+ $("usersSection").classList.add("hidden");
+ $("details").classList.add("show");
+
+ $("userInfo").innerHTML="";
+
+ const rows=[
+  ["Username",user.username||"—"],
+  ["User ID",user.userCode??user.uid],
+  ["Mobile",user.phone||"—"]
+ ];
+
+ rows.forEach(([label,value])=>{
+  const p=document.createElement("div");
+  p.className="upi-row";
+  const a=document.createElement("span");
+  a.textContent=label;
+  const b=document.createElement("strong");
+  b.textContent=value;
+  p.append(a,b);
+  $("userInfo").append(p);
+ });
+
+ await loadWallet();
+ await loadUPI();
+ await loadHistory();
+}
+
+/* WALLET */
+
+function walletRef(){
+ return doc(db,"users",selectedUser.uid,"wallet","account");
+}
+
+async function loadWallet(){
+ try{
+  const snap=await getDoc(walletRef());
+  const w=snap.exists()?snap.data():{};
+
+  $("balance").textContent=money(w.balance);
+  $("totalDeposit").textContent=money(w.totalDeposit);
+  $("totalWithdraw").textContent=money(w.totalWithdraw);
+
+ }catch(e){
+  console.error(e);
+  message("Wallet loading error: "+e.message);
+ }
+}
+
+/* DEPOSIT / WITHDRAW */
+
+$("depositBtn").onclick=()=>openForm("deposit");
+$("withdrawBtn").onclick=()=>openForm("withdraw");
+
+function openForm(type){
+ actionType=type;
+ $("balanceForm").classList.remove("hidden");
+ $("formTitle").textContent=type==="deposit"?"Deposit Amount":"Withdraw Amount";
+ $("confirmBtn").textContent=type==="deposit"?"Confirm Deposit":"Confirm Withdraw";
+ $("amount").value="";
+ $("reason").value="";
+}
+
+$("cancelBtn").onclick=()=>{
+ $("balanceForm").classList.add("hidden");
+};
+
+$("confirmBtn").onclick=async()=>{
+ if(busy||!selectedUser)return;
+
+ const amount=Number($("amount").value);
+ const reason=$("reason").value.trim();
+
+ if(!Number.isFinite(amount)||amount<=0){
+  message("Enter a valid amount.");
+  return;
+ }
+
+ if(amount>10000000){
+  message("Amount is too large.");
+  return;
+ }
+
+ if(!reason){
+  message("Please enter a reason.");
+  return;
+ }
+
+ busy=true;
+ $("confirmBtn").disabled=true;
+ $("confirmBtn").textContent="Please wait...";
+
+ try{
+  const uid=selectedUser.uid;
+  const ref=walletRef();
+  const historyRef=doc(collection(
+   db,"users",uid,"wallet","account","transactions"
+  ));
+
+  await runTransaction(db,async transaction=>{
+   const snap=await transaction.get(ref);
+   const old=snap.exists()?snap.data():{};
+
+   const balance=Number(old.balance||0);
+   const totalDeposit=Number(old.totalDeposit||0);
+   const totalWithdraw=Number(old.totalWithdraw||0);
+
+   let newBalance=balance;
+   let newDeposit=totalDeposit;
+   let newWithdraw=totalWithdraw;
+
+   if(actionType==="deposit"){
+    newBalance+=amount;
+    newDeposit+=amount;
+   }else{
+    if(balance<amount){
+     throw new Error("INSUFFICIENT_BALANCE");
+    }
+    newBalance-=amount;
+    newWithdraw+=amount;
+   }
+
+   transaction.set(ref,{
+    balance:newBalance,
+    totalDeposit:newDeposit,
+    totalWithdraw:newWithdraw,
+    updatedAt:serverTimestamp()
+   },{merge:true});
+
+   transaction.set(historyRef,{
+    type:actionType,
+    amount:amount,
+    balanceAfter:newBalance,
+    reason:reason,
+    userUid:uid,
+    adminUid:auth.currentUser.uid,
+    createdAt:serverTimestamp()
+   });
+  });
+
+  $("balanceForm").classList.add("hidden");
+  message(actionType==="deposit"
+   ?"Deposit test entry added successfully."
+   :"Withdraw test entry added successfully.");
+
+  await loadWallet();
+  await loadHistory();
+
+ }catch(e){
+  console.error(e);
+  message(e.message==="INSUFFICIENT_BALANCE"
+   ?"Insufficient balance."
+   :"Transaction failed: "+e.message);
+ }finally{
+  busy=false;
+  $("confirmBtn").disabled=false;
+  $("confirmBtn").textContent="Confirm";
+ }
+};
+
+/* UPI DETAILS */
+
+async function loadUPI(){
+ try{
+  const snap=await getDocs(collection(
+   db,"users",selectedUser.uid,"paymentTools"
+  ));
+
+  $("upiList").innerHTML="";
+
+  if(snap.empty){
+   $("upiList").innerHTML='<div class="empty">No UPI ID saved.</div>';
+   return;
+  }
+
+  snap.forEach(d=>{
+   const data=d.data();
+   const row=document.createElement("div");
+   row.className="upi-row";
+
+   const appName=document.createElement("strong");
+   appName.textContent=data.toolName||d.id;
+
+   const upi=document.createElement("span");
+   upi.className="upi-value";
+   upi.textContent=data.upi||"—";
+
+   row.append(appName,upi);
+   $("upiList").append(row);
+  });
+
+ }catch(e){
+  console.error(e);
+  $("upiList").textContent="Unable to load UPI details.";
+ }
+}
+
+/* PAYMENT HISTORY */
+
+async function loadHistory(){
+ try{
+  const q=query(
+   collection(db,"users",selectedUser.uid,
+   "wallet","account","transactions"),
+   orderBy("createdAt","desc")
+  );
+
+  const snap=await getDocs(q);
+  $("history").innerHTML="";
+
+  if(snap.empty){
+   $("history").innerHTML='<div class="empty">No payment history.</div>';
+   return;
+  }
+
+  snap.forEach(d=>{
+   const data=d.data();
+   const row=document.createElement("div");
+   row.className="transaction";
+
+   const left=document.createElement("div");
+   const title=document.createElement("strong");
+   title.textContent=data.type==="deposit"?"Deposit":"Withdraw";
+
+   const date=document.createElement("small");
+   date.textContent=
+    data.createdAt?.toDate
+    ?data.createdAt.toDate().toLocaleString("en-IN")
+    :"Date unavailable";
+
+   const reason=document.createElement("small");
+   reason.textContent=data.reason||"";
+
+   left.append(title,date,reason);
+
+   const right=document.createElement("strong");
+   right.className=data.type==="deposit"?"plus":"minus";
+   right.textContent=(data.type==="deposit"?"+":"-")+money(data.amount);
+
+   row.append(left,right);
+   $("history").append(row);
+  });
+
+ }catch(e){
+  console.error(e);
+  $("history").textContent="Unable to load payment history.";
+ }
+}
+
+/* NAVIGATION */
+
+$("backBtn").onclick=()=>{
+ $("details").classList.remove("show");
+ $("usersSection").classList.remove("hidden");
+ selectedUser=null;
+};
+
+$("search").addEventListener("input",renderUsers);
+
+$("refreshBtn").onclick=async()=>{
+ hideMessage();
+ if(selectedUser){
+  await loadWallet();
+  await loadUPI();
+  await loadHistory();
+ }else{
+  await loadUsers();
+ }
+};
+
+</script>
+</body>
+</html>
