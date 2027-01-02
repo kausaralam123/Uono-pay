@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,141 +6,86 @@
 <title>Register - Yono Pay</title>
 
 <style>
-*{
- margin:0;
- padding:0;
- box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 html,body{
- width:100%;
- min-height:100%;
+ width:100%;min-height:100%;
  font-family:Arial,Helvetica,sans-serif;
  overflow-x:hidden;
 }
-body{background:#fff8f0;}
+body{background:#fff8f0}
 .screen{
- width:772px;
- height:1536px;
- position:absolute;
- top:0;
- left:50%;
+ width:772px;height:1536px;
+ position:absolute;top:0;left:50%;
  margin-left:-386px;
  transform-origin:top center;
  background:#fff8f0;
 }
 .header{
- width:772px;
- height:83px;
- background:#fff8f0;
- display:flex;
- align-items:center;
- justify-content:center;
- position:relative;
+ width:772px;height:83px;
+ display:flex;align-items:center;
+ justify-content:center;position:relative;
 }
 .back{
- position:absolute;
- left:25px;
- top:22px;
- width:42px;
- height:40px;
- color:#302e2b;
- text-decoration:none;
+ position:absolute;left:25px;top:22px;
+ width:42px;height:40px;
 }
 .header h2{
- position:relative;
- top:9px;
- font-size:40px;
- font-weight:600;
+ position:relative;top:9px;
+ font-size:40px;font-weight:600;
  color:#493323;
- text-align:center;
 }
 .form-area{
- width:772px;
- height:1453px;
+ width:772px;height:1453px;
  position:relative;
- background:#fff8f0;
 }
 .field{
- position:absolute;
- left:121px;
- width:530px;
- height:91px;
- border-radius:25px;
- background:#fff;
+ position:absolute;left:121px;
+ width:530px;height:91px;
+ border-radius:25px;background:#fff;
  border:1px solid #f4e9df;
  box-shadow:0 5px 16px rgba(150,105,65,.045);
- display:flex;
- align-items:center;
- padding:0 32px;
+ display:flex;align-items:center;padding:0 32px;
 }
-.field.one{top:30px;}
-.field.two{top:145px;}
-.field.three{top:260px;}
-.field.four{top:377px;}
+.field.one{top:30px}
+.field.two{top:145px}
+.field.three{top:260px}
+.field.four{top:377px}
 .field-icon{
- width:48px;
- height:48px;
- flex-shrink:0;
+ width:48px;height:48px;flex-shrink:0;
  margin-right:14px;
- display:flex;
- align-items:center;
- justify-content:center;
+ display:flex;align-items:center;justify-content:center;
 }
 .field-icon svg{
- width:48px;
- height:48px;
- fill:none;
- stroke:#292929;
- stroke-width:2.2;
- stroke-linecap:round;
- stroke-linejoin:round;
+ width:48px;height:48px;fill:none;
+ stroke:#292929;stroke-width:2.2;
+ stroke-linecap:round;stroke-linejoin:round;
 }
 .field input{
- border:none;
- outline:none;
- background:transparent;
- width:100%;
- height:100%;
- color:#a58b73;
- font-size:30px;
+ border:0;outline:0;background:transparent;
+ width:100%;height:100%;
+ color:#a58b73;font-size:30px;
  font-family:Arial,Helvetica,sans-serif;
 }
-.field input::placeholder{
- color:#a58b73;
- opacity:1;
-}
+.field input::placeholder{color:#a58b73;opacity:1}
 .phone-code{
- font-size:29px;
- font-weight:600;
- color:#e87922;
- margin-right:17px;
+ font-size:29px;font-weight:600;
+ color:#e87922;margin-right:17px;
  white-space:nowrap;
 }
 .phone-divider{
- height:30px;
- width:2px;
- background:#eadfd5;
- margin-right:27px;
+ height:30px;width:2px;
+ background:#eadfd5;margin-right:27px;
 }
 .signup{
- position:absolute;
- top:495px;
- left:121px;
- width:530px;
- height:94px;
- border:0;
+ position:absolute;top:495px;left:121px;
+ width:530px;height:94px;border:0;
  border-radius:50px;
  background:linear-gradient(100deg,#ff7900,#ff9b00);
- color:white;
- font-size:34px;
- font-weight:600;
+ color:white;font-size:34px;font-weight:600;
  box-shadow:0 8px 18px rgba(255,132,0,.16);
  cursor:pointer;
 }
-.signup:disabled{
- opacity:.65;
- cursor:wait;
-}
+.signup:disabled{opacity:.65;cursor:wait}
 </style>
 </head>
 
@@ -152,11 +96,8 @@ body{background:#fff8f0;}
 <a href="./index.html" class="back">
 <svg viewBox="0 0 48 40" width="42" height="40">
 <path d="M23 5 L9 20 L23 35 M10 20 H44"
-fill="none"
-stroke="#302e2b"
-stroke-width="4"
-stroke-linecap="round"
-stroke-linejoin="round"/>
+fill="none" stroke="#302e2b" stroke-width="4"
+stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 </a>
 <h2>Register</h2>
@@ -173,8 +114,7 @@ stroke-linejoin="round"/>
 <path d="M11 39 C13 29 19 27 24 27 C29 27 35 29 37 39"/>
 </svg>
 </span>
-<input type="text" id="username"
-placeholder="User Name" required>
+<input type="text" id="username" placeholder="User Name" required>
 </div>
 
 <div class="field two">
@@ -197,10 +137,8 @@ placeholder="Password" minlength="6" required>
 </span>
 <span class="phone-code">+91</span>
 <span class="phone-divider"></span>
-<input type="tel" id="phone"
-placeholder="Phone"
-maxlength="10"
-inputmode="numeric"
+<input type="tel" id="phone" placeholder="Phone"
+maxlength="10" inputmode="numeric"
 pattern="[0-9]{10}" required>
 </div>
 
@@ -212,28 +150,26 @@ pattern="[0-9]{10}" required>
 <path d="M17 31 L31 17"/>
 </svg>
 </span>
-<input type="text" id="invite"
-placeholder="Invite Code">
+<input type="text" id="invite" placeholder="Invite Code">
 </div>
 
-<button type="submit" class="signup" id="signup">
-Sign Up
-</button>
-
+<button type="submit" class="signup" id="signup">Sign Up</button>
 </form>
 </main>
 </div>
 
 <script type="module">
 
-import { initializeApp }
+import {initializeApp,getApps,getApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
  getAuth,
  createUserWithEmailAndPassword,
  signInWithEmailAndPassword,
- signOut
+ signOut,
+ setPersistence,
+ browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
@@ -243,21 +179,21 @@ import {
  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* FIREBASE CONFIG */
-const firebaseConfig = {
- apiKey: "AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXSY4",
- authDomain: "yono-pay-admin.firebaseapp.com",
- projectId: "yono-pay-admin",
- storageBucket: "yono-pay-admin.firebasestorage.app",
- messagingSenderId: "632217976064",
- appId: "1:632217976064:web:296ace68d81e3b786247e5"
+const firebaseConfig={
+ apiKey:"AIzaSyBlrxgxElkUrF8JhjvXihSd6kUNIUNXS4Y",
+ authDomain:"yono-pay-admin.firebaseapp.com",
+ projectId:"yono-pay-admin",
+ storageBucket:"yono-pay-admin.firebasestorage.app",
+ messagingSenderId:"632217976064",
+ appId:"1:632217976064:web:296ace68d81e3b786247e5"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=getApps().length?getApp():initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
 /* RESIZE */
+
 function resizePage(){
  const screen=document.querySelector(".screen");
  const scale=Math.min(1,window.innerWidth/772);
@@ -267,11 +203,11 @@ window.addEventListener("resize",resizePage);
 resizePage();
 
 /* REGISTER */
+
 const form=document.getElementById("registerForm");
 const signup=document.getElementById("signup");
 
-form.addEventListener("submit",async function(e){
-
+form.addEventListener("submit",async e=>{
  e.preventDefault();
 
  const username=document.getElementById("username").value.trim();
@@ -283,12 +219,10 @@ form.addEventListener("submit",async function(e){
   alert("Please enter User Name");
   return;
  }
-
  if(password.length<6){
   alert("Password must be at least 6 characters");
   return;
  }
-
  if(!/^[0-9]{10}$/.test(phone)){
   alert("Please enter a valid 10 digit phone number");
   return;
@@ -299,30 +233,21 @@ form.addEventListener("submit",async function(e){
 
  try{
 
+  await setPersistence(auth,browserLocalPersistence);
+
   const internalEmail=phone+"@login.yonopay.com";
   let credential;
 
-  // पहले नया अकाउंट बनाने की कोशिश
   try{
-
    credential=await createUserWithEmailAndPassword(
-    auth,
-    internalEmail,
-    password
+    auth,internalEmail,password
    );
-
   }catch(createError){
 
-   // अगर पिछली कोशिश में Auth अकाउंट बन चुका था,
-   // तो उसी अकाउंट में Login करके प्रोफाइल पूरी करेंगे।
    if(createError.code==="auth/email-already-in-use"){
-
     credential=await signInWithEmailAndPassword(
-     auth,
-     internalEmail,
-     password
+     auth,internalEmail,password
     );
-
    }else{
     throw createError;
    }
@@ -332,20 +257,32 @@ form.addEventListener("submit",async function(e){
 
   const counterRef=doc(db,"counters","users");
   const userRef=doc(db,"users",uid);
+  const walletRef=doc(db,"users",uid,"wallet","account");
 
-  // COUNTER और USER PROFILE एक ही transaction में
-  const result=await runTransaction(db,async(transaction)=>{
+  const result=await runTransaction(db,async transaction=>{
 
-   // पहले दोनों डॉक्यूमेंट पढ़ें
    const counterSnapshot=await transaction.get(counterRef);
    const userSnapshot=await transaction.get(userRef);
+   const walletSnapshot=await transaction.get(walletRef);
 
    if(!counterSnapshot.exists()){
     throw new Error("COUNTER_NOT_FOUND");
    }
 
-   // अगर प्रोफाइल पहले से मौजूद है तो ID दोबारा न बनाएँ
+   // Existing user: do not create another user ID.
    if(userSnapshot.exists()){
+
+    // Create missing wallet for an existing profile.
+    if(!walletSnapshot.exists()){
+     transaction.set(walletRef,{
+      balance:0,
+      totalDeposit:0,
+      totalWithdraw:0,
+      createdAt:serverTimestamp(),
+      updatedAt:serverTimestamp()
+     });
+    }
+
     return {
      alreadyRegistered:true,
      userCode:userSnapshot.data().userCode
@@ -354,18 +291,14 @@ form.addEventListener("submit",async function(e){
 
    const oldId=Number(counterSnapshot.data().lastId);
 
-   if(!Number.isInteger(oldId) || oldId<0){
+   if(!Number.isInteger(oldId)||oldId<0){
     throw new Error("INVALID_COUNTER");
    }
 
    const newId=oldId+1;
 
-   // Counter में नई ID सेव
-   transaction.update(counterRef,{
-    lastId:newId
-   });
+   transaction.update(counterRef,{lastId:newId});
 
-   // उसी ID से User Profile सेव
    transaction.set(userRef,{
     uid:uid,
     username:username,
@@ -375,6 +308,15 @@ form.addEventListener("submit",async function(e){
     createdAt:serverTimestamp()
    });
 
+   // Automatically create a zero-balance wallet.
+   transaction.set(walletRef,{
+    balance:0,
+    totalDeposit:0,
+    totalWithdraw:0,
+    createdAt:serverTimestamp(),
+    updatedAt:serverTimestamp()
+   });
+
    return {
     alreadyRegistered:false,
     userCode:newId
@@ -382,15 +324,14 @@ form.addEventListener("submit",async function(e){
 
   });
 
-  // Firebase session बंद करके Login पेज खोलें
   await signOut(auth);
 
   if(result.alreadyRegistered){
    alert("This account is already registered. Please Login.");
   }else{
    alert(
-    "Registration successful! Your User ID is: "+result.userCode+
-    ". Please Login."
+    "Registration successful! Your User ID is: "+
+    result.userCode+". Please Login."
    );
   }
 
@@ -404,46 +345,38 @@ form.addEventListener("submit",async function(e){
 
   if(error.message==="COUNTER_NOT_FOUND"){
    message="Firebase counters/users document not found.";
-  }
-  else if(error.message==="INVALID_COUNTER"){
+  }else if(error.message==="INVALID_COUNTER"){
    message="Firebase lastId value is invalid.";
-  }
-  else if(error.code==="auth/wrong-password" ||
-          error.code==="auth/invalid-credential"){
+  }else if(
+   error.code==="auth/wrong-password"||
+   error.code==="auth/invalid-credential"
+  ){
    message="This phone number already has an account. Please check its password.";
-  }
-  else if(error.code==="auth/weak-password"){
+  }else if(error.code==="auth/weak-password"){
    message="Password must be at least 6 characters.";
-  }
-  else if(error.code==="auth/network-request-failed"){
+  }else if(error.code==="auth/network-request-failed"){
    message="Internet connection problem.";
-  }
-  else if(error.code==="permission-denied" ||
-          error.code==="firestore/permission-denied"){
+  }else if(
+   error.code==="permission-denied"||
+   error.code==="firestore/permission-denied"
+  ){
    message="Firestore permission denied. Please check Firebase Security Rules.";
-  }
-  else if(error.code==="auth/operation-not-allowed"){
+  }else if(error.code==="auth/operation-not-allowed"){
    message="Enable Email/Password in Firebase Authentication.";
-  }
-  else if(error.code==="auth/too-many-requests"){
+  }else if(error.code==="auth/too-many-requests"){
    message="Too many attempts. Please try again later.";
   }
 
   try{
-   if(auth.currentUser){
-    await signOut(auth);
-   }
+   if(auth.currentUser)await signOut(auth);
   }catch(signOutError){
    console.error(signOutError);
   }
 
   alert(message);
-
   signup.disabled=false;
   signup.textContent="Sign Up";
-
  }
-
 });
 
 </script>
